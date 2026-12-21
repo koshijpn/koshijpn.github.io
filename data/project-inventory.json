@@ -1,5 +1,5 @@
 {
-  "updated": "2026-08-13",
+  "updated": "2026-12-21",
   "statuses": ["Production", "Beta", "WIP", "Archived"],
   "projects": [
     {
@@ -7,12 +7,12 @@
       "name": "Developer Portfolio",
       "status": "Production",
       "started": "2021",
-      "lastUpdated": "2026-08-13",
+      "lastUpdated": "2026-12-21",
       "stack": ["HTML", "CSS", "JavaScript", "GitHub Pages", "GitHub API"],
       "repository": "https://github.com/koshijpn/koshijpn.github.io",
       "liveDemo": "https://koshijpn.github.io/",
       "role": "Direction, information architecture, implementation, SEO and QA",
-      "currentLimitations": "GitHub API data is supplementary and may be rate-limited."
+      "currentLimitations": "GitHub API data is supplementary and may be rate-limited. The external contact API is temporarily unavailable while koshijpn.com is in maintenance mode."
     },
     {
       "id": "visual-dictionary",

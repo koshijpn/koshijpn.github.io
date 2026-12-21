@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+from collections import Counter
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -24,13 +25,18 @@ class PageParser(HTMLParser):
         self.html_lang = ""
         self.metas: list[dict[str, str]] = []
         self.links: list[dict[str, str]] = []
+        self.anchors: list[dict[str, str]] = []
         self.anchor_refs: list[str] = []
         self.refs: list[str] = []
+        self.ids: list[str] = []
         self.images: list[dict[str, str]] = []
+        self.iframes: list[dict[str, str]] = []
         self.scripts: list[dict[str, str]] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         data = {key: value or "" for key, value in attrs}
+        if data.get("id"):
+            self.ids.append(data["id"])
         if tag == "html":
             self.html_lang = data.get("lang", "")
         elif tag == "title":
@@ -51,7 +57,13 @@ class PageParser(HTMLParser):
             self.images.append(data)
             if data.get("src"):
                 self.refs.append(data["src"])
+        elif tag == "iframe":
+            self.iframes.append(data)
+            if data.get("src"):
+                self.refs.append(data["src"])
         elif tag in {"a", "source", "video"}:
+            if tag == "a":
+                self.anchors.append(data)
             for attribute in ("href", "src", "poster"):
                 if data.get(attribute):
                     self.refs.append(data[attribute])
@@ -116,6 +128,20 @@ def main() -> int:
         for image in parser.images:
             if "alt" not in image:
                 errors.append(f"{label}: image missing alt: {image.get('src', '')}")
+        for iframe in parser.iframes:
+            if not iframe.get("title"):
+                errors.append(f"{label}: iframe missing title: {iframe.get('src', '')}")
+
+        duplicate_ids = sorted(item for item, count in Counter(parser.ids).items() if count > 1)
+        for duplicate_id in duplicate_ids:
+            errors.append(f"{label}: duplicate id: {duplicate_id}")
+
+        for anchor in parser.anchors:
+            if anchor.get("target", "").lower() != "_blank":
+                continue
+            rel = {item.lower() for item in anchor.get("rel", "").split()}
+            if not {"noopener", "noreferrer"}.issubset(rel):
+                errors.append(f"{label}: target=_blank link missing noopener noreferrer: {anchor.get('href', '')}")
 
         if not noindex:
             indexable.add(public_url(page))
@@ -147,6 +173,20 @@ def main() -> int:
             if target in indexable_paths and target != source:
                 outgoing[source].add(target)
                 incoming[target].add(source)
+
+    for source, parser in parsed_pages.items():
+        for reference in parser.anchor_refs:
+            fragment = unquote(urlparse(reference).fragment)
+            if not fragment:
+                continue
+            target = source if reference.startswith("#") else resolve_local(source, reference)
+            if target is None:
+                continue
+            target = target.resolve()
+            target_parser = parsed_pages.get(target)
+            if target_parser is not None and fragment not in target_parser.ids:
+                label = source.relative_to(ROOT).as_posix()
+                errors.append(f"{label}: broken fragment reference: {reference}")
 
     home = (ROOT / "index.html").resolve()
     orphan_pages = sorted(page for page, sources in incoming.items() if page != home and not sources)

@@ -6,6 +6,7 @@
   --surface: #f7f7f7;
   --white: #fff;
   --content: 1120px;
+  --accent: #b7f3df;
 }
 
 * { box-sizing: border-box; }
@@ -95,25 +96,26 @@ body:not([data-page="home"]) .site-header {
   overflow: hidden;
   color: var(--white);
   background: radial-gradient(circle at 50% 35%, #333 0, #1a1a1a 36%, #080808 100%);
-  text-align: center;
+  text-align: left;
 }
 .hero::before { content: ""; position: absolute; inset: 0; opacity: .12; background-image: linear-gradient(rgba(255,255,255,.2) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.2) 1px, transparent 1px); background-size: 72px 72px; }
-.hero-content { position: relative; z-index: 1; width: min(980px, calc(100% - 40px)); padding: 110px 0 82px; }
+.hero-content { position: relative; z-index: 1; width: min(1120px, calc(100% - 48px)); padding: 130px 0 92px; }
 .hero-logo { width: 88px; height: 88px; object-fit: contain; margin-bottom: 28px; }
 .eyebrow { margin: 0 0 14px; font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; }
 .hero h1 { margin: 0; font-size: clamp(2.3rem, 6vw, 4.8rem); line-height: 1.08; letter-spacing: -.045em; }
 .hero h1 span { display: block; }
-.hero-copy { max-width: 640px; margin: 26px auto 0; color: #d0d0d0; font-size: clamp(1rem, 2vw, 1.2rem); }
-.hero-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; margin: 26px auto 0; padding: 0; list-style: none; }
+.hero-copy { max-width: 640px; margin: 26px 0 0; color: #d0d0d0; font-size: clamp(1rem, 2vw, 1.2rem); }
+.hero-tags { display: flex; justify-content: flex-start; flex-wrap: wrap; gap: 7px; margin: 26px 0 0; padding: 0; list-style: none; }
 .hero-tags li { padding: 5px 10px; border: 1px solid #555; color: #ddd; font-size: 11px; }
-.hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 760px; margin: 30px auto 0; border-top: 1px solid #444; border-left: 1px solid #444; }
+.hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 760px; margin: 30px 0 0; border-top: 1px solid #444; border-left: 1px solid #444; }
 .hero-stats div { padding: 15px 12px; border-right: 1px solid #444; border-bottom: 1px solid #444; }
 .hero-stats dt { font-size: clamp(1.05rem, 2vw, 1.35rem); font-weight: 700; }
 .hero-stats dd { margin: 2px 0 0; color: #bbb; font-size: 11px; }
-.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px; margin-top: 34px; }
 
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 18px; border: 1px solid var(--black); font-size: 13px; font-weight: 600; transition: background .2s, color .2s, transform .2s; }
 .button:hover { transform: translateY(-2px); }
+.button:disabled { cursor: not-allowed; opacity: .55; transform: none; }
 .button-light { border-color: var(--white); background: var(--white); color: var(--black); }
 .button-outline-light { border-color: #777; color: var(--white); }
 .button-outline-light:hover { border-color: var(--white); background: var(--white); color: var(--black); }
@@ -381,6 +383,7 @@ footer p { margin: 0; color: var(--muted); font-size: 12px; }
 .contact-form-wide { grid-column: 1 / -1; }
 .contact-form-field label { font-weight: 700; }
 .contact-form-field input, .contact-form-field select, .contact-form-field textarea { width: 100%; border: 1px solid var(--ink); border-radius: 0; padding: .9rem 1rem; background: var(--paper); color: var(--ink); font: inherit; }
+.portfolio-contact-form[data-unavailable="true"] input:disabled, .portfolio-contact-form[data-unavailable="true"] select:disabled, .portfolio-contact-form[data-unavailable="true"] textarea:disabled { cursor: not-allowed; background: #ececeb; color: var(--muted); }
 .contact-form-field textarea { min-height: 12rem; resize: vertical; }
 .contact-form-field input:focus-visible, .contact-form-field select:focus-visible, .contact-form-field textarea:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .contact-form-note input { width: auto; margin-right: .5rem; }

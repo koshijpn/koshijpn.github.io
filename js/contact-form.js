@@ -21,8 +21,31 @@
     });
   };
   setMetadata(); const requestedType=params.get('type'); const typeField=form.elements.namedItem('inquiryType'); if(requestedType&&typeField?.querySelector(`option[value="${CSS.escape(requestedType)}"]`)) typeField.value=requestedType;
-  const show=(message,state='')=>{status.hidden=false;status.textContent=message;status.dataset.state=state;status.focus();};
+  const show=(message,state='',moveFocus=true)=>{status.hidden=false;status.textContent=message;status.dataset.state=state;if(moveFocus)status.focus();};
+  const setFormControlsDisabled = (disabled) => {
+    form.querySelectorAll('input:not([type="hidden"]), select, textarea').forEach((field) => { field.disabled = disabled; });
+    form.dataset.unavailable = String(disabled);
+  };
   const text=()=>window.KoshiContactCopy||{}; const validate=()=>{let first=null;form.querySelectorAll('[required]').forEach(field=>{const valid=field.checkValidity();field.setAttribute('aria-invalid',String(!valid));if(!valid&&!first)first=field;});const message=form.elements.namedItem('message');if(message.value.trim().length<10){message.setCustomValidity(text().length||'Message must be at least 10 characters.');first||=message;}else message.setCustomValidity('');if(!first)return true;show(text().validation||'Please check all required fields and formats. The message must be at least 10 characters.','error');first.focus();return false;};
+  const checkService = async () => {
+    submit.disabled = true;
+    submit.setAttribute('aria-disabled', 'true');
+    submit.setAttribute('aria-busy', 'true');
+    show(text().checking || 'Checking secure form availability…', 'pending', false);
+    try {
+      await issueToken();
+      setFormControlsDisabled(false);
+      submit.disabled = false;
+      submit.removeAttribute('aria-disabled');
+      status.hidden = true;
+    } catch (_) {
+      setFormControlsDisabled(true);
+      show(text().unavailable || 'The secure contact service is temporarily unavailable. Please use GitHub or LinkedIn below.', 'error', false);
+    } finally {
+      submit.removeAttribute('aria-busy');
+    }
+  };
+  document.addEventListener('koshi:locale', checkService, { once: true });
   let formStarted = false;
   form.addEventListener('input',event=>{
     if(!formStarted && event.target.matches('input,textarea,select')){

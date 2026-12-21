@@ -1,2 +1,11 @@
 .DS_Store
 **/.DS_Store
+
+# Local audit handoff material; do not publish through GitHub Pages.
+DESIGN_GUIDELINES_2026-12.md
+MAC_VERIFICATION_RUNBOOK_2026-12.md
+PORTFOLIO_TECH_AUDIT_2026-12.md
+PUBLIC_RELEASE_CHECKLIST_2026-12.md
+TECHNICAL_QUALITY_REVIEW_2026-12.md
+data/portfolio-repository-ledger.json
+skills/
