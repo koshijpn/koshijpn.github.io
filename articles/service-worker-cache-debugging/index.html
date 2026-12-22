@@ -64,15 +64,15 @@
     <article class="page-hero prose content-width">
       <p class="eyebrow">TECHNICAL ARTICLE / PWA &amp; PERFORMANCE</p>
       <h1>BuildレスPure Static Webアプリにおける Service Worker キャッシュと相対パス設計</h1>
-      <p class="lead">Vite や Webpack 等のバンドラーを使用せず、標準の HTML5 / CSS3 / Native ES Modules のみで構成された Pure Static アプリ（BorderLens 等）において、GitHub Pages サブパスとルートドメイン環境で完全なオフラインキャッシュと自動更新を両立させた開発ノート。</p>
+      <p class="lead">Vite や Webpack 等のバンドラーを使用せず、標準の HTML5 / CSS3 / Native ES Modules のみで構成された Pure Static アプリにおいて、GitHub Pages サブパスとルートドメイン環境で完全なオフラインキャッシュと自動更新を両立させた開発ノート。</p>
 
       <hr>
 
       <h2>1. 背景と課題 (Problem)</h2>
-      <p>渡航制限・危険情報・ビザ要件を可視化する静的アプリ BorderLens の開発において、開発の軽量化と長期的なメンテナンス性を維持するため、TypeScript やビルドステップを一切挟まない <strong>Pure Static HTML/ES Modules 構成</strong> を採用しました。</p>
+      <p>渡航制限・危険情報・ビザ要件を可視化する静的アプリの開発において、開発の軽量化と長期的なメンテナンス性を維持するため、TypeScript やビルドステップを一切挟まない <strong>Pure Static HTML/ES Modules 構成</strong> を採用しました。</p>
       <p>しかし、Service Worker（PWA オフライン対応）を導入する際、以下の課題に突き当たりました。</p>
       <ul>
-        <li><strong>デプロイ先URLの絶対パス依存</strong>: GitHub Pages サブパス（<code>/borderlens/</code>）と Cloudflare Pages / カスタムドメイン（<code>/</code>）で静的アセットの fetch パスがズレる。</li>
+        <li><strong>デプロイ先URLの絶対パス依存</strong>: GitHub Pages サブパス（<code>/example-app/</code>）と Cloudflare Pages / カスタムドメイン（<code>/</code>）で静的アセットの fetch パスがズレる。</li>
         <li><strong>キャッシュ更新漏れによる古い状態の永続化</strong>: ビルドステップによるハッシュ付きファイル名生成（例: <code>app.a1b2c3.js</code>）が存在しないため、ブラウザキャッシュが残り続ける。</li>
       </ul>
 
@@ -82,7 +82,7 @@
       <p>Service Worker のアセット定義リスト（キャッシュマニフェスト）および ES Modules の `import` 文において、先頭の `/` を排除し、すべて <code>./</code> から始まる相対パスで静的アセット（全 45 ファイル）を指定しました。</p>
 
       <pre><code>// sw.js 内のキャッシュ対象リスト定義
-const CACHE_NAME = 'borderlens-v1.0.4';
+const CACHE_NAME = 'example-app-v1.0.4';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -120,7 +120,7 @@ print("✅ ALL SERVICE WORKER ASSETS PASSED INTEGRITY CHECK!")
 
       <h2>3. 得られた成果と結果 (Results)</h2>
       <ul>
-        <li><strong>マルチ環境対応</strong>: 同一のリポジトリコードで、<code>https://borderlens.com/</code> でも <code>https://koshijpn.github.io/borderlens/</code> でも修正なしでオフライン起動が可能になりました。</li>
+        <li><strong>マルチ環境対応</strong>: 同一のリポジトリコードで、ルートドメインでも GitHub Pages サブパスでも修正なしでオフライン起動が可能になりました。</li>
         <li><strong>ゼロ障害デプロイ</strong>: Pre-flight 検証スクリプトにより、45 ファイル中 1 つでも欠落していた場合は CI/CD やローカルコミットで即時にブロックされる安全性を確保しました。</li>
       </ul>
     </article>
