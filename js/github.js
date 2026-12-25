@@ -1,4 +1,5 @@
-// Public GitHub activity only. No token, private repository, or personal data is requested.
+// Public GitHub activity for approved repositories only (see approvedRepositories in
+// projects.js). No token, private repository, or personal data is requested.
 const githubUser = "koshijpn";
 const githubApi = "https://api.github.com";
 let githubLoading = false;
@@ -26,13 +27,11 @@ async function loadGitHubDashboard() {
   const container = document.getElementById("github-metrics");
   if (!container || githubLoading) return;
   githubLoading = true;
-  const heroRepoCount = document.getElementById("hero-public-repos");
-  if (heroRepoCount) heroRepoCount.textContent = "—";
   try {
     const headers = { Accept: "application/vnd.github+json" };
     const reposResponse = await fetch(`${githubApi}/users/${githubUser}/repos?type=public&sort=pushed&per_page=100`, { headers });
     if (!reposResponse.ok) throw new Error(`GitHub repositories: ${reposResponse.status}`);
-    const repos = (await reposResponse.json()).filter((repo) => !repo.private && !repo.fork);
+    const repos = (await reposResponse.json()).filter(isApprovedRepository);
     const latestRepo = repos[0];
     const totalStars = repos.reduce((sum, repo) => sum + repo.stargazers_count, 0);
     const totalForks = repos.reduce((sum, repo) => sum + repo.forks_count, 0);
@@ -45,7 +44,6 @@ async function loadGitHubDashboard() {
         if (commitDate) latestCommit = githubDate(commitDate);
       }
     }
-    if (heroRepoCount) heroRepoCount.textContent = String(repos.length);
     const allowedLanguages = new Set(["JavaScript", "TypeScript", "Svelte", "HTML", "CSS", "Python", "PHP"]);
     const languageCounts = repos.reduce((counts, repo) => {
       if (repo.language && allowedLanguages.has(repo.language)) counts[repo.language] = (counts[repo.language] || 0) + 1;
@@ -57,7 +55,7 @@ async function loadGitHubDashboard() {
     const metrics = document.createElement("dl");
     metrics.className = "github-metric-list";
     metrics.append(
-      metricBlock(githubTranslation("github.publicRepos", "Public repositories"), String(repos.length)),
+      metricBlock(githubTranslation("github.approvedRepos", "Featured repositories"), String(repos.length)),
       metricBlock(githubTranslation("github.stars", "Stars"), String(totalStars)),
       metricBlock(githubTranslation("github.forks", "Forks"), String(totalForks)),
       metricBlock(githubTranslation("github.languages", "Primary languages"), languages),

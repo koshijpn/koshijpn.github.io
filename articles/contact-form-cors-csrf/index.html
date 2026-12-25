@@ -1,147 +1,73 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-T6BQ47G3');</script>
-  <!-- End Google Tag Manager -->
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>静的サイトにおけるクロスオリジン問い合わせフォームの CORS・CSRF・タイミング制御 | Koshi Developer Portfolio</title>
-  <meta name="description" content="GitHub Pagesから外部PHP APIへの問い合わせフォーム送信において、CORSプリフライト、303 Redirect追従エラー、スパム用invalid_timing判定、およびチェックボックスvalueフォールバックを解明・修復した技術記録。">
-  <meta name="author" content="Koshi Sugawara">
-  <meta name="theme-color" content="#111111">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://koshijpn.com https://api.github.com https://*.google-analytics.com https://*.analytics.google.com https://*.clarity.ms https://c.bing.com; img-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net data: https://*.google-analytics.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.googletagmanager.com https://*.clarity.ms 'sha256-oa9GB1YkAXCXiHPQDvGs0Y/HKPZ9YWPOlVtgk8cOnJc='; frame-src https://www.googletagmanager.com https://*.googlesyndication.com https://*.doubleclick.net https://*.clarity.ms; object-src 'none'; base-uri 'self'; form-action 'self' https://koshijpn.com; upgrade-insecure-requests">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>静的サイトにおけるクロスオリジン問い合わせフォームの CORS・CSRF・タイミング制御 | Koshi</title>
+  <meta name="description" content="コマンドでは成功し、ブラウザでは失敗する問い合わせフォームを調べ、送信前の確認、値の変化、時間判定の問題を直した記録。">
+  <meta name="author" content="Koshi Sugawara"><meta name="robots" content="index,follow"><meta name="theme-color" content="#111111">
   <link rel="canonical" href="https://koshijpn.github.io/articles/contact-form-cors-csrf/">
-  <meta property="og:type" content="article">
-  <meta property="og:url" content="https://koshijpn.github.io/articles/contact-form-cors-csrf/">
-  <meta property="og:title" content="静的サイトにおけるクロスオリジン問い合わせフォームの CORS・CSRF・タイミング制御">
-  <meta property="og:description" content="GitHub Pagesと外部PHP API間のCORS, CSRF, タイミング判定, ブラウザDOM挙動のトラブルシューティング記録。">
-  <meta property="og:locale" content="ja_JP">
-  <meta property="og:image" content="https://koshijpn.github.io/img/og/portfolio-og.png">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "TechArticle",
-    "headline": "静的サイトにおけるクロスオリジン問い合わせフォームの CORS・CSRF・タイミング制御",
-    "description": "GitHub Pages上の静的フロントエンドと外部PHP API間のお問い合わせフォーム疎通・スパム防御・CORSの現場デバッグ記録。",
-    "author": {"@type": "Person", "@id": "https://koshijpn.com/#koshi", "name": "Koshi Sugawara"},
-    "publisher": {"@type": "Organization", "@id": "https://sleeplatelab.com/#organization", "name": "SLEEP LATE LAB"},
-    "datePublished": "2026-08-16",
-    "dateModified": "2026-08-19",
-    "mainEntityOfPage": "https://koshijpn.github.io/articles/contact-form-cors-csrf/"
-  }
-  </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="icon" href="/favicon.svg?v=ksemicolon-20260809" type="image/svg+xml">
-  <link rel="icon" href="/favicon.ico?v=ksemicolon-20260809" sizes="any">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ksemicolon-20260809">
-  <link rel="manifest" href="/site.webmanifest?v=ksemicolon-20260809">
-  <link rel="stylesheet" href="../../css/style.css">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1495714980907540"
-     crossorigin="anonymous"></script>
+  <meta property="og:type" content="article"><meta property="og:site_name" content="Koshi Developer Portfolio"><meta property="og:locale" content="ja_JP"><meta property="og:url" content="https://koshijpn.github.io/articles/contact-form-cors-csrf/"><meta property="og:title" content="静的サイトにおけるクロスオリジン問い合わせフォームの CORS・CSRF・タイミング制御 | Koshi"><meta property="og:description" content="コマンドでは成功し、ブラウザでは失敗する問い合わせフォームを調べ、送信前の確認、値の変化、時間判定の問題を直した記録。"><meta property="og:image" content="https://koshijpn.github.io/img/og/portfolio-og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="静的サイトにおけるクロスオリジン問い合わせフォームの CORS・CSRF・タイミング制御 | Koshi"><meta name="twitter:description" content="コマンドでは成功し、ブラウザでは失敗する問い合わせフォームを調べ、送信前の確認、値の変化、時間判定の問題を直した記録。"><meta name="twitter:image" content="https://koshijpn.github.io/img/og/portfolio-og.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "静的サイトにおけるクロスオリジン問い合わせフォームの CORS・CSRF・タイミング制御", "description": "コマンドでは成功し、ブラウザでは失敗する問い合わせフォームを調べ、送信前の確認、値の変化、時間判定の問題を直した記録。", "inLanguage": "ja", "author": {"@type": "Person", "@id": "https://koshijpn.com/#koshi", "name": "Koshi Sugawara"}, "publisher": {"@type": "Organization", "@id": "https://sleeplatelab.com/#organization", "name": "SLEEP LATE LAB"}, "dateCreated": "2026-08-16", "datePublished": "2026-08-16", "dateModified": "2026-12-25", "image": "https://koshijpn.github.io/img/og/portfolio-og.png", "mainEntityOfPage": "https://koshijpn.github.io/articles/contact-form-cors-csrf/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://koshijpn.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://koshijpn.github.io/articles/"}, {"@type": "ListItem", "position": 3, "name": "静的サイトにおけるクロスオリジン問い合わせフォームの CORS・CSRF・タイミング制御", "item": "https://koshijpn.github.io/articles/contact-form-cors-csrf/"}]}]}</script>
+  <link rel="icon" href="/favicon.svg?v=ksemicolon-20260809" type="image/svg+xml"><link rel="icon" href="/favicon.ico?v=ksemicolon-20260809" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ksemicolon-20260809"><link rel="manifest" href="/site.webmanifest?v=ksemicolon-20260809">
+  <link rel="stylesheet" href="../../css/style.css?v=20261225-1">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1495714980907540" crossorigin="anonymous"></script>
 </head>
-<body data-page="detail">
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T6BQ47G3" title="Google Tag Manager" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-
-  <a class="skip-link" href="#main-content">Skip to content</a>
-
-  <header class="site-header scrolled">
-    <a class="site-mark" href="../../">KOSHI</a>
-    <a class="text-link" href="../">← Articles</a>
-  </header>
-
+<body data-page="technical-article">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T6BQ47G3" title="Google Tag Manager" height="0" width="0" hidden></iframe></noscript>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+  <header class="site-header scrolled"><a class="site-mark" href="../../">KOSHI</a><a class="text-link" href="../">← Articles</a></header>
   <main id="main-content" class="detail-main">
-    <article class="page-hero prose content-width">
-      <p class="eyebrow">TECHNICAL ARTICLE / SYSTEM ARCHITECTURE</p>
+    <article class="page-hero prose content-width" lang="ja" data-original-article>
+      <p class="eyebrow">SECURITY / CORS &amp; CSRF</p>
       <h1>静的サイトにおけるクロスオリジン問い合わせフォームの CORS・CSRF・タイミング制御</h1>
-      <p class="lead">GitHub Pages（静的ホスティング）から外部 PHP バックエンド API へ AJAX 送信するお問い合わせフォームにおいて、ブラウザとサーバー間のヘッダー差異、タイミング攻撃防御、DOM 再構成時の値欠落トラブルを調査・解決したリアルな現場ログ。</p>
-
-      <hr>
-
-      <h2>1. 発生した問題 (Problem)</h2>
-      <p>GitHub Pages 上で運用する静的ポートフォリオ（<code>koshijpn.github.io</code>）から、別ドメインで稼働する共通お問い合わせバックエンド（<code>koshijpn.com/contact/send.php</code>）へ AJAX 送信を行った際、以下の 3 つの問題が同時に発生しました。</p>
-      <ul>
-        <li><strong>CLI テストは成功するのに、実ブラウザから送信すると「送信できませんでした」と拒否される。</strong></li>
-        <li><strong>ページ遷移（例: <code>?ref=portfolio</code>）経由でアクセスした際、HTTP 422 <code>invalid_input</code> エラーとなる。</strong></li>
-        <li><strong>フォームを高速に入力・送信した際、スパム判定（HTTP 400 <code>invalid_timing</code>）によってブロックされる。</strong></li>
-      </ul>
-
-      <h2>2. 原因の調査と特定 (Research & Root Cause)</h2>
-      <p>ブラウザの Network タブ、DevTools、および <code>send.php</code> のバリデーションコードを照合し、以下の根本原因を突き止めました。</p>
-
-      <h3>① AJAX 判定ヘッダーの欠落と 303 Redirect 追従</h3>
-      <p>バックエンドの <code>send.php</code> は、リクエストヘッダーに <code>X-Requested-With: XMLHttpRequest</code> が含まれているかによって「AJAX リクエスト（JSON 応答）」と「通常フォーム送信（HTTP 303 Redirect）」を分岐していました。フロントエンドの <code>fetch()</code> で <code>Accept: application/json</code> のみを渡していたため、サーバーが 303 Redirect を返し、<code>fetch()</code> がそのリダイレクト先 HTML ページを取得して <code>response.json()</code> パースエラー（<code>SyntaxError</code>）を吐いていました。</p>
-
-      <h3>② DOM 再生成時の <code>privacyConsent</code> チェックボックス値フォールバック</h3>
-      <p>多言語切替スクリプト（<code>contact-i18n.js</code>）において <code>node.replaceChildren(...)</code> で DOM ノードを置き換えた際、HTML 上で指定されていた <code>value="accepted"</code> 属性がブラウザの標準デフォルト値 <code>value="on"</code> へフォールバックしていました。<code>send.php</code> 側の <code>$privacyConsent === 'accepted'</code> 判定に引っかかり <code>HTTP 422 invalid_input</code> が発生していました。</p>
-
-      <h3>③ <code>sourcePage</code> URL に含まれる括弧・スペースによる <code>filter_var</code> 失敗</h3>
-      <p>他ページからクエリ付きで流入した際、<code>sourcePage</code> の値に <code>https://.../contact/?ref=portfolio (via portfolio)</code> という説明文字列を付与していたため、サーバー側の <code>filter_var($sourcePage, FILTER_VALIDATE_URL)</code> が URL 不正と判定していました。</p>
-
-      <h2>3. 実装とコード例 (Implementation)</h2>
-      <p>フロントエンド（JavaScript）およびバックエンド（PHP）の両面で最小限かつ堅牢な修復を行いました。</p>
-
-      <h3>フロントエンド側 (JavaScript: <code>js/contact-form.js</code>)</h3>
-      <pre><code>// 1. sourcePage の URL クリーン化
-const cleanUrl = location.href.split('#')[0].split(' ')[0];
+      <p class="article-meta">Koshi Sugawara ・ 初稿 <time datetime="2026-08-16">2026年8月16日</time> ・ 最終更新 <time datetime="2026-12-25">2026年12月25日</time></p>
+      <aside class="article-summary" lang="en" data-summary="en" hidden><h2>Summary in English</h2><p>A contact form passed command-line tests but failed in real browsers. The main cause was a custom header that triggered a CORS preflight. The article covers the fix, client-side protections and their limits, and the production re-check.</p><p>The full article below is in Japanese.</p></aside>
+      <aside class="article-summary" lang="zh-TW" data-summary="zh-TW" hidden><h2>繁體中文摘要</h2><p>聯絡表單在指令測試中成功，卻在實際瀏覽器失敗，主因是自訂標頭觸發CORS預檢。本文說明修正方式、前端防護及其限制，以及正式環境的再次驗證。</p><p>以下全文為日文。</p></aside>
+      <p class="lead">コマンドでは成功し、ブラウザでは失敗する問い合わせフォームを調べ、送信前の確認、値の変化、時間判定の問題を直した記録。</p>
+      <h2>発生した問題</h2>
+      <p>GitHub Pagesで公開しているサイトから、別のドメインにある共通の問い合わせ受付へ送信したとき、次の問題が重なりました。</p>
+      <ul><li>コマンドからの試験は成功するのに、実際のブラウザでは「送信できませんでした」になる</li><li>他のページから移動してくると、入力内容の誤りとして拒否される</li><li>入力を急いで終えると、自動送信とみなされて拒否される</li></ul>
+      <h2>原因の調査</h2>
+      <h3>独自ヘッダーが送信前の確認を呼び出していた</h3>
+      <p>当初は、受付側に通常のフォーム送信と区別してもらうため、<code>X-Requested-With</code> という独自ヘッダーを付けました。これは根本的な解決になりませんでした。</p>
+      <p>別のドメインへ独自ヘッダー付きで送ると、ブラウザは本番の送信より先に、許可を確かめる <code>OPTIONS</code> の通信（プリフライト）を行います。この確認が受付側で遮断され、本番の送信まで進めていませんでした。コマンドはこの確認を行わないため、試験だけが成功していたのです。</p>
+      <h3>言語の切り替えでチェックの値が変わっていた</h3>
+      <p>表示言語を切り替える処理で部品を作り直したとき、同意チェックの値が、指定した <code>accepted</code> からブラウザ標準の <code>on</code> に変わっていました。見た目は同じでも、送られる値が違います。</p>
+      <h3>送信元URLに説明文が混ざっていた</h3>
+      <p>送信元ページを記録する欄に、URLだけでなく説明の文字も入っていました。受付側の検査で、正しいURLではないと判断されていました。</p>
+      <h2>修正</h2>
+      <p>独自ヘッダーを外し、プリフライトが不要な単純な通信に戻しました。送信元の欄にはURLだけを入れます。</p>
+      <pre tabindex="0"><code>const cleanUrl = location.href.split('#')[0];
 setValue('sourcePage', cleanUrl);
 
-// 2. 超高速入力による invalid_timing 発生を防ぐ自動待機バッファ
-const startedAtVal = Number(form.elements.namedItem('startedAt')?.value || Date.now());
 const elapsed = Date.now() - startedAtVal;
 if (elapsed &lt; 3100) {
-  await new Promise(res =&gt; setTimeout(res, 3100 - elapsed));
+  await new Promise((resolve) =&gt; setTimeout(resolve, 3100 - elapsed));
 }
 
-// 3. Simple CORS / AJAX 識別ヘッダーの付与
 const response = await fetch(form.action, {
   method: 'POST',
   body: new FormData(form),
-  headers: {
-    'Accept': 'application/json',
-    'X-Requested-With': 'XMLHttpRequest'
-  },
+  headers: { Accept: 'application/json' },
   mode: 'cors',
   credentials: 'omit'
-});
-</code></pre>
-
-      <h3>バックエンド側 (PHP: <code>send.php</code>)</h3>
-      <pre><code>// チェックボックスの標準値 ('on', 'true', '1') も受容するように緩和
-$privacyConsent = (string) ($_POST['privacyConsent'] ?? '');
-$privacyValid = in_array(strtolower($privacyConsent), ['accepted', 'on', 'true', '1'], true);
-
-// サイトごとに Rate Limit ファイルキーを分離し、有効なメール送信時のみカウント加算
-$key = hash('sha256', 'koshi-contact|' . $siteId . '|' . $address);
-$path = sys_get_temp_dir() . '/koshi-contact-' . $key . '.json';
-</code></pre>
-
-      <h2>4. 検証結果と学び (Verification & Key Takeaways)</h2>
-      <ul>
-        <li><strong>CLI テストと実ブラウザ送信の違い</strong>: CLI (curl) で純粋なパラメータを送るだけでは、ブラウザの DOM 動的変更（<code>replaceChildren</code> による <code>value</code> 変化）や多言語スクリプトのサイドエフェクトを検出できません。必ず実ブラウザの <code>FormData</code> 実測が必要でした。</li>
-        <li><strong>エラーマッピングの重要性</strong>: バックエンドが返す <code>rate_limited</code>, <code>invalid_timing</code>, <code>invalid_input</code> などのコードを UI 上ですべて一律の「送信失敗」に潰さず、具体的な解決方法（「10分待機」「入力形式確認」）を言語別に提示することで UX が向上しました。</li>
-      </ul>
+});</code></pre>
+      <p>短時間での送信を拒否された場合は、開始時刻を入れ直してから、もう一度送れるようにしました。以前は古い時刻が残り、再送しても失敗することがありました。</p>
+      <p>受付側では、言語切り替え後の同意チェックの値も受け取れるようにしました。受付側のコードは非公開のため、ここには載せていません。</p>
+      <h2>画面側で行っている防御</h2>
+      <ul><li><strong>使い捨ての合言葉（CSRFトークン）</strong>：送信の直前に取得し、取得できなければ送信しない</li><li><strong>見えない入力欄（honeypot）</strong>：人は気づかず、自動入力だけが埋める欄を置く</li><li><strong>連続送信の抑制</strong>：成功から60秒間は同じ画面から再送できない</li><li><strong>入力検査</strong>：必須項目と形式を確かめ、直す欄へ移動する</li></ul>
+      <p>これらは誤操作と単純な自動送信を減らすためのものです。画面側の検査は利用者が書き換えられるので、受付側でも必ず同じ検査が必要です。このサイトの公開コードから確認できるのは、画面側だけです。</p>
+      <h2>再検証</h2>
+      <p>2026年8月18日、本番の画面から通常のブラウザで送信し、合言葉の取得、送信の受付、メールの到着、日本語の表示まで確認しました。</p>
+      <p>2026年12月現在は、受付側のサイトがメンテナンス中です。このサイトは、ページを開いた時点で受付の状態を調べ、使えない間は入力欄を止めてGitHubとLinkedInを案内します。</p>
+      <h2>学び</h2>
+      <ul><li>コマンドの成功は、ブラウザの成功を意味しない。最後は利用者と同じ道具で試す</li><li>ヘッダーを一つ足すだけで、通信の手順が変わることがある</li><li>失敗の理由を「送信できませんでした」の一言にまとめず、待てばよいのか、直すべきなのかを伝える</li></ul>
+      <h2>関連ページ</h2>
+      <ul><li><a href="../../case-study/#contact-preflight">この失敗の要点</a></li><li><a href="../generate-lead-as-conversion/">問い合わせの成功だけを成果として数える理由</a></li><li><a href="../utm-referrer-attribution/">UTMと参照元を問い合わせまで引き継ぐ実装</a></li></ul>
     </article>
   </main>
-
-  <footer>
-    <nav>
-      <a href="../../">Home</a>
-      <a href="../">Articles</a>
-      <a href="../../privacy.html">Privacy Policy</a>
-      <a href="../../contact/">Contact</a>
-    </nav>
-    <p id="footer"></p>
-  </footer>
+  <footer><nav aria-label="Footer"><a href="../../">Home</a><a href="../../articles/">Articles</a><a href="../../case-study/">Case Studies</a><a href="../../contact/">Contact</a></nav><p id="footer"></p></footer>
+  <script src="../../js/locale-resolver.js?v=20261225-1"></script><script src="../../js/main.js?v=20261225-1"></script>
 </body>
 </html>

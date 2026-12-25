@@ -29,12 +29,19 @@ jobs:
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
 
       - name: Validate site metadata and public files
-        run: python3 scripts/site_audit.py
+        run: |
+          node scripts/check_i18n.mjs
+          python3 scripts/site_audit.py
+
+      - name: Assemble public files only
+        run: |
+          python3 scripts/assemble_site.py
+          python3 scripts/site_audit.py _site
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
-          path: '.'
+          path: '_site'
 
       - name: Deploy to GitHub Pages
         id: deployment

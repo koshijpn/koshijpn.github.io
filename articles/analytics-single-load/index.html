@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GA4・GTM・Clarityを重複させない実装 | Koshi</title>
+  <meta name="description" content="3つの計測ツールを1回ずつだけ読み込み、クリック計測とCSPを一緒に管理するVanilla JavaScriptの実装記録。">
+  <meta name="author" content="Koshi Sugawara"><meta name="robots" content="index,follow"><meta name="theme-color" content="#111111">
+  <link rel="canonical" href="https://koshijpn.github.io/articles/analytics-single-load/">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="Koshi Developer Portfolio"><meta property="og:locale" content="ja_JP"><meta property="og:url" content="https://koshijpn.github.io/articles/analytics-single-load/"><meta property="og:title" content="GA4・GTM・Clarityを重複させない実装 | Koshi"><meta property="og:description" content="3つの計測ツールを1回ずつだけ読み込み、クリック計測とCSPを一緒に管理するVanilla JavaScriptの実装記録。"><meta property="og:image" content="https://koshijpn.github.io/img/og/portfolio-og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="GA4・GTM・Clarityを重複させない実装 | Koshi"><meta name="twitter:description" content="3つの計測ツールを1回ずつだけ読み込み、クリック計測とCSPを一緒に管理するVanilla JavaScriptの実装記録。"><meta name="twitter:image" content="https://koshijpn.github.io/img/og/portfolio-og.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "GA4・GTM・Clarityを重複させない実装", "description": "3つの計測ツールを1回ずつだけ読み込み、クリック計測とCSPを一緒に管理するVanilla JavaScriptの実装記録。", "inLanguage": "ja", "author": {"@type": "Person", "@id": "https://koshijpn.com/#koshi", "name": "Koshi Sugawara"}, "publisher": {"@type": "Organization", "@id": "https://sleeplatelab.com/#organization", "name": "SLEEP LATE LAB"}, "dateCreated": "2026-08-12", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "image": "https://koshijpn.github.io/img/og/portfolio-og.png", "mainEntityOfPage": "https://koshijpn.github.io/articles/analytics-single-load/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://koshijpn.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://koshijpn.github.io/articles/"}, {"@type": "ListItem", "position": 3, "name": "GA4・GTM・Clarityを重複させない実装", "item": "https://koshijpn.github.io/articles/analytics-single-load/"}]}]}</script>
+  <link rel="icon" href="/favicon.svg?v=ksemicolon-20260809" type="image/svg+xml"><link rel="icon" href="/favicon.ico?v=ksemicolon-20260809" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ksemicolon-20260809"><link rel="manifest" href="/site.webmanifest?v=ksemicolon-20260809">
+  <link rel="stylesheet" href="../../css/style.css?v=20261225-1">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1495714980907540" crossorigin="anonymous"></script>
+</head>
+<body data-page="technical-article">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T6BQ47G3" title="Google Tag Manager" height="0" width="0" hidden></iframe></noscript>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+  <header class="site-header scrolled"><a class="site-mark" href="../../">KOSHI</a><a class="text-link" href="../">← Articles</a></header>
+  <main id="main-content" class="detail-main">
+    <article class="page-hero prose content-width" lang="ja" data-original-article>
+      <p class="eyebrow">ANALYTICS / CSP</p>
+      <h1>GA4・GTM・Clarityを重複させない実装</h1>
+      <p class="article-meta">Koshi Sugawara ・ 初稿 <time datetime="2026-08-12">2026年8月12日</time> ・ 最終更新 <time datetime="2026-12-25">2026年12月25日</time></p>
+      <aside class="article-summary" lang="en" data-summary="en" hidden><h2>Summary in English</h2><p>How one shared script loads Google Tag Manager, GA4 and Microsoft Clarity exactly once, routes clicks through a common event layer, and keeps the Content Security Policy in step with the tags. A December 2026 check covers every page.</p><p>The full article below is in Japanese.</p></aside>
+      <aside class="article-summary" lang="zh-TW" data-summary="zh-TW" hidden><h2>繁體中文摘要</h2><p>說明如何以單一共用指令碼，讓Google Tag Manager、GA4與Microsoft Clarity各只載入一次，統一點擊事件，並使內容安全政策與標籤保持一致；另附2026年12月的全頁面檢查。</p><p>以下全文為日文。</p></aside>
+      <p class="lead">3つの計測ツールを1回ずつだけ読み込み、クリック計測とCSPを一緒に管理するVanilla JavaScriptの実装記録。</p>
+      <h2>この記事の前提</h2>
+      <p>公開中のDeveloper Portfolioの <code>js/main.js</code> を確認しながら整理した、実装の記録です。</p>
+      <h2>実際の構成</h2>
+      <p>現在のPortfolioでは、GTMはイベント層として使い、GA4とMicrosoft Clarityは <code>js/main.js</code> から直接1回だけ読み込む構成です。</p>
+      <p>公開中のGTMコンテナにはGA4とClarityが入っていません。そのため、この2つは <code>js/main.js</code> から直接読み込みます。</p>
+      <h2>なぜ重複防止が必要だったか</h2>
+      <p>解析タグは、HTML各ページ、GTM、共通JSの複数箇所から読み込むと二重計測の原因になります。そこで現在の実装では「すでに読み込まれているか」を確認してから追加しています。</p>
+      <h3>GTM</h3>
+      <p><code>document.querySelector()</code> で同じGTM loaderがすでに存在しないか確認し、さらに <code>window.__koshiGtmLoaded</code> をフラグとして使っています。</p>
+      <h3>GA4</h3>
+      <p><code>window.__koshiGaConfigured</code> が未設定のときだけ <code>gtag.js</code> を追加し、設定後はフラグを立てています。</p>
+      <h3>Clarity</h3>
+      <p>同じClarity IDを含むscript要素が存在するか確認してから追加します。</p>
+      <p>この3つを共通ファイルで管理し、各HTMLへ個別にコピーする量を減らしています。トップページだけは表示直後から計測するためGTMをHTMLに直接書いており、共通ファイル側はそれを見つけると追加しません。</p>
+      <h2>dataLayerを共通イベント層にした</h2>
+      <p>クリック計測はGA4へ直接送るのではなく、まず <code>window.dataLayer.push()</code> へ統一しています。</p>
+      <p>現在の実装で確認できるイベントには次があります。</p>
+      <ul><li><code>language_change</code></li><li><code>email_click</code></li><li><code>affiliate_click</code></li><li><code>github_click</code></li><li><code>linkedin_click</code></li><li><code>contact_click</code></li><li><code>service_click</code></li><li><code>commercial_services_click</code></li><li><code>portfolio_demo_click</code></li><li><code>project_click</code></li><li><code>outbound_click</code></li></ul>
+      <p>この形なら、将来GTM側の設定を変えても、HTML内のクリック処理まで書き直さずに済みます。</p>
+      <h2>UTMと初回参照元も保存している</h2>
+      <p><code>main.js</code> では最初に流入したUTMを <code>sessionStorage</code> の <code>koshi.first_utm</code> に保存し、外部referrerも <code>koshi.initial_referrer</code> に保存しています。</p>
+      <p>保存した値は、問い合わせフォームの送信内容へ引き継ぎます。</p>
+      <h2>CSPも同じ共通JSで管理</h2>
+      <p>解析サービスを追加するとCSPの許可先も増えます。現在の <code>main.js</code> ではGoogle Analytics、Google Tag Manager、Clarityなど必要な接続先をCSPに列挙しています。</p>
+      <p>実際に、Clarityの最初のファイルだけを許可し、その後に使われる配信先を許可していなかったため、記録用の通信が止まったことがあります。それ以来、タグと許可先を一組で変更しています。</p>
+      <h2>実データを見て分かったこと</h2>
+      <p>GA4やClarityを入れた時点では、問い合わせが来るようになったわけではありません。実際にはlocalhost、E2E、Codex auditなど開発時のアクセスも混ざり、まず「人間の外部ユーザー」と「自分のテスト」を分ける必要がありました。</p>
+      <p>解析ツールを入れること自体より、何を本番データとして信用するか決める方が重要でした。</p>
+      <h2>この構成を選んでいる理由</h2>
+      <p>現在のPortfolioはframeworkなし・buildなしの静的サイトです。そのため分析実装も、大きなanalyticsライブラリを追加するより、共通 <code>main.js</code> に必要な処理だけ置く方が構成と合っています。</p>
+      <p>複雑なタグ管理そのものが目的ではなく、<strong>公開後に「どこから来て、何を見て、問い合わせまで進んだか」を追える最小構成を維持すること</strong>を優先しています。</p>
+      <h2>2026年12月の再検証</h2>
+      <p>全ページをブラウザで開き、次の点を自動で確認しました。</p>
+      <ul><li>GTM、GA4、Clarityの読み込みが、各ページで1回ずつであること</li><li>CSPの違反がブラウザの記録に出ないこと</li></ul>
+      <p>管理画面に数字が届いているかは、この検査では分かりません。GA4のリアルタイム画面とClarityの録画一覧は、別に確認する必要があります。</p>
+      <h2>今後も守ること</h2>
+      <ul><li>GTMコンテナへGA4やClarityを追加したら、直接読み込む処理を必ず外す</li><li>開発や検査のアクセスを、成果の数字に含めない</li></ul>
+      <h2>関連ページ</h2>
+      <ul><li><a href="../../case-study/#clarity-csp">計測タグの通信が止まっていた失敗の記録</a></li><li><a href="../generate-lead-as-conversion/">問い合わせの成功だけを成果として数える理由</a></li><li><a href="../separate-test-traffic/">テストと自分のアクセスを実ユーザーから切り分ける</a></li></ul>
+    </article>
+  </main>
+  <footer><nav aria-label="Footer"><a href="../../">Home</a><a href="../../articles/">Articles</a><a href="../../case-study/">Case Studies</a><a href="../../contact/">Contact</a></nav><p id="footer"></p></footer>
+  <script src="../../js/locale-resolver.js?v=20261225-1"></script><script src="../../js/main.js?v=20261225-1"></script>
+</body>
+</html>

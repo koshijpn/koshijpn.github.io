@@ -9,3 +9,9 @@ PUBLIC_RELEASE_CHECKLIST_2026-12.md
 TECHNICAL_QUALITY_REVIEW_2026-12.md
 data/portfolio-repository-ledger.json
 skills/
+
+# Assembled copy for GitHub Pages.
+_site/
+
+# Local review material and held content. Never commit or publish.
+review/

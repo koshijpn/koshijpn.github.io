@@ -37,6 +37,7 @@ function renderCertifications() {
       const item = document.createElement("li");
       const title = document.createElement("span");
       title.textContent = name;
+      if (/[ぁ-んァ-ン]/.test(name)) title.lang = "ja"; // Official Japanese course title
       const time = document.createElement("time");
       time.textContent = date;
       item.append(title, time);

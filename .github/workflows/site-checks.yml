@@ -1,0 +1,38 @@
+name: Site checks
+
+# Validation only. This workflow never deploys; publishing stays in deploy-pages.yml on main.
+on:
+  pull_request:
+  push:
+    branches-ignore: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Check JavaScript syntax
+        run: for file in js/*.js; do node --check "$file"; done
+
+      - name: Check eight-language strings
+        run: node scripts/check_i18n.mjs
+
+      - name: Audit repository pages
+        run: python3 scripts/site_audit.py
+
+      - name: Assemble public files
+        run: python3 scripts/assemble_site.py
+
+      - name: Audit the assembled site
+        run: python3 scripts/site_audit.py _site

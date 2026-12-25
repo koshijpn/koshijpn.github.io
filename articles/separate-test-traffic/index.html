@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>テストと自分のアクセスを実ユーザーから切り分ける | Koshi</title>
+  <meta name="description" content="GA4とClarityに混ざる開発環境、自動テスト、自分のアクセスを分け、小さなサイトの数字を読み違えないための基準。">
+  <meta name="author" content="Koshi Sugawara"><meta name="robots" content="index,follow"><meta name="theme-color" content="#111111">
+  <link rel="canonical" href="https://koshijpn.github.io/articles/separate-test-traffic/">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="Koshi Developer Portfolio"><meta property="og:locale" content="ja_JP"><meta property="og:url" content="https://koshijpn.github.io/articles/separate-test-traffic/"><meta property="og:title" content="テストと自分のアクセスを実ユーザーから切り分ける | Koshi"><meta property="og:description" content="GA4とClarityに混ざる開発環境、自動テスト、自分のアクセスを分け、小さなサイトの数字を読み違えないための基準。"><meta property="og:image" content="https://koshijpn.github.io/img/og/portfolio-og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="テストと自分のアクセスを実ユーザーから切り分ける | Koshi"><meta name="twitter:description" content="GA4とClarityに混ざる開発環境、自動テスト、自分のアクセスを分け、小さなサイトの数字を読み違えないための基準。"><meta name="twitter:image" content="https://koshijpn.github.io/img/og/portfolio-og.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "テストと自分のアクセスを実ユーザーから切り分ける", "description": "GA4とClarityに混ざる開発環境、自動テスト、自分のアクセスを分け、小さなサイトの数字を読み違えないための基準。", "inLanguage": "ja", "author": {"@type": "Person", "@id": "https://koshijpn.com/#koshi", "name": "Koshi Sugawara"}, "publisher": {"@type": "Organization", "@id": "https://sleeplatelab.com/#organization", "name": "SLEEP LATE LAB"}, "dateCreated": "2026-08-12", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "image": "https://koshijpn.github.io/img/og/portfolio-og.png", "mainEntityOfPage": "https://koshijpn.github.io/articles/separate-test-traffic/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://koshijpn.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://koshijpn.github.io/articles/"}, {"@type": "ListItem", "position": 3, "name": "テストと自分のアクセスを実ユーザーから切り分ける", "item": "https://koshijpn.github.io/articles/separate-test-traffic/"}]}]}</script>
+  <link rel="icon" href="/favicon.svg?v=ksemicolon-20260809" type="image/svg+xml"><link rel="icon" href="/favicon.ico?v=ksemicolon-20260809" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ksemicolon-20260809"><link rel="manifest" href="/site.webmanifest?v=ksemicolon-20260809">
+  <link rel="stylesheet" href="../../css/style.css?v=20261225-1">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1495714980907540" crossorigin="anonymous"></script>
+</head>
+<body data-page="technical-article">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T6BQ47G3" title="Google Tag Manager" height="0" width="0" hidden></iframe></noscript>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+  <header class="site-header scrolled"><a class="site-mark" href="../../">KOSHI</a><a class="text-link" href="../">← Articles</a></header>
+  <main id="main-content" class="detail-main">
+    <article class="page-hero prose content-width" lang="ja" data-original-article>
+      <p class="eyebrow">ANALYTICS / DATA QUALITY</p>
+      <h1>テストと自分のアクセスを実ユーザーから切り分ける</h1>
+      <p class="article-meta">Koshi Sugawara ・ 初稿 <time datetime="2026-08-12">2026年8月12日</time> ・ 最終更新 <time datetime="2026-12-25">2026年12月25日</time></p>
+      <aside class="article-summary" lang="en" data-summary="en" hidden><h2>Summary in English</h2><p>On a small site, a few test visits can distort every rate. This article separates local development, automated tests, audits and the owner’s own visits from real users, and lists decisions that should wait until there is enough traffic.</p><p>The full article below is in Japanese.</p></aside>
+      <aside class="article-summary" lang="zh-TW" data-summary="zh-TW" hidden><h2>繁體中文摘要</h2><p>在小型網站上，少量測試流量就可能扭曲所有比率。本文將本機開發、自動測試、稽核與自己的瀏覽和真實使用者分開，並列出流量不足時不應急於下的判斷。</p><p>以下全文為日文。</p></aside>
+      <p class="lead">GA4とClarityに混ざる開発環境、自動テスト、自分のアクセスを分け、小さなサイトの数字を読み違えないための基準。</p>
+      <h2>実際に混ざっていたもの</h2>
+      <p>2026年8月の計測では、実ユーザーとみられるアクセスに加えて、次のような開発・検査由来のデータが混ざっていました。</p>
+      <ul><li><code>127.0.0.1</code></li><li><code>codex / audit</code></li><li><code>e2e / (not set)</code></li><li>自分自身による確認アクセス</li></ul>
+      <p>小規模サイトでは、数件のテストアクセスでも全体比率を大きく歪めます。たとえば実ユーザーが数人しかいない時期に、開発確認で10ページ閲覧すれば、ページ/セッションや平均滞在時間は簡単に別物になります。</p>
+      <h2>なぜ「全部のアクセス」をそのまま母数にしないのか</h2>
+      <p>問い合わせ率を計算するときに必要なのは、開発者自身や自動テストではなく、実際にサービスやPortfolioを見に来た外部ユーザーです。</p>
+      <p>そのため、現在は次の2つを分けて考えます。</p>
+      <p><strong>計測が正常に動いているか確認するためのテストトラフィック</strong> と <strong>集客・CV判断に使う実ユーザートラフィック</strong> です。</p>
+      <p>前者は必要ですが、後者のKPIに混ぜると「アクセスはあるのに問い合わせがない」という誤った判断につながります。</p>
+      <h2>今の切り分け基準</h2>
+      <h3>localhost / 127.0.0.1</h3>
+      <p>ローカル開発環境のページビューです。公開サイトの実ユーザー数には含めません。</p>
+      <h3>codex / audit</h3>
+      <p>AIや監査作業の確認用に付けた参照元です。計測確認には有用ですが、集客成果には含めません。</p>
+      <h3>e2e</h3>
+      <p>E2Eテストによるアクセスです。フォームや導線が動くかを確認するためのデータであり、顧客候補ではありません。</p>
+      <h3>自分自身のアクセス</h3>
+      <p>本番確認、記事確認、Contactテスト、スマートフォン表示確認など、自分で行った操作も別枠で扱います。</p>
+      <h2>GA4では何を見るか</h2>
+      <p>現段階では、単純なユーザー数だけではなく、次の順で確認します。</p>
+      <ol><li>source / medium</li><li>hostname・page location</li><li>campaign</li><li>イベント名</li><li><code>generate_lead</code> の有無</li></ol>
+      <p><code>codex / audit</code> や <code>e2e</code> のように識別できる値がある場合は、まず分析時に除外して実ユーザー候補の母数を作ります。</p>
+      <h2>Clarityでは何を見るか</h2>
+      <p>Clarityはセッション録画があるため、localhostや自分の操作が混ざっていると特に判断を誤りやすくなります。</p>
+      <p>実際に <code>127.0.0.1</code> が上位URLへ出ていたため、公開サイトのUX評価をするときは公開ドメインに限定して確認する必要がありました。</p>
+      <p>また、少人数の段階ではデッドクリックやクイックバックが1件あるだけで大きな割合になります。割合だけで修正せず、対象セッションを実際に確認します。</p>
+      <h2>小規模サイトでは「除外」より「ラベル付け」が先</h2>
+      <p>アクセスが少ない段階では、テストデータを完全に消してしまうよりも、<code>audit</code> や <code>e2e</code> など明確に識別できる形で残す方が便利です。</p>
+      <p>計測自体が壊れていないか確認できる一方、成果分析では簡単に除外できます。</p>
+      <p>このため現在は、テストを見えなくすることより、<strong>実ユーザーと確実に区別できる状態にすること</strong>を優先しています。</p>
+      <h2>100実ユーザーまでは何を判断しないか</h2>
+      <p>外部の実ユーザー母数が小さい間は、次の数値だけで大きな改修を決めません。</p>
+      <ul><li>CV率</li><li>離脱率</li><li>デッドクリック率</li><li>クイックバック率</li><li>平均滞在時間</li></ul>
+      <p>まず外部100実ユーザー程度まで母数を作り、そのうえでCTA・Contact・商品・記事導線のどこに問題があるかを判断します。</p>
+      <h2>この記事で一番重要だったこと</h2>
+      <p>問い合わせ0を見て最初に「サイトが悪い」と判断するのではなく、まず母数を確認することでした。</p>
+      <p>僕の環境では、GA4とClarityを見たことで、少ないアクセスの中にlocalhost・監査・E2E・自分の確認がかなり混ざることが分かりました。</p>
+      <p>そのため現在は、</p>
+      <p><strong>計測値 → テスト除外 → 実ユーザー母数 → CTA → form_start → generate_lead</strong></p>
+      <p>の順で判断しています。</p>
+      <p>記事を増やすことより先に、この母数を正しくすることが、改善を判断する土台になりました。</p>
+      <h2>関連ページ</h2>
+      <ul><li><a href="../analytics-single-load/">GA4・GTM・Clarityを重複させない実装</a></li><li><a href="../generate-lead-as-conversion/">問い合わせの成功だけを成果として数える理由</a></li></ul>
+    </article>
+  </main>
+  <footer><nav aria-label="Footer"><a href="../../">Home</a><a href="../../articles/">Articles</a><a href="../../case-study/">Case Studies</a><a href="../../contact/">Contact</a></nav><p id="footer"></p></footer>
+  <script src="../../js/locale-resolver.js?v=20261225-1"></script><script src="../../js/main.js?v=20261225-1"></script>
+</body>
+</html>

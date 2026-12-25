@@ -1,124 +1,39 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-T6BQ47G3');</script>
-  <!-- End Google Tag Manager -->
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Engineering Case Studies | Koshi Sugawara Developer Portfolio</title>
-  <meta name="description" content="課題定義・アーキテクチャ制約・トラブル障害復旧・自動検証パイプラインの意思決定プロセスを示すEngineering Case Studies。">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>開発ケーススタディと失敗の記録 | Koshi Developer Portfolio</title>
+  <meta name="description" content="課題、設計判断、失敗の原因、修正、再検証の結果をまとめたWeb開発のケーススタディ集。">
+  <meta name="author" content="Koshi Sugawara"><meta name="robots" content="index,follow"><meta name="theme-color" content="#111111">
   <link rel="canonical" href="https://koshijpn.github.io/case-study/">
-  <link rel="alternate" hreflang="ja" href="https://koshijpn.github.io/case-study/">
-  <link rel="alternate" hreflang="en" href="https://koshijpn.github.io/case-study/?lang=en">
-  <link rel="alternate" hreflang="zh-Hant" href="https://koshijpn.github.io/case-study/?lang=zh-TW">
-  <link rel="alternate" hreflang="x-default" href="https://koshijpn.github.io/case-study/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Engineering Case Studies | Koshi Sugawara Developer Portfolio">
-  <meta property="og:description" content="課題・実施内容・検証結果・学びをGitと自動テスト証拠とともに公開するケーススタディ。">
-  <meta property="og:url" content="https://koshijpn.github.io/case-study/">
-  <meta property="og:image" content="https://koshijpn.github.io/img/og/portfolio-og.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/favicon.svg?v=ksemicolon-20260809" type="image/svg+xml">
-  <link rel="icon" href="/favicon.ico?v=ksemicolon-20260809" sizes="any">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ksemicolon-20260809">
-  <link rel="manifest" href="/site.webmanifest?v=ksemicolon-20260809">
-  <link rel="stylesheet" href="../css/style.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Engineering Case Studies","url":"https://koshijpn.github.io/case-study/","author":{"@id":"https://koshijpn.com/#koshi"}}</script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1495714980907540"
-     crossorigin="anonymous"></script>
+  <link rel="alternate" hreflang="ja" href="https://koshijpn.github.io/case-study/"><link rel="alternate" hreflang="en" href="https://koshijpn.github.io/case-study/?lang=en"><link rel="alternate" hreflang="zh-Hant" href="https://koshijpn.github.io/case-study/?lang=zh-TW"><link rel="alternate" hreflang="x-default" href="https://koshijpn.github.io/case-study/">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Koshi Developer Portfolio"><meta property="og:locale" content="ja_JP"><meta property="og:url" content="https://koshijpn.github.io/case-study/"><meta property="og:title" content="開発ケーススタディと失敗の記録 | Koshi Developer Portfolio"><meta property="og:description" content="課題、設計判断、失敗の原因、修正、再検証の結果をまとめたWeb開発のケーススタディ集。"><meta property="og:image" content="https://koshijpn.github.io/img/og/portfolio-og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="開発ケーススタディと失敗の記録 | Koshi Developer Portfolio"><meta name="twitter:description" content="課題、設計判断、失敗の原因、修正、再検証の結果をまとめたWeb開発のケーススタディ集。"><meta name="twitter:image" content="https://koshijpn.github.io/img/og/portfolio-og.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "開発ケーススタディと失敗の記録 | Koshi Developer Portfolio", "description": "課題、設計判断、失敗の原因、修正、再検証の結果をまとめたWeb開発のケーススタディ集。", "url": "https://koshijpn.github.io/case-study/", "inLanguage": "ja", "author": {"@type": "Person", "@id": "https://koshijpn.com/#koshi", "name": "Koshi Sugawara"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://koshijpn.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Case Studies", "item": "https://koshijpn.github.io/case-study/"}]}]}</script>
+  <link rel="icon" href="/favicon.svg?v=ksemicolon-20260809" type="image/svg+xml"><link rel="icon" href="/favicon.ico?v=ksemicolon-20260809" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ksemicolon-20260809"><link rel="manifest" href="/site.webmanifest?v=ksemicolon-20260809">
+  <link rel="stylesheet" href="../css/style.css?v=20261225-1">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1495714980907540" crossorigin="anonymous"></script>
 </head>
 <body data-page="detail">
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T6BQ47G3" title="Google Tag Manager" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <a class="skip-link" href="#main-content">Skip to content</a>
-
-  <header class="site-header scrolled">
-    <a class="site-mark" href="../">KOSHI</a>
-    <a class="text-link" href="../">← Portfolio</a>
-  </header>
-
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T6BQ47G3" title="Google Tag Manager" height="0" width="0" hidden></iframe></noscript>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+  <header class="site-header scrolled"><a class="site-mark" href="../">KOSHI</a><a class="text-link" href="../">← Portfolio</a></header>
   <main id="main-content" class="detail-main">
-    <header class="page-hero content-width">
-      <p class="eyebrow">ENGINEERING CASE STUDIES</p>
-      <h1>作られたコードと、その裏にある設計判断。</h1>
-      <p>ProblemからKnown Limitations、Lessons Learnedまで、リポジトリ履歴とテストログで客観検証できるエンジニアリングケーススタディです。</p>
-    </header>
-
-    <section class="section section-muted">
-      <div class="evidence-project-list content-width">
-
-        <article class="evidence-project">
-          <div>
-            <span class="status-label status-production">Production</span>
-            <h2>Developer Portfolio</h2>
-            <p><strong>課題:</strong> ビルドステップ無しの静的構成で多言語・GitHub API・SEO・CORSフォーム保護をどう高信頼に統合するか。</p>
-            <p><strong>実施内容:</strong> Pure HTML/CSS/JS でロケール分離・Simple CORS API・JSON-LD・GitHub Actionsデプロイを構築。</p>
-            <p><strong>結果:</strong> 26 HTML / 23 Indexable URLのSite Audit合格、Orphan 0件、公開本体HTTP 200。問い合わせAPIは外部サイトのメンテナンス中につき一時利用不可。</p>
-          </div>
-          <p class="project-links"><a href="../projects/portfolio/" data-track="case_study_view">Read Case Study →</a></p>
-        </article>
-
-        <article class="evidence-project">
-          <div>
-            <span class="status-label status-beta">Beta</span>
-            <h2>Visual Dictionary</h2>
-            <p><strong>課題:</strong> 初期化時のCanvasロード失敗と旧Service Workerキャッシュが重なった障害からの完全復旧。</p>
-            <p><strong>実施内容:</strong> indexedDB リセット、Pre-flight verify スクリプト構築、Fallback Canvas レンダラーを実装。</p>
-            <p><strong>結果:</strong> オフライン時の表示完全補填と自動アセット整合性テストをパス。</p>
-          </div>
-          <p class="project-links"><a href="../projects/visual-dictionary/" data-track="case_study_view">Read Case Study →</a></p>
-        </article>
-
-        <article class="evidence-project">
-          <div>
-            <span class="status-label status-beta">Beta</span>
-            <h2>ONII Media</h2>
-            <p><strong>課題:</strong> 多言語メディアにおける URL 構造とロケールリゾルバの競合による SEO クロール阻害。</p>
-            <p><strong>実施内容:</strong> Subpath i18n ルーティング分離、自動 hreflang 生成、16/16 ユニットテスト導入。</p>
-            <p><strong>结果:</strong> 16/16 ユニットテスト ALL PASS、重複メタデータ排除を検証。</p>
-          </div>
-          <p class="project-links"><a href="../projects/onii-media/" data-track="case_study_view">Read Case Study →</a></p>
-        </article>
-
-        <article class="evidence-project">
-          <div>
-            <span class="status-label status-wip">WIP</span>
-            <h2>HOKKAI TRACE</h2>
-            <p><strong>課題:</strong> 位置情報データを取り扱うウェブアプリのプライバシー安全と公開デプロイの自動判定。</p>
-            <p><strong>実施内容:</strong> LocalStorage 完結設計、OpenLayers レンダラー、手動承認付き Python CI パイプラインを開発。</p>
-            <p><strong>結果:</strong> 外部サーバーへの位置情報ゼロ送信を証明、安全な段階公開フローを確立。</p>
-          </div>
-          <p class="project-links"><a href="../projects/hokkai-trace/" data-track="case_study_view">Read Case Study →</a></p>
-        </article>
-
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="content-width beyond-panel">
-        <p class="eyebrow">SHORT FORM TROUBLESHOOTING</p>
-        <h2>Development Notes</h2>
-        <p>個別トラブルの技術デバッグ判断を Problem → Investigation → Solution → Evidence → Lesson の5ステップで短くまとめています。</p>
-        <a class="button button-dark" href="../development-notes/" data-track="development_note_view">Dev Notesを見る →</a>
-      </div>
-    </section>
+    <header class="page-hero content-width"><p class="eyebrow">CASE STUDIES</p><h1>何を作り、どこで失敗し、どう直したか。</h1><p>完成した画面だけでなく、判断の理由と確認できていないことも書いています。</p></header>
+    <section class="section section-muted" aria-labelledby="cases-title"><div class="section-heading"><span class="heading-line"></span><p>01</p><h2 id="cases-title">開発事例</h2></div><div class="card-grid content-width">
+      <article class="info-card"><span class="status-label status-production">Production</span><h3><a href="../projects/portfolio/" data-track="case_study_view">Developer Portfolio</a></h3><p>ビルド工程なしで、多言語、GitHub API、検索対応、問い合わせを一つの静的サイトにまとめた事例。</p><p class="info-card-action" aria-hidden="true">事例を読む →</p></article>
+      <article class="info-card"><span class="status-label status-prototype">Prototype</span><h3><a href="../projects/next-jobs/" data-track="case_study_view">Next Jobs</a></h3><p>SvelteKitとPocketBase APIをつないだ求人サイトの試作。</p><p class="info-card-action" aria-hidden="true">事例を読む →</p></article>
+      <article class="info-card"><span class="status-label status-prototype">Prototype</span><h3><a href="../projects/next-ecomm/" data-track="case_study_view">Next Ecomm</a></h3><p>画面とAPIを分けて作ったECサイトの試作。</p><p class="info-card-action" aria-hidden="true">事例を読む →</p></article>
+      <article class="info-card"><span class="status-label status-client">Client</span><h3><a href="../projects/corporate-website/" data-track="case_study_view">Corporate Website</a></h3><p>企画から公開まで担当した企業サイト。社名とURLは非公開。</p><p class="info-card-action" aria-hidden="true">事例を読む →</p></article>
+    </div></section>
+    <section class="section" id="failure-records" aria-labelledby="failure-title"><div class="section-heading"><span class="heading-line"></span><p>02</p><h2 id="failure-title">失敗から直した記録</h2></div><p class="section-intro content-width">失敗、原因、修正、再検証、学びの順にまとめています。確認が残っているものは、残っていると書きます。</p><div class="notes-list content-width">
+        <article id="contact-preflight"><p class="eyebrow">CORS / CONTACT FORM</p><h3>コマンドでは送れるのに、ブラウザからは送れない</h3><dl class="note-sequence"><div><dt>失敗</dt><dd>このサイトの問い合わせフォームが、コマンドからの試験では成功するのに、実際のブラウザでは送信できませんでした。</dd></div><div><dt>原因</dt><dd>通信に独自のヘッダーを足したため、ブラウザが送信前の確認（プリフライト）を行い、その確認が受付側で遮断されていました。</dd></div><div><dt>修正</dt><dd>独自ヘッダーをやめ、確認が不要な単純な通信へ戻しました。送信時刻の初期化漏れも同時に直しています。</dd></div><div><dt>再検証</dt><dd>2026年8月18日、本番のブラウザから送信し、受付の成功とメールの到着まで確認しました。</dd></div><div><dt>学び</dt><dd>コマンドは、ブラウザの安全確認を通りません。最後の試験は、利用者と同じ道具で行います。</dd></div></dl><p><a class="text-link" href="../articles/contact-form-cors-csrf/">技術記事で詳しく読む →</a></p></article>
+        <article id="clarity-csp"><p class="eyebrow">CSP / ANALYTICS</p><h3>計測タグは入っているのに、記録が届かない</h3><dl class="note-sequence"><div><dt>失敗</dt><dd>操作記録ツールのMicrosoft Clarityを読み込んでも、記録に必要な通信の一部が届きませんでした。</dd></div><div><dt>原因</dt><dd>読み込み元を制限する安全設定（CSP）で、最初のファイルだけを許可し、その後に使われる別の配信先を許可していませんでした。</dd></div><div><dt>修正</dt><dd>必要な配信先だけを、読み込み、画像、通信、フレームの各項目へ追加しました。</dd></div><div><dt>再検証</dt><dd>2026年12月25日の検査で、3つの計測タグが各ページで1回ずつ読み込まれ、CSP違反が出ないことを確認しました。</dd></div><div><dt>学び</dt><dd>安全設定と外部ツールは一組で変更します。画面が正常でも、開発者用の記録まで確かめます。</dd></div></dl><p><a class="text-link" href="../articles/analytics-single-load/">計測の実装記事を読む →</a></p></article>
+        <article id="language-mismatch"><p class="eyebrow">I18N / ACCESSIBILITY</p><h3>韓国語のページと名乗りながら、本文は日本語だった</h3><dl class="note-sequence"><div><dt>失敗</dt><dd>このサイトの詳細ページは、韓国語やスペイン語などを選ぶと、言語の宣言だけが切り替わり、本文は日本語のままでした。</dd></div><div><dt>原因</dt><dd>翻訳がある言語と、選べる言語を区別していませんでした。読み上げソフトや検索エンジンには誤った言語を伝えていたことになります。</dd></div><div><dt>修正</dt><dd>翻訳のない言語では英語（簡体字中国語では繁体字）を表示し、言語の宣言も実際の表示に合わせました。別言語で表示していることも案内します。</dd></div><div><dt>再検証</dt><dd>8言語で全ページをブラウザ表示し、宣言した言語と本文の言語が合うことを自動で確かめました。</dd></div><div><dt>学び</dt><dd>対応言語の数ではなく、最後まで読める言語の数を数えます。</dd></div></dl><p><a class="text-link" href="../articles/multilingual-static-portfolio/">多言語設計の記事を読む →</a></p></article>
+    </div></section>
+    <section class="section section-muted"><div class="content-width beyond-panel"><h2>開発メモ</h2><p>一つの問題を短くまとめた記録です。</p><a class="button button-dark" href="../development-notes/" data-track="development_note_view">開発メモを読む</a></div></section>
   </main>
-
-  <footer>
-    <nav>
-      <a href="../">Home</a>
-      <a href="../projects.html">Projects</a>
-      <a href="../articles/">Articles</a>
-      <a href="../development-notes/">Dev Notes</a>
-    </nav>
-    <p id="footer"></p>
-  </footer>
-  <script src="../js/locale-resolver.js?v=20260812-2"></script>
-  <script src="../js/main.js?v=20260813-1"></script>
+  <footer><nav aria-label="Footer"><a href="../">Home</a><a href="../projects.html">Projects</a><a href="../articles/">Articles</a><a href="../development-notes/">Dev Notes</a></nav><p id="footer"></p></footer>
+  <script src="../js/locale-resolver.js?v=20261225-1"></script><script src="../js/main.js?v=20261225-1"></script>
 </body>
 </html>

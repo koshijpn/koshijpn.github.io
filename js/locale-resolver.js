@@ -1,5 +1,5 @@
 // Shared across Koshi sites.
-// Priority: manual > stored > URL > JP/TW country hint > browser > English.
+// Priority: manual > URL > stored > JP/TW country hint > browser > English.
 // Country is only an initial UI-language hint and never overrides a choice.
 (function (global) {
   "use strict";

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>フレームワークもビルドも使わずに運用する理由 | Koshi</title>
+  <meta name="description" content="開発者ポートフォリオを、HTML・CSS・Vanilla JavaScriptだけで運用している理由と、その構成が向かない場面の整理。">
+  <meta name="author" content="Koshi Sugawara"><meta name="robots" content="index,follow"><meta name="theme-color" content="#111111">
+  <link rel="canonical" href="https://koshijpn.github.io/articles/no-framework-no-build/">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="Koshi Developer Portfolio"><meta property="og:locale" content="ja_JP"><meta property="og:url" content="https://koshijpn.github.io/articles/no-framework-no-build/"><meta property="og:title" content="フレームワークもビルドも使わずに運用する理由 | Koshi"><meta property="og:description" content="開発者ポートフォリオを、HTML・CSS・Vanilla JavaScriptだけで運用している理由と、その構成が向かない場面の整理。"><meta property="og:image" content="https://koshijpn.github.io/img/og/portfolio-og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="フレームワークもビルドも使わずに運用する理由 | Koshi"><meta name="twitter:description" content="開発者ポートフォリオを、HTML・CSS・Vanilla JavaScriptだけで運用している理由と、その構成が向かない場面の整理。"><meta name="twitter:image" content="https://koshijpn.github.io/img/og/portfolio-og.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "フレームワークもビルドも使わずに運用する理由", "description": "開発者ポートフォリオを、HTML・CSS・Vanilla JavaScriptだけで運用している理由と、その構成が向かない場面の整理。", "inLanguage": "ja", "author": {"@type": "Person", "@id": "https://koshijpn.com/#koshi", "name": "Koshi Sugawara"}, "publisher": {"@type": "Organization", "@id": "https://sleeplatelab.com/#organization", "name": "SLEEP LATE LAB"}, "dateCreated": "2026-08-12", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "image": "https://koshijpn.github.io/img/og/portfolio-og.png", "mainEntityOfPage": "https://koshijpn.github.io/articles/no-framework-no-build/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://koshijpn.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://koshijpn.github.io/articles/"}, {"@type": "ListItem", "position": 3, "name": "フレームワークもビルドも使わずに運用する理由", "item": "https://koshijpn.github.io/articles/no-framework-no-build/"}]}]}</script>
+  <link rel="icon" href="/favicon.svg?v=ksemicolon-20260809" type="image/svg+xml"><link rel="icon" href="/favicon.ico?v=ksemicolon-20260809" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ksemicolon-20260809"><link rel="manifest" href="/site.webmanifest?v=ksemicolon-20260809">
+  <link rel="stylesheet" href="../../css/style.css?v=20261225-1">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1495714980907540" crossorigin="anonymous"></script>
+</head>
+<body data-page="technical-article">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T6BQ47G3" title="Google Tag Manager" height="0" width="0" hidden></iframe></noscript>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+  <header class="site-header scrolled"><a class="site-mark" href="../../">KOSHI</a><a class="text-link" href="../">← Articles</a></header>
+  <main id="main-content" class="detail-main">
+    <article class="page-hero prose content-width" lang="ja" data-original-article>
+      <p class="eyebrow">STATIC WEB / ARCHITECTURE</p>
+      <h1>フレームワークもビルドも使わずに運用する理由</h1>
+      <p class="article-meta">Koshi Sugawara ・ 初稿 <time datetime="2026-08-12">2026年8月12日</time> ・ 最終更新 <time datetime="2026-12-25">2026年12月25日</time></p>
+      <aside class="article-summary" lang="en" data-summary="en" hidden><h2>Summary in English</h2><p>Why this portfolio runs on plain HTML, CSS and JavaScript: it is easy to resume on another Mac, changes are easy to review after AI-assisted edits, and publishing has few moving parts. The article also names the cases where a framework is the better choice.</p><p>The full article below is in Japanese.</p></aside>
+      <aside class="article-summary" lang="zh-TW" data-summary="zh-TW" hidden><h2>繁體中文摘要</h2><p>說明此作品集為何只使用HTML、CSS與JavaScript：更換Mac後容易繼續、AI協助修改後容易檢查差異、發布流程簡單；同時列出較適合使用框架的情況。</p><p>以下全文為日文。</p></aside>
+      <p class="lead">開発者ポートフォリオを、HTML・CSS・Vanilla JavaScriptだけで運用している理由と、その構成が向かない場面の整理。</p>
+      <p>公開中のDeveloper Portfolio <code>koshijpn.github.io</code> の実コードをもとに、いまの構成を選んだ理由をまとめる。</p>
+      <h2>なぜframeworkなしなのか</h2>
+      <p>現在のDeveloper Portfolioは、Semantic HTML5、CSS3、Vanilla JavaScriptを中心に作っている。ReactやVueのようなframeworkを使っていないだけでなく、npm installやbuild stepも不要な構成にしている。</p>
+      <p>これは「frameworkが嫌いだから」ではない。ポートフォリオとして必要な機能に対して、構成を複雑にしすぎない方が運用しやすいと判断したからだ。</p>
+      <p>このサイトで必要なのは、主に次の機能だった。</p>
+      <ul><li>複数ページの作品紹介</li><li>多言語UI</li><li>GitHub APIからの公開データ取得</li><li>Search Console / SEO向けの静的meta</li><li>GA4 / GTM / Microsoft Clarity</li><li>JSON-LD</li><li>Contactや商用サイトへの導線</li><li>GitHub Pagesでの公開</li></ul>
+      <p>この範囲なら、HTML / CSS / JavaScriptだけでも成立する。</p>
+      <h2>buildなしにしている実際のメリット</h2>
+      <p>HTML、CSS、JavaScriptを書いたとおりにGitHub Pagesから配信している。変換や結合の工程はない。公開時には、サイトの検査と、内部向けの文書を除く処理だけを行う。</p>
+      <p>つまり、基本は</p>
+      <p><code>編集 → 検査 → commit → push → GitHub Pages</code></p>
+      <p>で公開できる。</p>
+      <p>別Macへ移った場合も、package versionやlockfileを合わせてbuildし直す必要がない。複数MacとAIコーディングツールを併用している自分の運用では、この単純さはかなり大きい。</p>
+      <p>ローカル確認も、例えば次だけで動かせる。</p>
+      <pre tabindex="0"><code>python3 -m http.server 8000</code></pre>
+      <p>複数repoを同時に管理していると、各repoで異なるpackage managerやruntimeを維持するだけでも管理項目が増える。Portfolioについては、その負担を増やさない設計にしている。</p>
+      <h2>JavaScriptは「静的HTMLに少し足す」以上に使っている</h2>
+      <p>frameworkなしと言っても、完全な固定HTMLだけではない。</p>
+      <p>実際にはJavaScriptで、GitHub公開データ、プロジェクト情報、キャリア情報、多言語UI、locale判定、Analyticsなどを扱っている。</p>
+      <p>主なファイルの役割は次のとおり。</p>
+      <ul><li><code>js/projects.js</code>：プロジェクト・スキル情報</li><li><code>js/career.js</code>：時点によって変わる学歴等のデータ</li><li><code>js/i18n.js</code> / <code>js/i18n-full.js</code>：翻訳</li><li><code>js/github.js</code>：GitHub公開情報とfallback</li><li><code>js/locale-resolver.js</code>：表示言語判定</li><li><code>js/main.js</code>：共通処理とAnalytics</li></ul>
+      <p>「frameworkを使わない」と「構造を作らない」は別だと思っている。</p>
+      <h2>8言語を静的サイトで扱う</h2>
+      <p>このPortfolioは多言語対応も入れている。</p>
+      <p>表示言語は、次の順番で決めている。</p>
+      <p><code>手動選択 → URLの指定 → 保存した選択 → 国のヒント → ブラウザ言語 → 英語</code></p>
+      <p>特に意識したのは、IPアドレスを直接取得して言語を固定しないことだった。</p>
+      <p>国のヒントには端末のタイムゾーンだけを使う。日本なら日本語、台湾なら繁体字中国語を最初に表示するが、利用者が一度言語を選べば、以後はその選択を優先する。</p>
+      <h2>GitHub APIはfallback前提</h2>
+      <p>GitHubの公開情報を表示する部分では、APIだけに依存しない。</p>
+      <p>代表的な実績はサイト内のデータとして持ち、APIからは公開リポジトリの補足情報だけを取得する。取得に失敗したときは古い数字を出さず、その旨とGitHubへのリンクを表示する。</p>
+      <p>Portfolioは「APIデモ」ではなく、作品を見てもらうページなので、GitHub側の一時的な問題で肝心の実績が空になる方が困る。</p>
+      <h2>Analyticsも静的サイト側で管理している</h2>
+      <p>現在確認できるAnalytics構成は、</p>
+      <ul><li>Google Tag Manager</li><li>GA4</li><li>Microsoft Clarity</li></ul>
+      <p>同じ計測を二重に読み込まないよう、<code>js/main.js</code> 側で確認してから追加している。</p>
+      <p>実際、以前GA4とClarityの数字を確認したときにはlocalhostや開発確認のアクセスも混ざっていた。このため現在は「タグを入れれば終わり」ではなく、計測の中身まで確認する方針に変えている。</p>
+      <h2>静的サイトでもSEOはかなり作り込める</h2>
+      <p>現在のPortfolioには、ページ固有のtitle / description / canonical、Open Graph、Twitter Cards、Schema.org JSON-LD、sitemapなどを入れている。</p>
+      <p>静的サイトだからSEOが弱い、という前提では考えていない。</p>
+      <p>むしろページごとに出力内容が明確なので、自分で全部追える点はメリットになっている。</p>
+      <h2>もちろんframeworkなしが常に正解ではない</h2>
+      <p>この構成をすべてのWebアプリに使うつもりはない。</p>
+      <p>状態管理が複雑なアプリ、認証、管理画面、リアルタイム処理、大量のコンポーネント再利用が必要なら、ReactやSvelteなどを使う方が自然なケースもある。</p>
+      <p>実際、自分の別プロジェクトにはSvelteやReact系のものもある。</p>
+      <p>Developer Portfolioでframeworkなしなのは、「技術的にできないから」ではなく、<strong>このサイトの目的に対して今は必要ないから</strong>という判断だ。</p>
+      <h2>AI開発との相性</h2>
+      <p>CodexやAntigravityのようなAIコーディングツールと併用する場合も、構成が単純だと差分を追いやすい。</p>
+      <p>AIが変更したあと、</p>
+      <pre tabindex="0"><code>git diff --stat
+git diff --check
+git status -sb</code></pre>
+      <p>を見れば、何が変わったか把握しやすい。</p>
+      <p>package更新や自動生成ファイルが大量に出ないため、「AIが本当に必要な変更だけしたか」を確認しやすいのも利点だった。</p>
+      <h2>今の結論</h2>
+      <p>現在のDeveloper Portfolioは、</p>
+      <p><strong>HTML + CSS + Vanilla JS + GitHub API + GitHub Pages</strong></p>
+      <p>というかなり単純な構成にしている。</p>
+      <p>ただし中身は、多言語、fallback、Analytics、SEO、JSON-LDなどを個別に組み合わせている。</p>
+      <p>自分にとって重要なのはframeworkの有無ではなく、</p>
+      <p><strong>壊れにくい / 追いやすい / 別Macでも再開しやすい / 公開まで短い</strong></p>
+      <p>ことだった。</p>
+      <p>今後、機能が増えてこの前提が崩れたらframeworkへ移す可能性はある。ただ、現時点ではbuild stepを増やすより、この構成のまま集客・計測・問い合わせ導線を改善する方を優先している。</p>
+      <h2>関連ページ</h2>
+      <ul><li><a href="../multilingual-static-portfolio/">多言語静的ポートフォリオの設計</a></li><li><a href="../github-api-fallback/">GitHub APIが落ちても壊れない表示の設計</a></li><li><a href="../../projects/portfolio/">Developer Portfolioの事例</a></li></ul>
+    </article>
+  </main>
+  <footer><nav aria-label="Footer"><a href="../../">Home</a><a href="../../articles/">Articles</a><a href="../../case-study/">Case Studies</a><a href="../../contact/">Contact</a></nav><p id="footer"></p></footer>
+  <script src="../../js/locale-resolver.js?v=20261225-1"></script><script src="../../js/main.js?v=20261225-1"></script>
+</body>
+</html>

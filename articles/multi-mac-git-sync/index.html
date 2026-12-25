@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>複数のMacでGitHub環境を安全に同期する方法 | Koshi</title>
+  <meta name="description" content="複数のMacとリポジトリを行き来しても作業を失わず、秘密情報も載せないために固定したGitの手順。">
+  <meta name="author" content="Koshi Sugawara"><meta name="robots" content="index,follow"><meta name="theme-color" content="#111111">
+  <link rel="canonical" href="https://koshijpn.github.io/articles/multi-mac-git-sync/">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="Koshi Developer Portfolio"><meta property="og:locale" content="ja_JP"><meta property="og:url" content="https://koshijpn.github.io/articles/multi-mac-git-sync/"><meta property="og:title" content="複数のMacでGitHub環境を安全に同期する方法 | Koshi"><meta property="og:description" content="複数のMacとリポジトリを行き来しても作業を失わず、秘密情報も載せないために固定したGitの手順。"><meta property="og:image" content="https://koshijpn.github.io/img/og/portfolio-og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="複数のMacでGitHub環境を安全に同期する方法 | Koshi"><meta name="twitter:description" content="複数のMacとリポジトリを行き来しても作業を失わず、秘密情報も載せないために固定したGitの手順。"><meta name="twitter:image" content="https://koshijpn.github.io/img/og/portfolio-og.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "複数のMacでGitHub環境を安全に同期する方法", "description": "複数のMacとリポジトリを行き来しても作業を失わず、秘密情報も載せないために固定したGitの手順。", "inLanguage": "ja", "author": {"@type": "Person", "@id": "https://koshijpn.com/#koshi", "name": "Koshi Sugawara"}, "publisher": {"@type": "Organization", "@id": "https://sleeplatelab.com/#organization", "name": "SLEEP LATE LAB"}, "dateCreated": "2026-08-12", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "image": "https://koshijpn.github.io/img/og/portfolio-og.png", "mainEntityOfPage": "https://koshijpn.github.io/articles/multi-mac-git-sync/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://koshijpn.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://koshijpn.github.io/articles/"}, {"@type": "ListItem", "position": 3, "name": "複数のMacでGitHub環境を安全に同期する方法", "item": "https://koshijpn.github.io/articles/multi-mac-git-sync/"}]}]}</script>
+  <link rel="icon" href="/favicon.svg?v=ksemicolon-20260809" type="image/svg+xml"><link rel="icon" href="/favicon.ico?v=ksemicolon-20260809" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ksemicolon-20260809"><link rel="manifest" href="/site.webmanifest?v=ksemicolon-20260809">
+  <link rel="stylesheet" href="../../css/style.css?v=20261225-1">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1495714980907540" crossorigin="anonymous"></script>
+</head>
+<body data-page="technical-article">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T6BQ47G3" title="Google Tag Manager" height="0" width="0" hidden></iframe></noscript>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+  <header class="site-header scrolled"><a class="site-mark" href="../../">KOSHI</a><a class="text-link" href="../">← Articles</a></header>
+  <main id="main-content" class="detail-main">
+    <article class="page-hero prose content-width" lang="ja" data-original-article>
+      <p class="eyebrow">GIT / MULTI-DEVICE</p>
+      <h1>複数のMacでGitHub環境を安全に同期する方法</h1>
+      <p class="article-meta">Koshi Sugawara ・ 初稿 <time datetime="2026-08-12">2026年8月12日</time> ・ 最終更新 <time datetime="2026-12-25">2026年12月25日</time></p>
+      <aside class="article-summary" lang="en" data-summary="en" hidden><h2>Summary in English</h2><p>The fixed Git routine used to move work between Macs: pull first, check before committing, push before leaving. It includes a safer batch loop, a dry run to catch secrets, and what not to do when a conflict appears.</p><p>The full article below is in Japanese.</p></aside>
+      <aside class="article-summary" lang="zh-TW" data-summary="zh-TW" hidden><h2>繁體中文摘要</h2><p>介紹在多台Mac間移動工作的固定Git流程：開始先pull、提交前檢查、離開前push；包含較安全的批次處理、以dry run找出敏感資訊，以及發生衝突時不應採取的做法。</p><p>以下全文為日文。</p></aside>
+      <p class="lead">複数のMacとリポジトリを行き来しても作業を失わず、秘密情報も載せないために固定したGitの手順。</p>
+      <p>僕の個人開発環境では、複数のMacから同じGitHubリポジトリを触ります。しかも1つのrepoだけではなく、複数のプロジェクトをまとめて切り替えるため、あるMacで途中まで進めた変更を別のMacで開いたときに「どちらが最新か」が分からなくなる問題が実際に起きました。</p>
+      <p>そこで、各repoをGitHub上で復旧可能な状態にするため、<code>status → diff check → add → commit → push</code>をまとめて行うシェル処理を作りました。最初は自分のフォルダ構成とglobが合わず、<code>zsh: no matches found</code>で止まることもありました。つまり、この記事の手順は最初から完成していたテンプレートではなく、実際のMac間移動で困って修正していった運用です。</p>
+      <p>この記事ではGitの一般論を網羅するのではなく、<strong>複数Mac・複数repo・AIコーディングツールを併用する自分の環境で、作業を失わず引き継ぐために固定した順番</strong>だけをまとめます。</p>
+      <h2>まずGitHubを「復旧できる正本」にする</h2>
+      <p>ローカルMacごとに状態を持つのではなく、基本はGitHub上のリポジトリを復旧可能な正本として扱います。</p>
+      <p>重要なのは、作業終了時に必ず変更をcommitし、pushしておくことです。</p>
+      <p>理想は、どのMacが壊れても、別Macでcloneまたはpullすれば作業を再開できる状態です。</p>
+      <h2>作業開始時は必ずpullから</h2>
+      <p>別Macで作業を始める前に、まず現在のブランチと状態を確認します。</p>
+      <pre tabindex="0"><code>git status -sb
+git branch --show-current
+git pull --rebase</code></pre>
+      <p><code>git pull --rebase</code>を使うと、単純な同期で不要なmerge commitが増えにくくなります。</p>
+      <p>ただし、ローカルに未commit変更がある状態で無理にpullしないことが大切です。</p>
+      <h2>作業終了時は「確認 → commit → push」</h2>
+      <p>僕は複数repoをまとめて触ることが多いため、終了時は次の流れを固定しています。</p>
+      <pre tabindex="0"><code>git status -sb
+git diff --check
+git add -A --dry-run
+git add -A
+git commit -m "WIP: handoff progress"
+git push -u origin "$(git branch --show-current)"</code></pre>
+      <p><code>--dry-run</code> は、何が追加されるかを先に見るための確認です。<code>.env</code>、鍵、個人情報、大きな不要ファイルが並んでいたら、ここで止めて <code>.gitignore</code> に加えます。一度pushした秘密情報は、履歴から消しても漏れたものとして扱い、発行し直す必要があります。</p>
+      <p><code>git diff --check</code>を先に入れることで、余計な空白や一部の差分エラーを早めに見つけられます。</p>
+      <p>変更がない場合はcommitを作らず、そのままpush確認だけで十分です。</p>
+      <h2>複数repoは一括処理すると楽</h2>
+      <p>複数の個人開発リポジトリを同じ親フォルダで管理している場合、簡単なシェルループで状態確認とpushをまとめられます。</p>
+      <pre tabindex="0"><code>for gitdir in ~/Desktop/myworks/*/.git; do
+  repo="${gitdir%/.git}"
+  echo "===== $repo ====="
+  cd "$repo" || continue
+  git status -sb
+  git diff --check || continue
+  git add -u
+  if ! git diff --cached --quiet; then
+    git commit -m "WIP: handoff progress"
+  fi
+  branch="$(git branch --show-current)"
+  git push -u origin "$branch"
+done</code></pre>
+      <p>一括処理では、すでに管理しているファイルだけを対象にする <code>git add -u</code> を使います。新しいファイルまで自動で追加すると、秘密情報を見落とすおそれがあるためです。新規ファイルはrepoごとに確認して追加します。公開repoのmainが自動で本番に反映される場合は、対象から外すか作業用ブランチに切り替えてから実行します。</p>
+      <p>環境によって親フォルダは異なるので、自分の構成に合わせて変更します。</p>
+      <h2>別Macに移るときの基本ルール</h2>
+      <p>僕は次のルールにすると事故が減りました。</p>
+      <ol><li>作業終了前にpushする</li><li>別Macでは作業前にpullする</li><li>未commit変更を残したままMacを切り替えない</li><li>大きな変更はブランチを分ける</li><li>push前に<code>git status</code>と<code>git diff --check</code>を見る</li><li>GitHub上で最新commitが見えることを確認する</li></ol>
+      <h2>AIコーディングツールを使う場合はさらに注意</h2>
+      <p>CodexやAntigravityのようなAIコーディングツールを使う場合、短時間で多くのファイルが変更されることがあります。</p>
+      <p>そのため、AIに作業させる前後で必ずGit状態を確認します。</p>
+      <h3>AI作業前</h3>
+      <pre tabindex="0"><code>git status -sb
+git pull --rebase</code></pre>
+      <h3>AI作業後</h3>
+      <pre tabindex="0"><code>git diff --stat
+git diff --check
+git status -sb</code></pre>
+      <p>変更内容を確認してからcommitすることで、「AIがどこを触ったか分からない」状態を避けやすくなります。</p>
+      <h2>WIP commitは悪ではない</h2>
+      <p>個人開発では、端末を切り替えるためのWIP commitを使うのも実用的です。</p>
+      <p>完璧なcommit messageにこだわるより、未pushの作業をMacの中だけに残す方がリスクが高い場合があります。</p>
+      <p>あとでsquashする前提なら、<code>WIP: handoff progress</code>のような一時commitでも十分です。</p>
+      <h2>競合が起きたら無理に進めない</h2>
+      <p>もしpull時に競合した場合は、まず状況を確認します。</p>
+      <pre tabindex="0"><code>git status
+git log --oneline --graph --decorate --all -20</code></pre>
+      <p>よく分からないまま<code>git reset --hard</code>やforce pushをすると、未保存の作業を失う可能性があります。</p>
+      <p>特に複数Mac運用では、「どちらが最新か」を確認してから解決することが重要です。</p>
+      <h2>僕の最小ワークフロー</h2>
+      <p>最終的には、次の2つだけ習慣にすればかなり安定しました。</p>
+      <p><strong>作業開始</strong></p>
+      <pre tabindex="0"><code>git status -sb
+git pull --rebase</code></pre>
+      <p><strong>作業終了</strong></p>
+      <pre tabindex="0"><code>git diff --check
+git add -A --dry-run
+git add -A
+git commit -m "WIP: handoff progress"
+git push</code></pre>
+      <p>複数Mac、複数repo、AIコーディングツールを併用していると、Git運用は単なるバージョン管理ではなく、作業環境そのもののバックアップになります。</p>
+      <h2>まとめ</h2>
+      <p>複数MacでのGitHub運用で重要なのは、高度なGit操作よりも順番を固定することでした。</p>
+      <p><strong>開始時にpull、終了時にpush。未commit変更を持ち越さない。</strong></p>
+      <p>この単純なルールだけでも、Macを切り替えたときの「どっちが最新だっけ？」をかなり減らせます。</p>
+      <p>今後は、複数repoの一括同期やAI開発環境との組み合わせも、実際の運用に合わせてさらに自動化していく予定です。</p>
+      <h2>関連ページ</h2>
+      <ul><li><a href="../ai-multiple-web-projects-workflow/">AIを使って複数のWebサービスを開発・運営する方法</a></li><li><a href="../public-and-private-work/">公開コードと非公開案件を同じサイトで扱う設計</a></li></ul>
+    </article>
+  </main>
+  <footer><nav aria-label="Footer"><a href="../../">Home</a><a href="../../articles/">Articles</a><a href="../../case-study/">Case Studies</a><a href="../../contact/">Contact</a></nav><p id="footer"></p></footer>
+  <script src="../../js/locale-resolver.js?v=20261225-1"></script><script src="../../js/main.js?v=20261225-1"></script>
+</body>
+</html>

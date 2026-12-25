@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UTMと参照元を問い合わせまで引き継ぐ実装 | Koshi</title>
+  <meta name="description" content="最初の流入元をsessionStorageに残し、問い合わせフォームの送信内容まで引き継ぐ静的サイトの実装。">
+  <meta name="author" content="Koshi Sugawara"><meta name="robots" content="index,follow"><meta name="theme-color" content="#111111">
+  <link rel="canonical" href="https://koshijpn.github.io/articles/utm-referrer-attribution/">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="Koshi Developer Portfolio"><meta property="og:locale" content="ja_JP"><meta property="og:url" content="https://koshijpn.github.io/articles/utm-referrer-attribution/"><meta property="og:title" content="UTMと参照元を問い合わせまで引き継ぐ実装 | Koshi"><meta property="og:description" content="最初の流入元をsessionStorageに残し、問い合わせフォームの送信内容まで引き継ぐ静的サイトの実装。"><meta property="og:image" content="https://koshijpn.github.io/img/og/portfolio-og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="UTMと参照元を問い合わせまで引き継ぐ実装 | Koshi"><meta name="twitter:description" content="最初の流入元をsessionStorageに残し、問い合わせフォームの送信内容まで引き継ぐ静的サイトの実装。"><meta name="twitter:image" content="https://koshijpn.github.io/img/og/portfolio-og.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "UTMと参照元を問い合わせまで引き継ぐ実装", "description": "最初の流入元をsessionStorageに残し、問い合わせフォームの送信内容まで引き継ぐ静的サイトの実装。", "inLanguage": "ja", "author": {"@type": "Person", "@id": "https://koshijpn.com/#koshi", "name": "Koshi Sugawara"}, "publisher": {"@type": "Organization", "@id": "https://sleeplatelab.com/#organization", "name": "SLEEP LATE LAB"}, "dateCreated": "2026-08-12", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "image": "https://koshijpn.github.io/img/og/portfolio-og.png", "mainEntityOfPage": "https://koshijpn.github.io/articles/utm-referrer-attribution/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://koshijpn.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://koshijpn.github.io/articles/"}, {"@type": "ListItem", "position": 3, "name": "UTMと参照元を問い合わせまで引き継ぐ実装", "item": "https://koshijpn.github.io/articles/utm-referrer-attribution/"}]}]}</script>
+  <link rel="icon" href="/favicon.svg?v=ksemicolon-20260809" type="image/svg+xml"><link rel="icon" href="/favicon.ico?v=ksemicolon-20260809" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ksemicolon-20260809"><link rel="manifest" href="/site.webmanifest?v=ksemicolon-20260809">
+  <link rel="stylesheet" href="../../css/style.css?v=20261225-1">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1495714980907540" crossorigin="anonymous"></script>
+</head>
+<body data-page="technical-article">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T6BQ47G3" title="Google Tag Manager" height="0" width="0" hidden></iframe></noscript>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+  <header class="site-header scrolled"><a class="site-mark" href="../../">KOSHI</a><a class="text-link" href="../">← Articles</a></header>
+  <main id="main-content" class="detail-main">
+    <article class="page-hero prose content-width" lang="ja" data-original-article>
+      <p class="eyebrow">ATTRIBUTION / VANILLA JS</p>
+      <h1>UTMと参照元を問い合わせまで引き継ぐ実装</h1>
+      <p class="article-meta">Koshi Sugawara ・ 初稿 <time datetime="2026-08-12">2026年8月12日</time> ・ 最終更新 <time datetime="2026-12-25">2026年12月25日</time></p>
+      <aside class="article-summary" lang="en" data-summary="en" hidden><h2>Summary in English</h2><p>A static-site approach to keeping the first campaign and referrer in session storage and passing them into the contact form, so an actual inquiry can be traced to its source. It also explains how this differs from analytics and what to avoid storing.</p><p>The full article below is in Japanese.</p></aside>
+      <aside class="article-summary" lang="zh-TW" data-summary="zh-TW" hidden><h2>繁體中文摘要</h2><p>介紹靜態網站如何將首次活動參數與來源保存在sessionStorage，並帶入聯絡表單，使實際詢問能追溯來源；同時說明與流量分析的差異及保存資料的注意事項。</p><p>以下全文為日文。</p></aside>
+      <p class="lead">最初の流入元をsessionStorageに残し、問い合わせフォームの送信内容まで引き継ぐ静的サイトの実装。</p>
+      <h2>何をしているか</h2>
+      <p>アクセス時にURLの<code>utm_source</code>、<code>utm_medium</code>、<code>utm_campaign</code>、<code>utm_content</code>、<code>utm_term</code>を確認し、最初に取得できたUTM情報を<code>sessionStorage</code>の<code>koshi.first_utm</code>へ保存します。</p>
+      <p>外部サイトから来た場合は<code>document.referrer</code>も確認し、同一ドメイン内の遷移ではない最初のreferrerを<code>koshi.initial_referrer</code>へ保存します。</p>
+      <h2>なぜ「最初の値」を残すのか</h2>
+      <p>サイト内を移動すると、現在ページのURLやreferrerだけでは最初の流入元が分からなくなります。そこで最初に取得したキャンペーン情報や外部referrerをセッション中保持し、Contactまで遷移しても流入元を追いやすくしています。</p>
+      <p>実装では、すでに<code>koshi.first_utm</code>や<code>koshi.initial_referrer</code>が存在する場合は上書きしません。つまり、途中で別ページを開いても最初の流入情報が残ります。</p>
+      <h2>CTA計測と組み合わせる</h2>
+      <p>同じ<code>main.js</code>では、リンククリック時に<code>contact_click</code>、<code>service_click</code>、<code>commercial_services_click</code>、<code>github_click</code>、<code>linkedin_click</code>、<code>affiliate_click</code>、<code>outbound_click</code>などを<code>dataLayer</code>へ送っています。</p>
+      <p>UTM/referrer保持とCTAイベントを組み合わせることで、単に「Contactが押された」だけではなく、「どこから来た人がどの導線を押したか」を後で分析しやすくしています。</p>
+      <h2>静的サイトでもできる</h2>
+      <p>この仕組みはバックエンドを前提にしていません。Vanilla JavaScriptと<code>sessionStorage</code>だけで初回流入情報を保持しています。</p>
+      <p>ただし、<code>sessionStorage</code>は同じブラウザタブ/セッション内での保持が中心です。長期間のユーザー追跡やCRM連携とは別物なので、目的を混同しないようにしています。</p>
+      <h2>実装して分かったこと</h2>
+      <p>問い合わせがまだ少ない段階では、CV率を細かく最適化するよりも、「どの投稿・記事・サイトからContactまで来たか」を欠損なく残す方が先でした。</p>
+      <p>アクセス母数が少ないと、GA4上のDirectだけでは判断材料が不足します。そこでUTMと初回referrerを自前で保持し、CTAイベント名も固定する構造にしました。</p>
+      <h2>保存した値をフォームへ渡す</h2>
+      <p>保存しただけでは、届いた問い合わせがどこから来たのか分かりません。問い合わせページを開いたとき、保存済みの値を読み出し、画面には見えない入力欄（hidden field）へ入れています。</p>
+      <ol><li>訪問時にUTMと外部の参照元を保存する</li><li>問い合わせページへ移っても値を保つ</li><li>フォーム側で保存済みの値を読み出す</li><li>見えない入力欄へ設定する</li><li>問い合わせの内容と一緒に送る</li></ol>
+      <pre tabindex="0"><code>['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach((name) =&gt; {
+  setValue(name, params.get(name) || firstUtm[name] || '');
+});</code></pre>
+      <p>いま開いているURLにUTMがあればそれを使い、なければ最初に保存した値を使います。</p>
+      <h2>アクセス解析との分担</h2>
+      <p>GA4は、どこまで進んだ人が何人いるかを見るためのものです。見えない入力欄は、実際に届いた1件がどこから来たかを残します。人数の傾向と、1件ごとの経路は別の情報なので、両方が必要でした。</p>
+      <h2>計画ではなくコードを見る</h2>
+      <p>作業メモでは、フォームへの引き継ぎは「これから実装」となっていました。ところがコードを確認すると、すでに動く形で入っていました。計画書は古くなります。実装の状態は、いまのコードで確かめるようにしています。</p>
+      <h2>取り扱いの注意</h2>
+      <p>参照元のURLには、検索語や個人に関わる値が含まれることがあります。長期間の追跡には使わず、同じタブを閉じれば消える範囲にとどめ、プライバシーポリシーにも計測と保存の内容を記載しています。</p>
+      <h2>関連ページ</h2>
+      <ul><li><a href="../generate-lead-as-conversion/">問い合わせの成功だけを成果として数える理由</a></li><li><a href="../analytics-single-load/">GA4・GTM・Clarityを重複させない実装</a></li><li><a href="../../privacy.html">プライバシーポリシー</a></li></ul>
+    </article>
+  </main>
+  <footer><nav aria-label="Footer"><a href="../../">Home</a><a href="../../articles/">Articles</a><a href="../../case-study/">Case Studies</a><a href="../../contact/">Contact</a></nav><p id="footer"></p></footer>
+  <script src="../../js/locale-resolver.js?v=20261225-1"></script><script src="../../js/main.js?v=20261225-1"></script>
+</body>
+</html>

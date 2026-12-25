@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub APIが落ちても壊れない表示の設計 | Koshi</title>
+  <meta name="description" content="外部APIを補足情報に限定し、取得に失敗しても代表実績と次の行き先を残すための設計。">
+  <meta name="author" content="Koshi Sugawara"><meta name="robots" content="index,follow"><meta name="theme-color" content="#111111">
+  <link rel="canonical" href="https://koshijpn.github.io/articles/github-api-fallback/">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="Koshi Developer Portfolio"><meta property="og:locale" content="ja_JP"><meta property="og:url" content="https://koshijpn.github.io/articles/github-api-fallback/"><meta property="og:title" content="GitHub APIが落ちても壊れない表示の設計 | Koshi"><meta property="og:description" content="外部APIを補足情報に限定し、取得に失敗しても代表実績と次の行き先を残すための設計。"><meta property="og:image" content="https://koshijpn.github.io/img/og/portfolio-og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="GitHub APIが落ちても壊れない表示の設計 | Koshi"><meta name="twitter:description" content="外部APIを補足情報に限定し、取得に失敗しても代表実績と次の行き先を残すための設計。"><meta name="twitter:image" content="https://koshijpn.github.io/img/og/portfolio-og.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "GitHub APIが落ちても壊れない表示の設計", "description": "外部APIを補足情報に限定し、取得に失敗しても代表実績と次の行き先を残すための設計。", "inLanguage": "ja", "author": {"@type": "Person", "@id": "https://koshijpn.com/#koshi", "name": "Koshi Sugawara"}, "publisher": {"@type": "Organization", "@id": "https://sleeplatelab.com/#organization", "name": "SLEEP LATE LAB"}, "dateCreated": "2026-08-12", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "image": "https://koshijpn.github.io/img/og/portfolio-og.png", "mainEntityOfPage": "https://koshijpn.github.io/articles/github-api-fallback/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://koshijpn.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://koshijpn.github.io/articles/"}, {"@type": "ListItem", "position": 3, "name": "GitHub APIが落ちても壊れない表示の設計", "item": "https://koshijpn.github.io/articles/github-api-fallback/"}]}]}</script>
+  <link rel="icon" href="/favicon.svg?v=ksemicolon-20260809" type="image/svg+xml"><link rel="icon" href="/favicon.ico?v=ksemicolon-20260809" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ksemicolon-20260809"><link rel="manifest" href="/site.webmanifest?v=ksemicolon-20260809">
+  <link rel="stylesheet" href="../../css/style.css?v=20261225-1">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1495714980907540" crossorigin="anonymous"></script>
+</head>
+<body data-page="technical-article">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T6BQ47G3" title="Google Tag Manager" height="0" width="0" hidden></iframe></noscript>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+  <header class="site-header scrolled"><a class="site-mark" href="../../">KOSHI</a><a class="text-link" href="../">← Articles</a></header>
+  <main id="main-content" class="detail-main">
+    <article class="page-hero prose content-width" lang="ja" data-original-article>
+      <p class="eyebrow">API / RESILIENCE</p>
+      <h1>GitHub APIが落ちても壊れない表示の設計</h1>
+      <p class="article-meta">Koshi Sugawara ・ 初稿 <time datetime="2026-08-12">2026年8月12日</time> ・ 最終更新 <time datetime="2026-12-25">2026年12月25日</time></p>
+      <aside class="article-summary" lang="en" data-summary="en" hidden><h2>Summary in English</h2><p>The site treats the GitHub API as supplementary. Curated projects live in local data, failures show a message and a link instead of stale numbers, and the fallback is tested by blocking the API in a real browser.</p><p>The full article below is in Japanese.</p></aside>
+      <aside class="article-summary" lang="zh-TW" data-summary="zh-TW" hidden><h2>繁體中文摘要</h2><p>網站將GitHub API視為補充資訊：代表專案保存在本機資料中，失敗時顯示說明與連結而非過期數字，並在實際瀏覽器中封鎖API以驗證備援。</p><p>以下全文為日文。</p></aside>
+      <p class="lead">外部APIを補足情報に限定し、取得に失敗しても代表実績と次の行き先を残すための設計。</p>
+      <h2>なぜfallbackを入れたのか</h2>
+      <p>Developer Portfolioでは、公開GitHubリポジトリ数・主要言語・最新更新・最近更新したrepoなどをGitHub APIから取得しています。ただし、Portfolio本体を外部APIの成否に依存させると、GitHub側の一時障害、rate limit、ネットワーク不調などでページ全体の信頼感まで落ちます。</p>
+      <p>そこで、現在の実装では「GitHub APIから最新情報を取る部分」と「サイトとして最低限成立させる部分」を分離しています。</p>
+      <h2><code>js/github.js</code> の実装</h2>
+      <p><code>loadGitHubDashboard()</code> は、公開repo一覧を <code>/users/koshijpn/repos?type=public&amp;sort=pushed&amp;per_page=100</code> から取得し、サイト側の許可リストにあるリポジトリだけを残します。Privateとforkも除外します。その後、repo数、Stars、Forks、主要言語、最新commit日、最近更新したrepoを表示します。</p>
+      <p>取得途中で失敗した場合は <code>catch</code> に入り、空白や壊れたUIを残さず、<code>GitHub data is temporarily unavailable...</code> という状態メッセージとGitHubプロフィールへのリンクへ切り替えます。</p>
+      <p>ここで重要なのは、APIが失敗してもPortfolioの他セクションはそのまま表示されることです。GitHub連携は「追加情報」であり、サイト全体の単一障害点にしていません。</p>
+      <h2>curated project と自動GitHub feedを分けた</h2>
+      <p><code>js/projects.js</code> では、代表的な制作実績を <code>featuredProjects</code> としてローカルに保持しています。ここにはPublic repoだけでなく、守秘義務のあるクライアント案件、旧サイトや公開学習プロジェクトなども含まれています。</p>
+      <p>コメントにも <code>Only the automatic GitHub feed is restricted to public repos.</code> とあり、「Portfolioとして見せたい実績」と「GitHubから自動取得するPublic repo」を別レイヤーにしています。</p>
+      <p>この分離のおかげで、GitHub APIが取得できなくても、代表的な実績はサイト内のデータから表示できます。</p>
+      <h2>今回分かった設計上のポイント</h2>
+      <ol><li>外部APIはサイトの主役にしない。</li><li>リアルタイム性が必要な情報だけAPIから取得する。</li><li>代表実績や説明文はローカルデータにもつ。</li><li>API失敗時はエラーだけで終わらせず、次に見る場所を示す。</li><li>Private情報やクライアント案件をPublic GitHub APIに依存させない。</li></ol>
+      <h2>失敗時に何を見せるかを先に決める</h2>
+      <p>fallbackというと「キャッシュを用意する」ことだけを考えがちですが、このPortfolioではもっと単純に、取得できないときは状態を説明してGitHub本体へ送る設計にしています。</p>
+      <p>個人サイトでは、複雑な再試行処理や独自proxyを増やすよりも、「何が使えなくても、何は見せられるか」を決めておく方が保守しやすい場面があります。</p>
+      <h2>現在の限界</h2>
+      <p>現在の <code>github.js</code> のfallbackは、GitHubメトリクスを完全にローカル再現するものではありません。APIが失敗するとrepo数や最新更新などは表示しません。その代わり、誤った古い数値を見せず、GitHubプロフィールへ送ります。</p>
+      <p>この判断も含めて、完全な可用性より「古い情報を事実のように表示しない」ことを優先しています。</p>
+      <h2>失敗を起こして確かめる</h2>
+      <p>正常時だけを見ても、fallbackが動くかは分かりません。2026年12月の検査では、GitHub APIへの通信をブラウザ側で止め、次の点を確認しました。</p>
+      <ul><li>代表プロジェクトのカードが表示されたままであること</li><li>リポジトリ数などの代わりに、取得できない旨とGitHubへのリンクが出ること</li><li>ページの操作を止めるエラーが起きないこと</li></ul>
+      <h2>まとめ</h2>
+      <p>このPortfolioでは、GitHub APIを使っていますが、GitHub APIがなければ成立しないサイトにはしていません。</p>
+      <ul><li>GitHub API = 最新の公開活動</li><li><code>projects.js</code> = Portfolioとして残したい代表実績</li><li>fallback = 取得失敗を説明し、GitHub本体へ逃がす</li></ul>
+      <p>という3層に分けています。</p>
+      <p>外部APIを使う個人サイトでは、APIの使い方そのものより、APIが失敗したときにサイトをどう壊さないかを最初に決める方が重要でした。</p>
+      <h2>関連ページ</h2>
+      <ul><li><a href="../public-and-private-work/">公開コードと非公開案件を同じサイトで扱う設計</a></li><li><a href="../no-framework-no-build/">フレームワークもビルドも使わずに運用する理由</a></li><li><a href="../../projects/portfolio/">Developer Portfolioの事例</a></li></ul>
+    </article>
+  </main>
+  <footer><nav aria-label="Footer"><a href="../../">Home</a><a href="../../articles/">Articles</a><a href="../../case-study/">Case Studies</a><a href="../../contact/">Contact</a></nav><p id="footer"></p></footer>
+  <script src="../../js/locale-resolver.js?v=20261225-1"></script><script src="../../js/main.js?v=20261225-1"></script>
+</body>
+</html>

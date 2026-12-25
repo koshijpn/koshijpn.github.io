@@ -51,14 +51,24 @@ document.addEventListener("DOMContentLoaded", () => {
   const navigation = document.querySelector(".site-nav");
   const backToTop = document.querySelector(".back-to-top");
   const footer = document.getElementById("footer");
-  const uiLanguage = document.documentElement.lang;
-  const sharedCopy = uiLanguage === "ja"
-    ? { otherSites: "Koshiの関連サイト", contact: "お問い合わせ", terms: "利用条件", affiliate: "広告・紹介リンク" }
-    : uiLanguage === "zh-TW"
-      ? { otherSites: "Koshi的相關網站", contact: "聯絡", terms: "使用條款", affiliate: "廣告與推薦連結" }
-      : uiLanguage === "zh-CN"
-        ? { otherSites: "Koshi的相关网站", contact: "联系", terms: "使用条款", affiliate: "广告与推荐链接" }
-        : { otherSites: "Other Koshi websites", contact: "Contact", terms: "Terms", affiliate: "Affiliate Disclosure" };
+  const sharedCopy = {
+    ja: { contact: "お問い合わせ", terms: "利用条件", affiliate: "広告・紹介リンク" },
+    en: { contact: "Contact", terms: "Terms", affiliate: "Affiliate Disclosure" },
+    "zh-TW": { contact: "聯絡", terms: "使用條款", affiliate: "廣告與推薦連結" },
+    "zh-CN": { contact: "联系", terms: "使用条款", affiliate: "广告与推荐链接" },
+    ko: { contact: "문의", terms: "이용 조건", affiliate: "광고·추천 링크" },
+    th: { contact: "ติดต่อ", terms: "เงื่อนไขการใช้งาน", affiliate: "โฆษณาและลิงก์แนะนำ" },
+    vi: { contact: "Liên hệ", terms: "Điều khoản", affiliate: "Quảng cáo và liên kết giới thiệu" },
+    es: { contact: "Contacto", terms: "Condiciones", affiliate: "Publicidad y enlaces de afiliados" }
+  };
+  // The page language is resolved after this handler runs, so shared labels are
+  // written again whenever the language is decided or changed.
+  const applySharedCopy = () => {
+    const copy = sharedCopy[document.documentElement.lang] || sharedCopy.en;
+    document.querySelectorAll("[data-shared-copy]").forEach((link) => { link.textContent = copy[link.dataset.sharedCopy]; });
+  };
+  document.addEventListener("languagechange", applySharedCopy);
+  document.addEventListener("koshi:locale", applySharedCopy);
 
   // Capture initial campaign params (UTM) and external referrer for contact lead attribution
   try {
@@ -85,12 +95,14 @@ document.addEventListener("DOMContentLoaded", () => {
     link.href = new URL('/contact/' + queryStr, window.location.origin).href;
   });
 
-  const ecosystemLinks = [["Koshi", "https://koshijpn.com/"], ["SLEEP LATE LAB", "https://sleeplatelab.com/"]];
-  if (navigation && !navigation.querySelector(".ecosystem-nav")) {
+  // koshijpn.com and sleeplatelab.com are paused for maintenance. Set this to
+  // true once both return HTTP 200 to show their links in the navigation again.
+  const siblingSitesOnline = false;
+  if (siblingSitesOnline && navigation && !navigation.querySelector(".ecosystem-nav")) {
     const ecosystemNav = document.createElement("div");
     ecosystemNav.className = "ecosystem-nav";
-    ecosystemNav.setAttribute("aria-label", sharedCopy.otherSites);
-    ecosystemLinks.forEach(([label, url]) => {
+    ecosystemNav.setAttribute("aria-label", "Koshi / SLEEP LATE LAB");
+    [["Koshi", "https://koshijpn.com/"], ["SLEEP LATE LAB", "https://sleeplatelab.com/"]].forEach(([label, url]) => {
       const link = document.createElement("a");
       Object.assign(link, { href: url, textContent: label, target: "_blank", rel: "noopener noreferrer" });
       ecosystemNav.appendChild(link);
@@ -146,20 +158,21 @@ document.addEventListener("DOMContentLoaded", () => {
   if (footer) footer.textContent = `© ${new Date().getFullYear()} KOSHI. All Rights Reserved.`;
 
   document.querySelectorAll("footer nav, .site-footer-groups > div:last-of-type").forEach((nav) => {
-    if (!nav.querySelector('a[href$="/contact/"]')) {
+    if (!nav.querySelector('a[href*="/contact/"]')) {
       const contactLink = document.createElement("a");
       contactLink.href = "/contact/";
-      contactLink.textContent = sharedCopy.contact;
+      contactLink.dataset.sharedCopy = "contact";
       nav.append(contactLink);
     }
-    [[sharedCopy.terms, "/terms.html"], [sharedCopy.affiliate, "/affiliate-disclosure.html"]].forEach(([label, href]) => {
+    [["terms", "/terms.html"], ["affiliate", "/affiliate-disclosure.html"]].forEach(([key, href]) => {
       if (nav.querySelector(`a[href$="${href.replace('/', '')}"]`)) return;
       const link = document.createElement("a");
       link.href = href;
-      link.textContent = label;
+      link.dataset.sharedCopy = key;
       nav.append(link);
     });
   });
+  applySharedCopy();
 
   const langSelect = document.getElementById("language-select");
   langSelect?.addEventListener("change", (e) => {
@@ -215,7 +228,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (!window.KoshiLocale) {
     await new Promise((resolve) => {
       const script = document.createElement("script");
-      script.src = new URL("/js/locale-resolver.js?v=20260812-3", location.origin).href;
+      script.src = new URL("/js/locale-resolver.js?v=20261225-1", location.origin).href;
       script.onload = resolve;
       script.onerror = resolve;
       document.head.append(script);
@@ -224,17 +237,39 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (!window.KoshiLocale || document.getElementById("language-select")) return;
   const supported = ["ja", "en", "zh-TW", "zh-CN", "ko", "th", "vi", "es"];
   const decision = await window.KoshiLocale.resolveAsync({ supported, defaultLocale: "en" });
-  document.documentElement.lang = decision.locale;
+  // Detail pages are written in Japanese and translated into English and
+  // Traditional Chinese. Other languages fall back to one of those, and the
+  // declared page language always matches the text that is actually shown.
+  const translated = ["ja", "en", "zh-TW"];
+  const contentLocale = translated.includes(decision.locale) ? decision.locale : decision.locale === "zh-CN" ? "zh-TW" : "en";
+  document.documentElement.lang = contentLocale;
   document.documentElement.dataset.localeSource = decision.source;
-  if (decision.locale === "en" || decision.locale === "zh-TW") {
+  if (contentLocale !== "ja") {
     await new Promise((resolve) => {
       const script = document.createElement("script");
-      script.src = new URL("/js/static-i18n.js?v=20260812-1", location.origin).href;
+      script.src = new URL("/js/static-i18n.js?v=20261225-1", location.origin).href;
       script.onload = resolve;
       script.onerror = resolve;
       document.head.append(script);
     });
-    window.KoshiStaticI18n?.apply(decision.locale);
+    window.KoshiStaticI18n?.apply(contentLocale);
+  }
+  const summary = document.querySelector(`[data-summary="${contentLocale}"]`);
+  if (summary) summary.hidden = false;
+  const substitution = {
+    "zh-CN": "本页暂无简体中文版本，以繁体中文显示。",
+    ko: "이 페이지는 한국어 번역이 없어 영어로 표시합니다.",
+    th: "หน้านี้ยังไม่มีฉบับภาษาไทย จึงแสดงเป็นภาษาอังกฤษ",
+    vi: "Trang này chưa có bản tiếng Việt nên hiển thị bằng tiếng Anh.",
+    es: "Esta página aún no está en español; se muestra en inglés."
+  }[decision.locale];
+  // The contact page has its own catalogue and applies the same fallback.
+  if (substitution) {
+    const notice = document.createElement("p");
+    notice.className = "locale-notice content-width";
+    notice.lang = decision.locale;
+    notice.textContent = substitution;
+    document.querySelector("main")?.prepend(notice);
   }
   document.querySelectorAll("a[href]").forEach((link) => {
     if (!link.getAttribute("href")?.startsWith("#")) link.href = window.KoshiLocale.localizeUrl(link.href, decision.locale);
