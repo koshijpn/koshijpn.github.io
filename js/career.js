@@ -15,11 +15,11 @@ const career2026 = {
     ja: ["文藻外語大学 華語中心（2025年9月〜2026年8月）"],
     en: ["Wenzao Chinese Language Center (September 2025–August 2026)"],
     "zh-TW": ["文藻外語大學華語中心（2025年9月至2026年8月）"],
-    "zh-CN": ["在文藻外语大学华语中心完成四期华语课程，并完成校内最高级别"],
-    ko: ["원자오외국어대학교 중국어센터에서 4개 학기 과정을 이수하고 교내 최고 레벨 수료"],
-    th: ["เรียนภาษาจีนครบสี่ภาคเรียนที่ศูนย์ภาษาจีน มหาวิทยาลัยภาษาเหวินจ่าว และจบระดับสูงสุดของสถาบัน"],
-    vi: ["Hoàn thành bốn học kỳ tiếng Hoa tại Trung tâm Hoa ngữ, Đại học Ngoại ngữ Wenzao và đạt cấp độ cao nhất của trường"],
-    es: ["Cuatro períodos de chino completados en el Centro de Lengua China de Wenzao, alcanzando su nivel más alto"]
+    "zh-CN": ["文藻外语大学华语中心（2025年9月至2026年8月）"],
+    ko: ["원자오외국어대학교 중국어센터 (2025년 9월~2026년 8월)"],
+    th: ["ศูนย์ภาษาจีน มหาวิทยาลัยภาษาเหวินจ่าว (กันยายน 2025–สิงหาคม 2026)"],
+    vi: ["Trung tâm Hoa ngữ, Đại học Ngoại ngữ Wenzao (tháng 9/2025 – tháng 8/2026)"],
+    es: ["Centro de Lengua China de Wenzao (septiembre de 2025–agosto de 2026)"]
   }
 };
 

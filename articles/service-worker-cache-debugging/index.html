@@ -10,7 +10,7 @@
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ビルドなしのWebアプリにおけるService Workerのキャッシュと相対パス設計 | Koshi"><meta name="twitter:description" content="ビルドツールを使わないWebアプリで、公開先のパスが変わってもオフライン表示と更新を両立させる設計。"><meta name="twitter:image" content="https://koshijpn.github.io/img/og/portfolio-og.png">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "ビルドなしのWebアプリにおけるService Workerのキャッシュと相対パス設計", "description": "ビルドツールを使わないWebアプリで、公開先のパスが変わってもオフライン表示と更新を両立させる設計。", "inLanguage": "ja", "author": {"@type": "Person", "@id": "https://koshijpn.com/#koshi", "name": "Koshi Sugawara"}, "publisher": {"@type": "Organization", "@id": "https://sleeplatelab.com/#organization", "name": "SLEEP LATE LAB"}, "dateCreated": "2026-08-16", "datePublished": "2026-08-16", "dateModified": "2026-12-25", "image": "https://koshijpn.github.io/img/og/portfolio-og.png", "mainEntityOfPage": "https://koshijpn.github.io/articles/service-worker-cache-debugging/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://koshijpn.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://koshijpn.github.io/articles/"}, {"@type": "ListItem", "position": 3, "name": "ビルドなしのWebアプリにおけるService Workerのキャッシュと相対パス設計", "item": "https://koshijpn.github.io/articles/service-worker-cache-debugging/"}]}]}</script>
   <link rel="icon" href="/favicon.svg?v=ksemicolon-20260809" type="image/svg+xml"><link rel="icon" href="/favicon.ico?v=ksemicolon-20260809" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ksemicolon-20260809"><link rel="manifest" href="/site.webmanifest?v=ksemicolon-20260809">
-  <link rel="stylesheet" href="../../css/style.css?v=20261225-3">
+  <link rel="stylesheet" href="../../css/style.css?v=20261225-4">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1495714980907540" crossorigin="anonymous"></script>
 </head>
 <body data-page="technical-article">
@@ -26,7 +26,7 @@
       <aside class="article-summary" lang="zh-TW" data-summary="zh-TW" hidden><h2>繁體中文摘要</h2><p>說明如何在免建置的Web應用中，以相對路徑與發布前檔案檢查，兼顧離線顯示與可靠更新。</p><p>以下全文為日文。</p></aside>
       <p class="lead">ビルドツールを使わないWebアプリで、公開先のパスが変わってもオフライン表示と更新を両立させる設計。</p>
       <h2>背景と課題</h2>
-      <p>複数の公的情報を一覧にする静的アプリの開発において、開発の軽量化と長期的なメンテナンス性を維持するため、TypeScript やビルドステップを一切挟まない <strong>Pure Static HTML/ES Modules 構成</strong> を採用しました。</p>
+      <p>データを一覧表示する静的アプリの開発において、開発の軽量化と長期的なメンテナンス性を維持するため、TypeScript やビルドステップを一切挟まない <strong>Pure Static HTML/ES Modules 構成</strong> を採用しました。</p>
       <p>しかし、Service Worker（PWA オフライン対応）を導入する際、以下の課題に突き当たりました。</p>
       <ul>
         <li><strong>デプロイ先URLの絶対パス依存</strong>: GitHub Pages サブパス（<code>/example-app/</code>）と Cloudflare Pages / カスタムドメイン（<code>/</code>）で静的アセットの fetch パスがズレる。</li>
@@ -63,7 +63,7 @@ self.addEventListener('install', (event) =&gt; {
 </code></pre>
 
       <h3>② Python による Pre-flight 自動検証スクリプト</h3>
-      <p>手動でのファイル追加忘れやパス間違いを防止するため、デプロイ前に <code>python3 scripts/verify_build.py</code> を実行する事前検証パイプラインを構築しました。全 JSON の構文チェック、ES Modules の依存関係テスト、および <code>sw.js</code> にリストされた全アセットの実ファイル存在チェックを自動実行します。</p>
+      <p><code>cache.addAll()</code> は、一覧のうち一つでも取得に失敗すると全体が失敗します。手動でのファイル追加忘れやパス間違いを防止するため、デプロイ前に <code>python3 scripts/verify_build.py</code> を実行する事前検証パイプラインを構築しました。全 JSON の構文チェック、ES Modules の依存関係テスト、および <code>sw.js</code> にリストされた全アセットの実ファイル存在チェックを自動実行します。</p>
 
       <pre tabindex="0"><code># verify_build.py からの抜粋（アセット自動整合性アサート）
 for asset_path in sw_cache_assets:
@@ -86,6 +86,6 @@ print("All cached assets exist.")
     </article>
   </main>
   <footer><nav aria-label="Footer"><a href="../../">Home</a><a href="../../articles/">Articles</a><a href="../../case-study/">Case Studies</a><a href="../../contact/">Contact</a></nav><p id="footer"></p></footer>
-  <script src="../../js/locale-resolver.js?v=20261225-3"></script><script src="../../js/main.js?v=20261225-3"></script>
+  <script src="../../js/locale-resolver.js?v=20261225-4"></script><script src="../../js/main.js?v=20261225-4"></script>
 </body>
 </html>

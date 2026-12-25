@@ -10,7 +10,7 @@
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="公開コードと非公開案件を同じサイトで扱う設計 | Koshi"><meta name="twitter:description" content="守秘義務のある案件を消さず、出しすぎもしないための、実績データの分け方と公開前の検査。"><meta name="twitter:image" content="https://koshijpn.github.io/img/og/portfolio-og.png">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "公開コードと非公開案件を同じサイトで扱う設計", "description": "守秘義務のある案件を消さず、出しすぎもしないための、実績データの分け方と公開前の検査。", "inLanguage": "ja", "author": {"@type": "Person", "@id": "https://koshijpn.com/#koshi", "name": "Koshi Sugawara"}, "publisher": {"@type": "Organization", "@id": "https://sleeplatelab.com/#organization", "name": "SLEEP LATE LAB"}, "dateCreated": "2026-08-12", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "image": "https://koshijpn.github.io/img/og/portfolio-og.png", "mainEntityOfPage": "https://koshijpn.github.io/articles/public-and-private-work/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://koshijpn.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://koshijpn.github.io/articles/"}, {"@type": "ListItem", "position": 3, "name": "公開コードと非公開案件を同じサイトで扱う設計", "item": "https://koshijpn.github.io/articles/public-and-private-work/"}]}]}</script>
   <link rel="icon" href="/favicon.svg?v=ksemicolon-20260809" type="image/svg+xml"><link rel="icon" href="/favicon.ico?v=ksemicolon-20260809" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ksemicolon-20260809"><link rel="manifest" href="/site.webmanifest?v=ksemicolon-20260809">
-  <link rel="stylesheet" href="../../css/style.css?v=20261225-3">
+  <link rel="stylesheet" href="../../css/style.css?v=20261225-4">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1495714980907540" crossorigin="anonymous"></script>
 </head>
 <body data-page="technical-article">
@@ -28,7 +28,7 @@
       <p>公開コード、名前を出せないクライアント案件、終了した旧サイト、学習用の試作を、一つのサイトの中でどう見せ分けているかをまとめる。</p>
       <h2>結論</h2>
       <p>公開GitHub APIだけをPortfolioの正本にすると、実績の一部しか見せられない。そこで現在のPortfolioでは、<strong>自動取得するPublic repo一覧</strong>と、<strong>人が選んで管理するfeaturedProjects</strong>を分離している。</p>
-      <p>これによって、Public repoは更新履歴や技術スタックを自動で見せつつ、NDAやURL非公開のクライアント案件、すでにオフラインになった旧サイト、学習プロジェクトも「公開できる範囲だけ」ケーススタディとして残せる。</p>
+      <p>これによって、Public repoは更新履歴や技術スタックを自動で見せつつ、社名やURLを出せないクライアント案件、すでにオフラインになった旧サイト、学習プロジェクトも「公開できる範囲だけ」ケーススタディとして残せる。</p>
       <h2>実際の構成</h2>
       <p><code>js/projects.js</code> の先頭には、Curated workにはPublic repoだけでなく、confidential client workやlegacy sitesも含められると明記されている。一方で、自動GitHub feedだけはPublic repoに限定する設計になっている。</p>
       <p>featuredProjects側では案件ごとに、summary / purpose / role / result / currentState / technologies / status / sourceStatus / year / links を持つ。単純な「作品カード」ではなく、何を担当し、何が公開可能で、今どういう状態かを分けて持てるようにしている。</p>
@@ -36,10 +36,10 @@
       <p>たとえば有償の企業サイト案件では、クライアント名やURLを出さずに、担当範囲をPlanning / Information architecture / WordPress development / Responsive implementation / Basic SEO / Launchとして記録し、sourceStatusは <code>Private / Not publicly available</code> としている。</p>
       <p>この方法なら、実績自体を消さず、守秘義務の対象になる社名やURL、内部情報は出さない。『作った』という事実と、『何を公開できるか』を分ける。</p>
       <h2>Legacyサイトも捨てない</h2>
-      <p>過去のWordPress / Diviサイトについても、現在の技術構成としては扱わない一方、過去の制作実績としては残している。旧サイトは <code>Legacy website · Archive</code> や <code>Client work · Original website currently offline</code> と明示している。</p>
+      <p>過去のWordPress / Diviサイトについても、現在の技術構成としては扱わない一方、過去の制作実績としては残している。旧サイトは <code>Past work from 2021 · Not the current business site</code> と明示している。</p>
       <p>これが重要なのは、古い技術を現在使っているように見せず、それでも過去にやった仕事は実績として失わないため。</p>
       <h2>Public prototypeはGitHubとつなぐ</h2>
-      <p>Next JobsやNext EcommのようにPublic repoがあり、掲載を決めたプロジェクトは、Frontend / Backend / GitHubへのリンクをそのまま持たせる。つまり、公開できるものはコードまで見せ、公開できないものは役割と成果だけを見せる。</p>
+      <p>Next JobsやNext EcommのようにPublic repoがあり、掲載を決めたプロジェクトは、自分が書いたコードのリポジトリへリンクする。教材として配布されたコードは、公開されていても自分の実績には数えない。つまり、公開できるものはコードまで見せ、公開できないものは役割と成果だけを見せる。</p>
       <h2>なぜ全部GitHub APIに任せないのか</h2>
       <p>GitHub APIは公開コードの事実確認には強いが、仕事の価値や背景までは説明してくれない。また、Private案件や消滅した旧サイトは取得できない。</p>
       <p>逆に、全部手入力すると更新が止まりやすい。そのため、<strong>自動取得できる事実はAPI、人が説明すべき実績はcurated data</strong>という役割分担にしている。</p>
@@ -47,9 +47,9 @@
       <p>公開実績は、次の4分類で扱う。</p>
       <ul><li>Public repo：GitHubリンク・実装詳細まで公開</li><li>Private client work：社名・URLを伏せ、担当・成果・技術だけ公開</li><li>Legacy / Archive：現在運用中と誤認されない状態表示を付ける</li><li>Prototype / Learning：商用実績と混同せず学習・試作として表示</li></ul>
       <h2>この設計で避けられること</h2>
-      <p>GitHubにない実績が『存在しないこと』になる問題、昔のWordPress案件を現在の技術スタックに見せてしまう問題、NDA案件で情報を出しすぎる問題、試作と商用案件が同列に見える問題を減らせる。</p>
+      <p>GitHubにない実績が『存在しないこと』になる問題、昔のWordPress案件を現在の技術スタックに見せてしまう問題、社名を出せない案件で情報を出しすぎる問題、試作と商用案件が同列に見える問題を減らせる。</p>
       <h2>2026年12月に見直したこと</h2>
-      <p>全ページを点検すると、非公開リポジトリの変更番号（commit hash）が、証拠として載ったままになっていた。番号だけでは中身を見られないが、読者は確かめられず、非公開側の情報だけが外へ出る。証拠の意味をなしていなかったため削除し、検査の内容と結果、実施日だけを残した。</p>
+      <p>掲載内容の根拠は、読者が自分で確かめられるものだけを書くことにした。非公開側にしかない記録は証拠として載せず、検査の内容と結果、実施日だけを書く。</p>
       <p>業種を載せる案件では、地域や金額、時期を同じ場所に書かない。一つずつは問題がなくても、組み合わせると相手を特定できることがあるためだ。</p>
       <p>公開してはいけない文字列は、変更のたびに自動で検査している。人の注意だけに頼らないようにした。</p>
       <h2>公開設定と掲載の承認は別に扱う</h2>
@@ -60,6 +60,6 @@
     </article>
   </main>
   <footer><nav aria-label="Footer"><a href="../../">Home</a><a href="../../articles/">Articles</a><a href="../../case-study/">Case Studies</a><a href="../../contact/">Contact</a></nav><p id="footer"></p></footer>
-  <script src="../../js/locale-resolver.js?v=20261225-3"></script><script src="../../js/main.js?v=20261225-3"></script>
+  <script src="../../js/locale-resolver.js?v=20261225-4"></script><script src="../../js/main.js?v=20261225-4"></script>
 </body>
 </html>

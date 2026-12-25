@@ -10,7 +10,7 @@
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="複数のMacでGitHub環境を安全に同期する方法 | Koshi"><meta name="twitter:description" content="複数のMacとリポジトリを行き来しても作業を失わず、秘密情報も載せないために固定したGitの手順。"><meta name="twitter:image" content="https://koshijpn.github.io/img/og/portfolio-og.png">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "複数のMacでGitHub環境を安全に同期する方法", "description": "複数のMacとリポジトリを行き来しても作業を失わず、秘密情報も載せないために固定したGitの手順。", "inLanguage": "ja", "author": {"@type": "Person", "@id": "https://koshijpn.com/#koshi", "name": "Koshi Sugawara"}, "publisher": {"@type": "Organization", "@id": "https://sleeplatelab.com/#organization", "name": "SLEEP LATE LAB"}, "dateCreated": "2026-08-12", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "image": "https://koshijpn.github.io/img/og/portfolio-og.png", "mainEntityOfPage": "https://koshijpn.github.io/articles/multi-mac-git-sync/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://koshijpn.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://koshijpn.github.io/articles/"}, {"@type": "ListItem", "position": 3, "name": "複数のMacでGitHub環境を安全に同期する方法", "item": "https://koshijpn.github.io/articles/multi-mac-git-sync/"}]}]}</script>
   <link rel="icon" href="/favicon.svg?v=ksemicolon-20260809" type="image/svg+xml"><link rel="icon" href="/favicon.ico?v=ksemicolon-20260809" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ksemicolon-20260809"><link rel="manifest" href="/site.webmanifest?v=ksemicolon-20260809">
-  <link rel="stylesheet" href="../../css/style.css?v=20261225-3">
+  <link rel="stylesheet" href="../../css/style.css?v=20261225-4">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1495714980907540" crossorigin="anonymous"></script>
 </head>
 <body data-page="technical-article">
@@ -52,7 +52,7 @@ git push -u origin "$(git branch --show-current)"</code></pre>
       <p>変更がない場合はcommitを作らず、そのままpush確認だけで十分です。</p>
       <h2>複数repoは一括処理すると楽</h2>
       <p>複数の個人開発リポジトリを同じ親フォルダで管理している場合、簡単なシェルループで状態確認とpushをまとめられます。</p>
-      <pre tabindex="0"><code>for gitdir in ~/Desktop/myworks/*/.git; do
+      <pre tabindex="0"><code>for gitdir in ~/projects/*/.git; do
   repo="${gitdir%/.git}"
   echo "===== $repo ====="
   cd "$repo" || continue
@@ -84,7 +84,7 @@ git status -sb</code></pre>
       <h2>WIP commitは悪ではない</h2>
       <p>個人開発では、端末を切り替えるためのWIP commitを使うのも実用的です。</p>
       <p>完璧なcommit messageにこだわるより、未pushの作業をMacの中だけに残す方がリスクが高い場合があります。</p>
-      <p>あとでsquashする前提なら、<code>WIP: handoff progress</code>のような一時commitでも十分です。</p>
+      <p>作業用ブランチで進め、統合するときに1つへまとめる（squash merge）前提なら、<code>WIP: handoff progress</code>のような一時commitでも十分です。</p>
       <h2>競合が起きたら無理に進めない</h2>
       <p>もしpull時に競合した場合は、まず状況を確認します。</p>
       <pre tabindex="0"><code>git status
@@ -113,6 +113,6 @@ git push</code></pre>
     </article>
   </main>
   <footer><nav aria-label="Footer"><a href="../../">Home</a><a href="../../articles/">Articles</a><a href="../../case-study/">Case Studies</a><a href="../../contact/">Contact</a></nav><p id="footer"></p></footer>
-  <script src="../../js/locale-resolver.js?v=20261225-3"></script><script src="../../js/main.js?v=20261225-3"></script>
+  <script src="../../js/locale-resolver.js?v=20261225-4"></script><script src="../../js/main.js?v=20261225-4"></script>
 </body>
 </html>

@@ -25,12 +25,12 @@ const featuredProjects = [
     purpose: "Create a compact business website connected to the studio's printed identity and QR-based contact path.",
     role: "Planning / Information architecture / Design / WordPress development",
     result: "Published a minimal site presenting the studio's early leather-goods and web-development activities.",
-    currentState: "Legacy website · Archive",
+    currentState: "Past work from 2021 · Not the current business site",
     technologies: ["WordPress", "Divi", "Responsive Web Design"], status: "legacy",
     sourceStatus: "Private / Not publicly available", year: "2021", links: [],
     translations: {
-      ja: { summary: "初期の事業内容を伝えるために制作した、SLEEP LATE LABの最初のWebサイト。", purpose: "印刷物のブランド表現とQRコードの問い合わせ導線をつなぐ、簡潔な事業サイトをつくること。", role: "企画 / 情報設計 / デザイン / WordPress実装", result: "革製品とWeb開発を扱っていた初期の活動内容を、ミニマルな構成で公開。", currentState: "旧サイト・アーカイブ", sourceStatus: "Private / 一般公開なし" },
-      "zh-TW": { summary: "為呈現早期業務而製作的 SLEEP LATE LAB 初代網站。", purpose: "建立連結印刷品牌識別與 QR Code 聯絡流程的精簡商業網站。", role: "企劃 / 資訊架構 / 設計 / WordPress 實作", result: "以極簡架構公開早期皮革製品與網站開發業務。", currentState: "舊網站・典藏", sourceStatus: "Private / 不公開" }
+      ja: { summary: "初期の事業内容を伝えるために制作した、SLEEP LATE LABの最初のWebサイト。", purpose: "印刷物のブランド表現とQRコードの問い合わせ導線をつなぐ、簡潔な事業サイトをつくること。", role: "企画 / 情報設計 / デザイン / WordPress実装", result: "革製品とWeb開発を扱っていた初期の活動内容を、ミニマルな構成で公開。", currentState: "2021年の制作実績・現在の事業サイトとは別のもの", sourceStatus: "Private / 一般公開なし" },
+      "zh-TW": { summary: "為呈現早期業務而製作的 SLEEP LATE LAB 初代網站。", purpose: "建立連結印刷品牌識別與 QR Code 聯絡流程的精簡商業網站。", role: "企劃 / 資訊架構 / 設計 / WordPress 實作", result: "以極簡架構公開早期皮革製品與網站開發業務。", currentState: "2021年的製作實績・與目前的事業網站不同", sourceStatus: "Private / 不公開" }
     }
   },
   {
@@ -39,12 +39,12 @@ const featuredProjects = [
     purpose: "Make PocketBase job data easier to browse through a focused, responsive interface.",
     role: "UI design / SvelteKit front-end / PocketBase API integration",
     result: "Implemented responsive job-listing flows with a SvelteKit front-end and PocketBase endpoints.",
-    currentState: "Public portfolio prototype",
+    currentState: "Bootcamp learning project · Prototype",
     technologies: ["SvelteKit", "Svelte", "PocketBase API"], status: "prototype",
-    links: [["Frontend", "https://github.com/koshijpn/next-jobs-frontend"], ["Backend", "https://github.com/koshijpn/next-jobs-backend"]],
+    links: [["Frontend", "https://github.com/koshijpn/next-jobs-frontend"]],
     translations: {
-      ja: { summary: "PocketBase APIと接続するSvelteKit製の求人一覧インターフェース。", purpose: "PocketBaseから取得した求人情報を、レスポンシブUIで見やすく提示します。", role: "UI設計 / SvelteKitフロントエンド / PocketBase API連携", result: "SvelteKitとPocketBase endpointsを用いて、レスポンシブな求人一覧導線を実装。", currentState: "公開ポートフォリオ用プロトタイプ" },
-      "zh-TW": { summary: "連接 PocketBase API 的 SvelteKit 職缺列表介面。", purpose: "以響應式介面清楚呈現 PocketBase 提供的職缺資料。", role: "UI設計 / SvelteKit 前端 / PocketBase API 整合", result: "以 SvelteKit 與 PocketBase endpoints 完成響應式職缺列表流程。", currentState: "公開作品集原型" }
+      ja: { summary: "PocketBase APIと接続するSvelteKit製の求人一覧インターフェース。", purpose: "PocketBaseから取得した求人情報を、レスポンシブUIで見やすく提示します。", role: "UI設計 / SvelteKitフロントエンド / PocketBase API連携", result: "SvelteKitとPocketBase endpointsを用いて、レスポンシブな求人一覧導線を実装。", currentState: "ブートキャンプの学習課題・プロトタイプ" },
+      "zh-TW": { summary: "連接 PocketBase API 的 SvelteKit 職缺列表介面。", purpose: "以響應式介面清楚呈現 PocketBase 提供的職缺資料。", role: "UI設計 / SvelteKit 前端 / PocketBase API 整合", result: "以 SvelteKit 與 PocketBase endpoints 完成響應式職缺列表流程。", currentState: "程式訓練營學習專案・原型" }
     }
   },
   {
@@ -83,7 +83,6 @@ const featuredProjects = [
 const approvedRepositories = {
   "koshijpn.github.io": "developer-portfolio",
   "next-jobs-frontend": "next-jobs",
-  "next-jobs-backend": "next-jobs",
   "next-ecomm-frontend": "next-ecomm",
   "next-ecomm-backend": "next-ecomm"
 };
@@ -117,15 +116,15 @@ const language = () => window.getCurrentLanguage?.() || "ja";
 const projectSummaryKeys = {"corporate-wordpress":"project.corporate","sleep-late-lab-legacy":"project.sleepLegacy","next-jobs":"project.jobs","next-ecomm":"project.ecommerce","developer-portfolio":"project.portfolio"};
 const projectDetailTranslations = {
   "zh-CN":{
-    "corporate-wordpress":["企划 / 信息架构 / WordPress实施 / 移动端适配 / 基础SEO / 上线","已上线客户项目・公司名称与网址不公开"],"sleep-late-lab-legacy":["企划 / 信息架构 / 设计 / WordPress实施","旧网站・存档"],"next-jobs":["UI设计 / SvelteKit前端 / PocketBase API集成","公开作品集原型"],"next-ecomm":["企划 / UI设计 / 全栈实施","公开作品集原型"],"developer-portfolio":["信息架构 / 设计 / 开发 / SEO / 发布","正在GitHub Pages公开运行"]},
+    "corporate-wordpress":["企划 / 信息架构 / WordPress实施 / 移动端适配 / 基础SEO / 上线","已上线客户项目・公司名称与网址不公开"],"sleep-late-lab-legacy":["企划 / 信息架构 / 设计 / WordPress实施","2021年的制作案例・与目前的业务网站不同"],"next-jobs":["UI设计 / SvelteKit前端 / PocketBase API集成","编程训练营学习项目・原型"],"next-ecomm":["企划 / UI设计 / 全栈实施","公开作品集原型"],"developer-portfolio":["信息架构 / 设计 / 开发 / SEO / 发布","正在GitHub Pages公开运行"]},
   ko:{
-    "corporate-wordpress":["기획 / 정보 구조 / WordPress 구현 / 모바일 대응 / 기본 SEO / 공개","공개된 고객 프로젝트 · 회사명과 URL 비공개"],"sleep-late-lab-legacy":["기획 / 정보 구조 / 디자인 / WordPress 구현","이전 사이트 · 아카이브"],"next-jobs":["UI 디자인 / SvelteKit 프런트엔드 / PocketBase API 연동","공개 포트폴리오 프로토타입"],"next-ecomm":["기획 / UI 디자인 / 풀스택 구현","공개 포트폴리오 프로토타입"],"developer-portfolio":["정보 구조 / 디자인 / 개발 / SEO / 배포","GitHub Pages에서 운영 중"]},
+    "corporate-wordpress":["기획 / 정보 구조 / WordPress 구현 / 모바일 대응 / 기본 SEO / 공개","공개된 고객 프로젝트 · 회사명과 URL 비공개"],"sleep-late-lab-legacy":["기획 / 정보 구조 / 디자인 / WordPress 구현","2021년 제작 실적 · 현재 사업 사이트와는 다름"],"next-jobs":["UI 디자인 / SvelteKit 프런트엔드 / PocketBase API 연동","부트캠프 학습 과제 · 프로토타입"],"next-ecomm":["기획 / UI 디자인 / 풀스택 구현","공개 포트폴리오 프로토타입"],"developer-portfolio":["정보 구조 / 디자인 / 개발 / SEO / 배포","GitHub Pages에서 운영 중"]},
   th:{
-    "corporate-wordpress":["วางแผน / สถาปัตยกรรมข้อมูล / พัฒนา WordPress / รองรับมือถือ / SEO พื้นฐาน / เผยแพร่","โปรเจกต์ลูกค้าที่เผยแพร่แล้ว・ไม่เปิดเผยชื่อบริษัทและ URL"],"sleep-late-lab-legacy":["วางแผน / สถาปัตยกรรมข้อมูล / ออกแบบ / พัฒนา WordPress","เว็บไซต์เดิม・คลังเก็บ"],"next-jobs":["ออกแบบ UI / ฟรอนต์เอนด์ SvelteKit / เชื่อมต่อ PocketBase API","ต้นแบบพอร์ตโฟลิโอสาธารณะ"],"next-ecomm":["วางแผน / ออกแบบ UI / พัฒนาแบบฟูลสแตก","ต้นแบบพอร์ตโฟลิโอสาธารณะ"],"developer-portfolio":["สถาปัตยกรรมข้อมูล / ออกแบบ / พัฒนา / SEO / เผยแพร่","เผยแพร่และดูแลบน GitHub Pages"]},
+    "corporate-wordpress":["วางแผน / สถาปัตยกรรมข้อมูล / พัฒนา WordPress / รองรับมือถือ / SEO พื้นฐาน / เผยแพร่","โปรเจกต์ลูกค้าที่เผยแพร่แล้ว・ไม่เปิดเผยชื่อบริษัทและ URL"],"sleep-late-lab-legacy":["วางแผน / สถาปัตยกรรมข้อมูล / ออกแบบ / พัฒนา WordPress","ผลงานปี 2021・ไม่ใช่เว็บไซต์ธุรกิจปัจจุบัน"],"next-jobs":["ออกแบบ UI / ฟรอนต์เอนด์ SvelteKit / เชื่อมต่อ PocketBase API","โปรเจกต์เรียนรู้จากบูตแคมป์・ต้นแบบ"],"next-ecomm":["วางแผน / ออกแบบ UI / พัฒนาแบบฟูลสแตก","ต้นแบบพอร์ตโฟลิโอสาธารณะ"],"developer-portfolio":["สถาปัตยกรรมข้อมูล / ออกแบบ / พัฒนา / SEO / เผยแพร่","เผยแพร่และดูแลบน GitHub Pages"]},
   vi:{
-    "corporate-wordpress":["Lập kế hoạch / Kiến trúc thông tin / WordPress / Giao diện di động / SEO cơ bản / Xuất bản","Dự án khách hàng đã xuất bản・không công khai tên công ty và URL"],"sleep-late-lab-legacy":["Lập kế hoạch / Kiến trúc thông tin / Thiết kế / WordPress","Website cũ・Lưu trữ"],"next-jobs":["Thiết kế UI / Front-end SvelteKit / Tích hợp PocketBase API","Nguyên mẫu portfolio công khai"],"next-ecomm":["Lập kế hoạch / Thiết kế UI / Triển khai full-stack","Nguyên mẫu portfolio công khai"],"developer-portfolio":["Kiến trúc thông tin / Thiết kế / Phát triển / SEO / Phát hành","Đang hoạt động trên GitHub Pages"]},
+    "corporate-wordpress":["Lập kế hoạch / Kiến trúc thông tin / WordPress / Giao diện di động / SEO cơ bản / Xuất bản","Dự án khách hàng đã xuất bản・không công khai tên công ty và URL"],"sleep-late-lab-legacy":["Lập kế hoạch / Kiến trúc thông tin / Thiết kế / WordPress","Sản phẩm năm 2021・không phải website kinh doanh hiện tại"],"next-jobs":["Thiết kế UI / Front-end SvelteKit / Tích hợp PocketBase API","Dự án học tập tại bootcamp・Nguyên mẫu"],"next-ecomm":["Lập kế hoạch / Thiết kế UI / Triển khai full-stack","Nguyên mẫu portfolio công khai"],"developer-portfolio":["Kiến trúc thông tin / Thiết kế / Phát triển / SEO / Phát hành","Đang hoạt động trên GitHub Pages"]},
   es:{
-    "corporate-wordpress":["Planificación / Arquitectura de información / WordPress / Adaptación móvil / SEO básico / Publicación","Proyecto de cliente publicado・nombre y URL confidenciales"],"sleep-late-lab-legacy":["Planificación / Arquitectura de información / Diseño / WordPress","Sitio anterior・Archivo"],"next-jobs":["Diseño UI / Front-end SvelteKit / Integración de PocketBase API","Prototipo público de portfolio"],"next-ecomm":["Planificación / Diseño UI / Implementación full-stack","Prototipo público de portfolio"],"developer-portfolio":["Arquitectura de información / Diseño / Desarrollo / SEO / Publicación","Publicado y mantenido en GitHub Pages"]}
+    "corporate-wordpress":["Planificación / Arquitectura de información / WordPress / Adaptación móvil / SEO básico / Publicación","Proyecto de cliente publicado・nombre y URL confidenciales"],"sleep-late-lab-legacy":["Planificación / Arquitectura de información / Diseño / WordPress","Trabajo de 2021・no es el sitio actual del negocio"],"next-jobs":["Diseño UI / Front-end SvelteKit / Integración de PocketBase API","Proyecto de aprendizaje en un bootcamp・Prototipo"],"next-ecomm":["Planificación / Diseño UI / Implementación full-stack","Prototipo público de portfolio"],"developer-portfolio":["Arquitectura de información / Diseño / Desarrollo / SEO / Publicación","Publicado y mantenido en GitHub Pages"]}
 };
 const localized = (project) => {
   if (language() === "en") return project; // The base fields are the English copy.

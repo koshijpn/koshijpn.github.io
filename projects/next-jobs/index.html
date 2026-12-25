@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://koshijpn.github.io/img/projects/next-jobs.png">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="/favicon.svg?v=ksemicolon-20260809" type="image/svg+xml"><link rel="icon" href="/favicon.ico?v=ksemicolon-20260809" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ksemicolon-20260809"><link rel="manifest" href="/site.webmanifest?v=ksemicolon-20260809"><link rel="stylesheet" href="../../css/style.css?v=20261225-3">
+  <link rel="icon" href="/favicon.svg?v=ksemicolon-20260809" type="image/svg+xml"><link rel="icon" href="/favicon.ico?v=ksemicolon-20260809" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ksemicolon-20260809"><link rel="manifest" href="/site.webmanifest?v=ksemicolon-20260809"><link rel="stylesheet" href="../../css/style.css?v=20261225-4">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1495714980907540"
      crossorigin="anonymous"></script>
 </head>
@@ -24,22 +24,22 @@
       <header class="page-hero content-width">
         <p class="eyebrow">CASE STUDY / PROTOTYPE</p>
         <h1>Next Jobs</h1>
-        <p>PocketBase APIから取得した求人情報を検索・閲覧するためのSvelteKitフロントエンド。</p>
+        <p>PocketBase APIから取得した求人情報を閲覧するためのSvelteKitフロントエンド。</p>
         <ul class="tech-list"><li>SvelteKit</li><li>Svelte</li><li>PocketBase API</li></ul>
       </header>
       <div class="case-body content-width">
         <section><h2>課題</h2><p>PocketBaseで提供される求人情報を、レスポンシブな一覧UIで見やすく提示することを目的としました。</p></section>
         <section><h2>調査</h2><p>求人一覧で必要となる情報量、カードの読み取り順、狭い画面での操作性を整理しました。</p></section>
-        <section><h2>計画</h2><p>表示を担当するSvelteKitフロントエンドと、データを提供するPocketBaseバックエンドを分離しました。</p></section>
+        <section><h2>計画</h2><p>画面はSvelteKit、データの提供はPocketBaseが担う構成です。PocketBase側は、受講したブートキャンプの教材として用意されたものを使っています。</p></section>
         <section><h2>実装</h2><p>UI設計、SvelteKitフロントエンド、PocketBase API連携、レスポンシブな求人一覧導線を実装しました。</p></section>
         <section><h2>難しかった点</h2><p>データ取得処理と表示状態を分離し、APIの応答待ちやデータ不足でも画面構造が崩れないようにする点を検討しました。</p></section>
-        <section><h2>結果</h2><p>求人データを検索・閲覧できる公開ポートフォリオ用プロトタイプとして、フロントエンドとバックエンドをGitHubで公開しています。</p></section>
-        <section><h2>振り返り</h2><p>APIの仕様とUIを同時に設計することで、必要なデータ項目と画面責務を早い段階で明確にできました。</p></section>
-        <div class="case-actions"><a class="button button-dark" href="../../contact/?type=development&amp;ref=next-jobs" data-track="contact_click">お問い合わせフォーム</a><a class="button button-outline-dark" href="https://github.com/koshijpn/next-jobs-frontend" target="_blank" rel="noopener noreferrer" data-track="github_click">Frontend Repo</a><a class="button button-outline-dark" href="https://github.com/koshijpn/next-jobs-backend" target="_blank" rel="noopener noreferrer" data-track="github_click">Backend Repo</a></div>
+        <section><h2>結果</h2><p>求人データを閲覧できる学習用プロトタイプとして、フロントエンドのコードをGitHubで公開しています。</p></section>
+        <section><h2>振り返り</h2><p>用意されたAPIに合わせて画面を作った課題のため、API側の設計は担当していません。</p></section>
+        <div class="case-actions"><a class="button button-dark" href="../../contact/?type=development&amp;ref=next-jobs" data-track="contact_click">お問い合わせフォーム</a><a class="button button-outline-dark" href="https://github.com/koshijpn/next-jobs-frontend" target="_blank" rel="noopener noreferrer" data-track="github_click">Frontend Repo</a></div>
       </div>
     </article>
   </main>
   <footer><nav><a href="../../">Home</a><a href="../../projects.html">Projects</a></nav><p id="footer"></p></footer>
-  <script src="../../js/locale-resolver.js?v=20261225-3"></script><script src="../../js/main.js?v=20261225-3"></script>
+  <script src="../../js/locale-resolver.js?v=20261225-4"></script><script src="../../js/main.js?v=20261225-4"></script>
 </body>
 </html>
