@@ -30,11 +30,7 @@
 | `https://koshijpn.github.io/articles/multilingual-static-portfolio/` | Technical Article | **A**: ビルド不要多言語静的サイト設計の詳細技術解説記事（独自コンテンツ） |
 | `https://koshijpn.github.io/development-notes/` | Development Notes | **A**: 現場の障害復旧・設計判断メモ（Problem/Solution/Evidence/Lesson） |
 | `https://koshijpn.github.io/projects/portfolio/` | Case Study | **A**: Developer Portfolio の詳細設計・SEO・障害時フォールバックケーススタディ |
-| `https://koshijpn.github.io/projects/visual-dictionary/` | Case Study | **A**: Visual Dictionary 障害復旧の根本原因、Fix commit `413d56f`、制約を明記 |
-| `https://koshijpn.github.io/projects/onii-media/` | Case Study | **A**: ONII Media の多言語再設計、テスト数（16/16 PASS）、設計根拠を明記 |
-| `https://koshijpn.github.io/projects/hokkai-trace/` | Case Study | **A**: 人の承認と Production HTTP 確認を含む安全な CI/CD パイプライン解説 |
 | `https://koshijpn.github.io/projects/corporate-website/` | Case Study | **A**: 企業サイト制作の守秘義務・範囲・成果・振り返り |
-| `https://koshijpn.github.io/projects/vouvray-huguet/` | Case Study | **A**: 英仏多言語EC制作の課題・構成・学び |
 | `https://koshijpn.github.io/projects/next-jobs/` | Case Study | **A**: SvelteKit + PocketBase API 構成のアーキテクチャ解説 |
 | `https://koshijpn.github.io/projects/next-ecomm/` | Case Study | **A**: 前後分離ECプロトタイプの設計と思想 |
 | `https://koshijpn.github.io/contact/` | Contact Form | **A**: UTM/Referrer/SourcePage自動取得付きの高度なお問い合わせフォーム |

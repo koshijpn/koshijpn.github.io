@@ -15,7 +15,7 @@
 
 ## 3. Featured Projects
 
-商用WordPress案件、Developer Portfolio、Vouvray Huguet、Next Jobsを手動選定している。自動GitHub一覧とは分離し、APIの成否でFeatured Projectsが変化しない。BorderLensは公開リポジトリとして確認できなかったため掲載していない。
+商用WordPress案件、Developer Portfolio、Next Jobsを手動選定している。自動GitHub一覧とは分離し、APIの成否でFeatured Projectsが変化しない。
 
 ## 4. Skills整理
 
@@ -97,7 +97,7 @@ GitHub API、Google Fonts、GTM、GA4通信先のみを許可した。`default-s
   - `js/main.js` にて初回来訪時の UTM パラメータ (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`) および外部リファラーを `sessionStorage` へ自動記録。
   - `js/contact-form.js` の `setMetadata()` を拡張し、URL の `ref` パラメータ（経由ページ）および記録された初回来訪 UTM・リファラーをフォーム送信時の隠しフィールド（`sourcePage`, `referrer`, `utm_*`）へ自動補填。
 - **CTA（営業導線）の強化**:
-  - 全ケーススタディ詳細ページ (`projects/corporate-website/`, `projects/vouvray-huguet/`, `projects/portfolio/`, `projects/next-jobs/`, `projects/next-ecomm/`) にポートフォリオ内お問い合わせフォームへのダイレクト CTA ボタン（`ref` / `type` クエリ付き）を追加。
+  - 全ケーススタディ詳細ページ (`projects/corporate-website/`, `projects/portfolio/`, `projects/next-jobs/`, `projects/next-ecomm/`) にポートフォリオ内お問い合わせフォームへのダイレクト CTA ボタン（`ref` / `type` クエリ付き）を追加。
 - **Analytics イベント拡張**:
   - 言語切り替え操作時に `language_change` イベントを `dataLayer` へ送信する処理を `js/main.js` に追加。
 - **検証テスト完了**:

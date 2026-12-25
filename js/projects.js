@@ -34,20 +34,6 @@ const featuredProjects = [
     }
   },
   {
-    id: "vouvray-huguet", title: "Vouvray Huguet", image: ["./img/projects/vouvray-huguet.png", 1118, 479],
-    summary: "A bilingual e-commerce website developed for a French winery.",
-    purpose: "Present winery information in English and French and organize products into a usable online shop.",
-    role: "Web development / WordPress implementation / Divi customization / Shop pages",
-    result: "Implemented the Home, About, and Shop areas with categorized wine products and multilingual content.",
-    currentState: "Client work · Original website currently offline",
-    technologies: ["WordPress", "Divi", "WooCommerce", "Multilingual Content"], status: "client",
-    sourceStatus: "Private / Not publicly available", year: "2021", links: [],
-    translations: {
-      ja: { summary: "フランスのワイナリー向けに開発した英語・フランス語対応のECサイト。", purpose: "ワイナリー情報を英語・フランス語で伝え、商品を分類して購入できる構成をつくること。", role: "Web開発 / WordPress実装 / Diviカスタマイズ / 商品ページ構築", result: "Home、About、Shopを実装し、ワインの商品分類と多言語コンテンツを整備。", currentState: "クライアント案件・旧サイト（当時のサイトは現在オフライン）", sourceStatus: "Private / 一般公開なし" },
-      "zh-TW": { summary: "為法國酒莊開發的英法雙語電商網站。", purpose: "以英語與法語呈現酒莊資訊，並建立可分類瀏覽及購買商品的商店。", role: "網站開發 / WordPress 實作 / Divi 客製 / 商店頁面", result: "完成 Home、About、Shop，並整理葡萄酒商品分類與多語言內容。", currentState: "客戶專案・舊網站（原網站目前已離線）", sourceStatus: "Private / 不公開" }
-    }
-  },
-  {
     id: "sleep-late-lab-legacy", title: "SLEEP LATE LAB — First Website", image: ["./img/projects/sleep-late-lab-legacy.png", 1536, 1057],
     summary: "The first SLEEP LATE LAB website, built to communicate its early business activities.",
     purpose: "Create a compact business website connected to the studio's printed identity and QR-based contact path.",
@@ -120,11 +106,11 @@ const featuredProjects = [
 ];
 
 const featuredRepoNames = new Set(["next-jobs-frontend", "next-jobs-backend", "next-ecomm-frontend", "next-ecomm-backend", "Project_Luno_Premium", "koshijpn.github.io"]);
-const featuredProjectIds = ["corporate-wordpress", "developer-portfolio", "vouvray-huguet", "next-jobs"];
+const featuredProjectIds = ["corporate-wordpress", "developer-portfolio", "next-jobs"];
 const archiveProjectIds = ["photographer-koshi", "sleep-late-lab-legacy"];
 const curatedPublicProjectIds = ["next-ecomm", "luno-premium"];
 const projectImages = { "email-automator": ["./img/projects/email-automator.png", 1080, 675] };
-const caseStudyPaths = { "corporate-wordpress":"./projects/corporate-website/", "vouvray-huguet":"./projects/vouvray-huguet/", "developer-portfolio":"./projects/portfolio/", "next-jobs":"./projects/next-jobs/", "next-ecomm":"./projects/next-ecomm/" };
+const caseStudyPaths = { "corporate-wordpress":"./projects/corporate-website/", "developer-portfolio":"./projects/portfolio/", "next-jobs":"./projects/next-jobs/", "next-ecomm":"./projects/next-ecomm/" };
 const manualRepoDescriptions = {
   "email-automator": {
     en: "Node.js automation that monitors an inbox and prepares rule-based replies.",
@@ -161,18 +147,18 @@ const projectUiLabels = {
 };
 const tr = (key, fallback = key) => window.getTranslation?.(key) || projectUiLabels[language()]?.[key] || fallback;
 const language = () => window.getCurrentLanguage?.() || "ja";
-const projectSummaryKeys = {"corporate-wordpress":"project.corporate","photographer-koshi":"project.photographer","vouvray-huguet":"project.vouvray","sleep-late-lab-legacy":"project.sleepLegacy","next-jobs":"project.jobs","next-ecomm":"project.ecommerce","luno-premium":"project.luno","developer-portfolio":"project.portfolio"};
+const projectSummaryKeys = {"corporate-wordpress":"project.corporate","photographer-koshi":"project.photographer","sleep-late-lab-legacy":"project.sleepLegacy","next-jobs":"project.jobs","next-ecomm":"project.ecommerce","luno-premium":"project.luno","developer-portfolio":"project.portfolio"};
 const projectDetailTranslations = {
   "zh-CN":{
-    "corporate-wordpress":["企划 / 信息架构 / WordPress实施 / 移动端适配 / 基础SEO / 上线","已上线客户项目・公司名称与网址不公开"],"photographer-koshi":["企划 / 信息架构 / 设计 / WordPress实施","旧网站・存档"],"vouvray-huguet":["网站开发 / WordPress实施 / Divi定制 / 商品页面","客户项目・旧网站（原网站目前已离线）"],"sleep-late-lab-legacy":["企划 / 信息架构 / 设计 / WordPress实施","旧网站・存档"],"next-jobs":["UI设计 / SvelteKit前端 / PocketBase API集成","公开作品集原型"],"next-ecomm":["企划 / UI设计 / 全栈实施","公开作品集原型"],"luno-premium":["数据流程 / API集成 / 计算逻辑","公开学习项目"],"developer-portfolio":["信息架构 / 设计 / 开发 / SEO / 发布","正在GitHub Pages公开运行"]},
+    "corporate-wordpress":["企划 / 信息架构 / WordPress实施 / 移动端适配 / 基础SEO / 上线","已上线客户项目・公司名称与网址不公开"],"photographer-koshi":["企划 / 信息架构 / 设计 / WordPress实施","旧网站・存档"],"sleep-late-lab-legacy":["企划 / 信息架构 / 设计 / WordPress实施","旧网站・存档"],"next-jobs":["UI设计 / SvelteKit前端 / PocketBase API集成","公开作品集原型"],"next-ecomm":["企划 / UI设计 / 全栈实施","公开作品集原型"],"luno-premium":["数据流程 / API集成 / 计算逻辑","公开学习项目"],"developer-portfolio":["信息架构 / 设计 / 开发 / SEO / 发布","正在GitHub Pages公开运行"]},
   ko:{
-    "corporate-wordpress":["기획 / 정보 구조 / WordPress 구현 / 모바일 대응 / 기본 SEO / 공개","공개된 고객 프로젝트 · 회사명과 URL 비공개"],"photographer-koshi":["기획 / 정보 구조 / 디자인 / WordPress 구현","이전 사이트 · 아카이브"],"vouvray-huguet":["웹 개발 / WordPress 구현 / Divi 맞춤화 / 상품 페이지","고객 프로젝트 · 이전 사이트(원래 사이트는 현재 오프라인)"],"sleep-late-lab-legacy":["기획 / 정보 구조 / 디자인 / WordPress 구현","이전 사이트 · 아카이브"],"next-jobs":["UI 디자인 / SvelteKit 프런트엔드 / PocketBase API 연동","공개 포트폴리오 프로토타입"],"next-ecomm":["기획 / UI 디자인 / 풀스택 구현","공개 포트폴리오 프로토타입"],"luno-premium":["데이터 흐름 / API 연동 / 계산 로직","공개 학습 프로젝트"],"developer-portfolio":["정보 구조 / 디자인 / 개발 / SEO / 배포","GitHub Pages에서 운영 중"]},
+    "corporate-wordpress":["기획 / 정보 구조 / WordPress 구현 / 모바일 대응 / 기본 SEO / 공개","공개된 고객 프로젝트 · 회사명과 URL 비공개"],"photographer-koshi":["기획 / 정보 구조 / 디자인 / WordPress 구현","이전 사이트 · 아카이브"],"sleep-late-lab-legacy":["기획 / 정보 구조 / 디자인 / WordPress 구현","이전 사이트 · 아카이브"],"next-jobs":["UI 디자인 / SvelteKit 프런트엔드 / PocketBase API 연동","공개 포트폴리오 프로토타입"],"next-ecomm":["기획 / UI 디자인 / 풀스택 구현","공개 포트폴리오 프로토타입"],"luno-premium":["데이터 흐름 / API 연동 / 계산 로직","공개 학습 프로젝트"],"developer-portfolio":["정보 구조 / 디자인 / 개발 / SEO / 배포","GitHub Pages에서 운영 중"]},
   th:{
-    "corporate-wordpress":["วางแผน / สถาปัตยกรรมข้อมูล / พัฒนา WordPress / รองรับมือถือ / SEO พื้นฐาน / เผยแพร่","โปรเจกต์ลูกค้าที่เผยแพร่แล้ว・ไม่เปิดเผยชื่อบริษัทและ URL"],"photographer-koshi":["วางแผน / สถาปัตยกรรมข้อมูล / ออกแบบ / พัฒนา WordPress","เว็บไซต์เดิม・คลังเก็บ"],"vouvray-huguet":["พัฒนาเว็บ / WordPress / ปรับแต่ง Divi / หน้าสินค้า","งานลูกค้า・เว็บไซต์เดิม (เว็บไซต์ต้นฉบับออฟไลน์แล้ว)"],"sleep-late-lab-legacy":["วางแผน / สถาปัตยกรรมข้อมูล / ออกแบบ / พัฒนา WordPress","เว็บไซต์เดิม・คลังเก็บ"],"next-jobs":["ออกแบบ UI / ฟรอนต์เอนด์ SvelteKit / เชื่อมต่อ PocketBase API","ต้นแบบพอร์ตโฟลิโอสาธารณะ"],"next-ecomm":["วางแผน / ออกแบบ UI / พัฒนาแบบฟูลสแตก","ต้นแบบพอร์ตโฟลิโอสาธารณะ"],"luno-premium":["โฟลว์ข้อมูล / เชื่อมต่อ API / ตรรกะการคำนวณ","โปรเจกต์เรียนรู้สาธารณะ"],"developer-portfolio":["สถาปัตยกรรมข้อมูล / ออกแบบ / พัฒนา / SEO / เผยแพร่","เผยแพร่และดูแลบน GitHub Pages"]},
+    "corporate-wordpress":["วางแผน / สถาปัตยกรรมข้อมูล / พัฒนา WordPress / รองรับมือถือ / SEO พื้นฐาน / เผยแพร่","โปรเจกต์ลูกค้าที่เผยแพร่แล้ว・ไม่เปิดเผยชื่อบริษัทและ URL"],"photographer-koshi":["วางแผน / สถาปัตยกรรมข้อมูล / ออกแบบ / พัฒนา WordPress","เว็บไซต์เดิม・คลังเก็บ"],"sleep-late-lab-legacy":["วางแผน / สถาปัตยกรรมข้อมูล / ออกแบบ / พัฒนา WordPress","เว็บไซต์เดิม・คลังเก็บ"],"next-jobs":["ออกแบบ UI / ฟรอนต์เอนด์ SvelteKit / เชื่อมต่อ PocketBase API","ต้นแบบพอร์ตโฟลิโอสาธารณะ"],"next-ecomm":["วางแผน / ออกแบบ UI / พัฒนาแบบฟูลสแตก","ต้นแบบพอร์ตโฟลิโอสาธารณะ"],"luno-premium":["โฟลว์ข้อมูล / เชื่อมต่อ API / ตรรกะการคำนวณ","โปรเจกต์เรียนรู้สาธารณะ"],"developer-portfolio":["สถาปัตยกรรมข้อมูล / ออกแบบ / พัฒนา / SEO / เผยแพร่","เผยแพร่และดูแลบน GitHub Pages"]},
   vi:{
-    "corporate-wordpress":["Lập kế hoạch / Kiến trúc thông tin / WordPress / Giao diện di động / SEO cơ bản / Xuất bản","Dự án khách hàng đã xuất bản・không công khai tên công ty và URL"],"photographer-koshi":["Lập kế hoạch / Kiến trúc thông tin / Thiết kế / WordPress","Website cũ・Lưu trữ"],"vouvray-huguet":["Phát triển web / WordPress / Tùy chỉnh Divi / Trang sản phẩm","Dự án khách hàng・website cũ (website ban đầu hiện ngoại tuyến)"],"sleep-late-lab-legacy":["Lập kế hoạch / Kiến trúc thông tin / Thiết kế / WordPress","Website cũ・Lưu trữ"],"next-jobs":["Thiết kế UI / Front-end SvelteKit / Tích hợp PocketBase API","Nguyên mẫu portfolio công khai"],"next-ecomm":["Lập kế hoạch / Thiết kế UI / Triển khai full-stack","Nguyên mẫu portfolio công khai"],"luno-premium":["Luồng dữ liệu / Tích hợp API / Logic tính toán","Dự án học tập công khai"],"developer-portfolio":["Kiến trúc thông tin / Thiết kế / Phát triển / SEO / Phát hành","Đang hoạt động trên GitHub Pages"]},
+    "corporate-wordpress":["Lập kế hoạch / Kiến trúc thông tin / WordPress / Giao diện di động / SEO cơ bản / Xuất bản","Dự án khách hàng đã xuất bản・không công khai tên công ty và URL"],"photographer-koshi":["Lập kế hoạch / Kiến trúc thông tin / Thiết kế / WordPress","Website cũ・Lưu trữ"],"sleep-late-lab-legacy":["Lập kế hoạch / Kiến trúc thông tin / Thiết kế / WordPress","Website cũ・Lưu trữ"],"next-jobs":["Thiết kế UI / Front-end SvelteKit / Tích hợp PocketBase API","Nguyên mẫu portfolio công khai"],"next-ecomm":["Lập kế hoạch / Thiết kế UI / Triển khai full-stack","Nguyên mẫu portfolio công khai"],"luno-premium":["Luồng dữ liệu / Tích hợp API / Logic tính toán","Dự án học tập công khai"],"developer-portfolio":["Kiến trúc thông tin / Thiết kế / Phát triển / SEO / Phát hành","Đang hoạt động trên GitHub Pages"]},
   es:{
-    "corporate-wordpress":["Planificación / Arquitectura de información / WordPress / Adaptación móvil / SEO básico / Publicación","Proyecto de cliente publicado・nombre y URL confidenciales"],"photographer-koshi":["Planificación / Arquitectura de información / Diseño / WordPress","Sitio anterior・Archivo"],"vouvray-huguet":["Desarrollo web / WordPress / Personalización de Divi / Páginas de producto","Trabajo para cliente・sitio anterior (el sitio original está fuera de línea)"],"sleep-late-lab-legacy":["Planificación / Arquitectura de información / Diseño / WordPress","Sitio anterior・Archivo"],"next-jobs":["Diseño UI / Front-end SvelteKit / Integración de PocketBase API","Prototipo público de portfolio"],"next-ecomm":["Planificación / Diseño UI / Implementación full-stack","Prototipo público de portfolio"],"luno-premium":["Flujo de datos / Integración de API / Lógica de cálculo","Proyecto público de aprendizaje"],"developer-portfolio":["Arquitectura de información / Diseño / Desarrollo / SEO / Publicación","Publicado y mantenido en GitHub Pages"]}
+    "corporate-wordpress":["Planificación / Arquitectura de información / WordPress / Adaptación móvil / SEO básico / Publicación","Proyecto de cliente publicado・nombre y URL confidenciales"],"photographer-koshi":["Planificación / Arquitectura de información / Diseño / WordPress","Sitio anterior・Archivo"],"sleep-late-lab-legacy":["Planificación / Arquitectura de información / Diseño / WordPress","Sitio anterior・Archivo"],"next-jobs":["Diseño UI / Front-end SvelteKit / Integración de PocketBase API","Prototipo público de portfolio"],"next-ecomm":["Planificación / Diseño UI / Implementación full-stack","Prototipo público de portfolio"],"luno-premium":["Flujo de datos / Integración de API / Lógica de cálculo","Proyecto público de aprendizaje"],"developer-portfolio":["Arquitectura de información / Diseño / Desarrollo / SEO / Publicación","Publicado y mantenido en GitHub Pages"]}
 };
 const localized = (project) => {
   const direct = project.translations?.[language()];

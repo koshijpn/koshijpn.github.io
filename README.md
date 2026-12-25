@@ -31,7 +31,6 @@ Developer portfolio for **Koshi Sugawara (菅原 鴻志)** — Web Developer spe
 1. **[Developer Portfolio](https://koshijpn.github.io/projects/portfolio/)** — Multilingual static web app with zero-build setup, GitHub API integration, static SEO, and fallback resilience.
 2. **[Next Jobs UI Prototype](https://koshijpn.github.io/projects/next-jobs/)** — Full-stack job search interface built with Svelte and REST APIs.
 3. **[Next E-Commerce Prototype](https://koshijpn.github.io/projects/next-ecomm/)** — Decoupled frontend/backend e-commerce prototype.
-4. **[Vouvray Huguet](https://koshijpn.github.io/projects/vouvray-huguet/)** — Multilingual English/French WordPress & WooCommerce store.
 
 ---
 
