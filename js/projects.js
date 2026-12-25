@@ -12,7 +12,7 @@ const featuredProjects = [
     result: "Delivered the agreed corporate website scope from planning through production release.",
     currentState: "Published client project · Client and URL confidential",
     technologies: ["WordPress", "Responsive Web Design", "SEO"], status: "client",
-    sourceStatus: "Private / Not publicly available", projectValue: "¥300,000 + tax", year: "Confidential",
+    sourceStatus: "Private / Not publicly available", year: "Confidential",
     links: [],
     translations: {
       ja: { summary: "企画から公開まで担当した、有償の企業Webサイト制作。", purpose: "既存情報を整理し、スマートフォンに対応した企業サイトを構築すること。", role: "企画 / 情報設計 / WordPress実装 / モバイル対応 / 基本SEO / 公開", result: "合意した制作範囲に沿って、企画から本番公開まで一貫して担当。", currentState: "公開済みクライアント案件・社名とURLは非公開", sourceStatus: "Private / 一般公開なし", year: "非公開" },
@@ -186,7 +186,7 @@ function createFeaturedCard(source, index, detailed = false) {
   body.insertAdjacentHTML("beforeend", `<div class="project-meta"><span>${String(index + 1).padStart(2, "0")}</span><span class="project-badges"><span>${tr(`status.${project.status}`, project.status)}</span>${isPrivate ? "<span>Private</span>" : isPublic ? "<span>GitHub Public</span>" : ""}</span></div><h3>${project.title}</h3><p class="project-summary">${project.summary}</p>`);
 
   if (detailed) {
-    body.insertAdjacentHTML("beforeend", `<dl class="project-facts"><div><dt>${tr("project.role", "Role")}</dt><dd>${project.role}</dd></div><div><dt>${tr("project.tech", "Technologies")}</dt><dd class="project-tech-slot"></dd></div><div><dt>${tr("project.currentState", "Status")}</dt><dd>${project.currentState}</dd></div>${project.projectValue ? `<div><dt>${tr("project.value", "Project value")}</dt><dd>${project.projectValue}</dd></div>` : ""}<div><dt>${tr("project.codeAvailability", "Code availability")}</dt><dd class="project-code-slot"></dd></div></dl>`);
+    body.insertAdjacentHTML("beforeend", `<dl class="project-facts"><div><dt>${tr("project.role", "Role")}</dt><dd>${project.role}</dd></div><div><dt>${tr("project.tech", "Technologies")}</dt><dd class="project-tech-slot"></dd></div><div><dt>${tr("project.currentState", "Status")}</dt><dd>${project.currentState}</dd></div><div><dt>${tr("project.codeAvailability", "Code availability")}</dt><dd class="project-code-slot"></dd></div></dl>`);
     body.querySelector(".project-tech-slot").append(techList(project.technologies));
     const code = body.querySelector(".project-code-slot");
     if (isPrivate) {

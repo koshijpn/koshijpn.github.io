@@ -107,7 +107,7 @@ body:not([data-page="home"]) .site-header {
 .hero-copy { max-width: 640px; margin: 26px 0 0; color: #d0d0d0; font-size: clamp(1rem, 2vw, 1.2rem); }
 .hero-tags { display: flex; justify-content: flex-start; flex-wrap: wrap; gap: 7px; margin: 26px 0 0; padding: 0; list-style: none; }
 .hero-tags li { padding: 5px 10px; border: 1px solid #555; color: #ddd; font-size: 11px; }
-.hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 760px; margin: 30px 0 0; border-top: 1px solid #444; border-left: 1px solid #444; }
+.hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; margin: 30px 0 0; border-top: 1px solid #444; border-left: 1px solid #444; }
 .hero-stats div { padding: 15px 12px; border-right: 1px solid #444; border-bottom: 1px solid #444; }
 .hero-stats dt { font-size: clamp(1.05rem, 2vw, 1.35rem); font-weight: 700; }
 .hero-stats dd { margin: 2px 0 0; color: #bbb; font-size: 11px; }
@@ -427,3 +427,6 @@ footer p { margin: 0; color: var(--muted); font-size: 12px; }
   .evidence-project .project-links { grid-column: auto; }
   .note-sequence div, .evidence-list li { grid-template-columns: 1fr; gap: 5px; }
 }
+.prose pre { max-width: 100%; overflow-x: auto; }
+.prose code { overflow-wrap: anywhere; }
+.prose pre code { overflow-wrap: normal; }
