@@ -228,7 +228,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (!window.KoshiLocale) {
     await new Promise((resolve) => {
       const script = document.createElement("script");
-      script.src = new URL("/js/locale-resolver.js?v=20261225-6", location.origin).href;
+      script.src = new URL("/js/locale-resolver.js?v=20261225-7", location.origin).href;
       script.onload = resolve;
       script.onerror = resolve;
       document.head.append(script);
@@ -240,14 +240,16 @@ document.addEventListener("DOMContentLoaded", async () => {
   // Detail pages are written in Japanese and translated into English and
   // Traditional Chinese. Other languages fall back to one of those, and the
   // declared page language always matches the text that is actually shown.
-  const translated = ["ja", "en", "zh-TW"];
+  // Pages marked data-languages="all" carry their own copy in every language.
+  const complete = document.body.dataset.languages === "all";
+  const translated = complete ? supported : ["ja", "en", "zh-TW"];
   const contentLocale = translated.includes(decision.locale) ? decision.locale : decision.locale === "zh-CN" ? "zh-TW" : "en";
   document.documentElement.lang = contentLocale;
   document.documentElement.dataset.localeSource = decision.source;
-  if (contentLocale !== "ja") {
+  if (contentLocale !== "ja" && !complete) {
     await new Promise((resolve) => {
       const script = document.createElement("script");
-      script.src = new URL("/js/static-i18n.js?v=20261225-6", location.origin).href;
+      script.src = new URL("/js/static-i18n.js?v=20261225-7", location.origin).href;
       script.onload = resolve;
       script.onerror = resolve;
       document.head.append(script);
@@ -256,14 +258,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
   const summary = document.querySelector(`[data-summary="${contentLocale}"]`);
   if (summary) summary.hidden = false;
-  const substitution = {
+  const substitution = complete ? null : {
     "zh-CN": "本页暂无简体中文版本，以繁体中文显示。",
     ko: "이 페이지는 한국어 번역이 없어 영어로 표시합니다.",
     th: "หน้านี้ยังไม่มีฉบับภาษาไทย จึงแสดงเป็นภาษาอังกฤษ",
     vi: "Trang này chưa có bản tiếng Việt nên hiển thị bằng tiếng Anh.",
     es: "Esta página aún no está en español; se muestra en inglés."
   }[decision.locale];
-  // The contact page has its own catalogue and applies the same fallback.
   if (substitution) {
     const notice = document.createElement("p");
     notice.className = "locale-notice content-width";

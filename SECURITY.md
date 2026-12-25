@@ -14,7 +14,7 @@ Please do not include real API keys, passwords, access tokens, or unrelated pers
 
 In scope: source files and assets served from `koshijpn.github.io`.
 
-Third-party services linked from the site, GitHub itself, and SLEEP LATE LAB are governed by their respective security policies. Commercial inquiries should use the SLEEP LATE LAB contact form, not security reporting.
+Third-party services linked from the site, GitHub itself, and SLEEP LATE LAB are governed by their respective security policies. Commercial inquiries should be sent through LinkedIn, not security reporting or public issues.
 
 ## Hosting limitations
 

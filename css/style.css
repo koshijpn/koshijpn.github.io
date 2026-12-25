@@ -390,6 +390,8 @@ footer p { margin: 0; color: var(--muted); font-size: 12px; }
 .contact-form-field input:focus-visible, .contact-form-field select:focus-visible, .contact-form-field textarea:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .contact-form-note input { width: auto; margin-right: .5rem; }
 .contact-form-field [aria-invalid="true"] { border-color: #b42318; }
+.info-card h2 { margin: 14px 0 10px; font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.45; overflow-wrap: anywhere; }
+.info-card .contact-channel-action { margin-top: auto; padding-top: 24px; }
 .contact-form-note { max-width: 48rem; margin: 1.25rem 0; font-size: .9rem; }
 .contact-form-status { margin: 1rem 0; padding: 1rem; border: 1px solid var(--ink); }
 .contact-form-status[data-state="success"] { border-color: #18794e; }

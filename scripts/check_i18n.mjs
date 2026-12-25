@@ -24,17 +24,29 @@ for (const script of ["js/projects.js", "js/github.js", "js/main.js"]) {
 const projects = vm.runInContext(`${read("js/projects.js")}\n;({ featuredProjects, projectSummaryKeys, projectDetailTranslations })`, vm.createContext({ document: stub, window: {}, console }));
 projects.featuredProjects.forEach((project) => used.add(`status.${project.status}`));
 
+// Names and technology lists that are written the same way in every language.
+const sameInEveryLanguage = new Set(["nav.github", "hero.eyebrow", "career.2021", "focus.frontend", "focus.offline"]);
+
 const errors = [];
 for (const language of languages) {
   if (!translations[language]) { errors.push(`${language}: catalogue missing`); continue; }
   for (const key of used) {
     if (!translations[language][key]?.trim?.()) errors.push(`${language}: missing "${key}"`);
+    else if (language !== "en" && !sameInEveryLanguage.has(key) && translations[language][key] === translations.en[key]) errors.push(`${language}: "${key}" is still in English`);
   }
   for (const project of projects.featuredProjects) {
     const direct = project.translations?.[language];
     const keyed = projects.projectSummaryKeys[project.id] && projects.projectDetailTranslations[language]?.[project.id];
     if (language === "en" || direct) continue;
     if (!keyed || !translations[language][projects.projectSummaryKeys[project.id]]) errors.push(`${language}: project "${project.id}" is not translated`);
+  }
+}
+// The contact page keeps its own catalogue.
+const contactSource = read("js/contact-i18n.js").match(/const PAGE=(\{[\s\S]*?\n\});/)?.[1];
+const contact = contactSource ? vm.runInNewContext(`(${contactSource})`) : {};
+for (const language of languages) {
+  for (const key of Object.keys(contact.en ?? { page: "" })) {
+    if (!contact[language]?.[key]?.trim?.()) errors.push(`${language}: contact page is missing "${key}"`);
   }
 }
 if (errors.length) {

@@ -26,6 +26,11 @@
     form.querySelectorAll('input:not([type="hidden"]), select, textarea').forEach((field) => { field.disabled = disabled; });
     form.dataset.unavailable = String(disabled);
   };
+  // The form is shown only after the receiving service answers.
+  const showForm = (available) => {
+    const section = document.querySelector('[data-contact-form-section]'); if (section) section.hidden = !available;
+    const paused = document.querySelector('[data-form-paused]'); if (paused) paused.hidden = available;
+  };
   const text=()=>window.KoshiContactCopy||{}; const validate=()=>{let first=null;form.querySelectorAll('[required]').forEach(field=>{const valid=field.checkValidity();field.setAttribute('aria-invalid',String(!valid));if(!valid&&!first)first=field;});const message=form.elements.namedItem('message');if(message.value.trim().length<10){message.setCustomValidity(text().length||'Message must be at least 10 characters.');first||=message;}else message.setCustomValidity('');if(!first)return true;show(text().validation||'Please check all required fields and formats. The message must be at least 10 characters.','error');first.focus();return false;};
   const checkService = async () => {
     submit.disabled = true;
@@ -38,9 +43,11 @@
       submit.disabled = false;
       submit.removeAttribute('aria-disabled');
       status.hidden = true;
+      showForm(true);
     } catch (_) {
       setFormControlsDisabled(true);
-      show(text().unavailable || 'The secure contact service is temporarily unavailable. Please use GitHub or LinkedIn below.', 'error', false);
+      showForm(false);
+      show(text().unavailable || 'The secure contact service is temporarily unavailable. Please use LinkedIn.', 'error', false);
     } finally {
       submit.removeAttribute('aria-busy');
     }

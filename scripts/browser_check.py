@@ -21,7 +21,7 @@ from playwright.sync_api import sync_playwright
 
 SITE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "_site"
 LANGUAGES = ["ja", "en", "zh-TW", "zh-CN", "ko", "th", "vi", "es"]
-EIGHT = {"/", "/projects.html", "/profile.html"}
+EIGHT = {"/", "/projects.html", "/profile.html", "/contact/"}
 WIDTHS = [(320, 640), (375, 812), (768, 1024), (1280, 800)]
 def repo(name: str) -> dict:
     return {"name": name, "private": False, "fork": False, "stargazers_count": 0, "forks_count": 0, "language": "JavaScript", "topics": ["unapproved-topic"], "html_url": f"https://github.com/koshijpn/{name}", "homepage": None, "description": "unapproved-description", "pushed_at": "2026-12-01T00:00:00Z"}
@@ -55,7 +55,8 @@ PROBE = r"""
   const unnamed = [...document.querySelectorAll('a[href],button,select,input:not([type=hidden]),textarea')].filter((el) => !(el.textContent.trim() || el.getAttribute('aria-label') || el.labels?.length || el.querySelector('img[alt]:not([alt=""])'))).map((el) => el.outerHTML.slice(0, 90));
   const small = [...document.querySelectorAll('a.button,button,select,.project-links a,.site-nav a,footer a,.text-link')].filter((el) => visible(el) && el.getBoundingClientRect().height < 43.5).map((el) => `${Math.round(el.getBoundingClientRect().height)} ${el.className || el.tagName} ${el.textContent.trim().slice(0, 24)}`);
   const wide = document.documentElement.scrollWidth > innerWidth + 1 ? [...document.querySelectorAll('body *')].filter((el) => el.getBoundingClientRect().right > innerWidth + 1 && !el.closest('pre,.site-nav')).slice(0, 4).map((el) => `${el.tagName}.${el.className}`) : null;
-  return { lang: document.documentElement.lang, japanese: [...new Set(japanese)], contrast: [...new Set(contrast)], unnamed, small: [...new Set(small)], wide, rawKeys: document.querySelector('[data-original-article]') ? [] : document.body.innerText.match(/\b(?:project|status|section|hero|evidence|focus|studies|latest|footer|contact|github|career|commercial|details)\.(?!io\b)[a-zA-Z0-9]+\b/g) || [] };
+  const empty = [...document.querySelectorAll('.career-copy,[data-career-2026],main [data-i18n],[data-contact-copy]')].filter((el) => !el.textContent.trim()).map((el) => el.outerHTML.slice(0, 90));
+  return { empty, lang: document.documentElement.lang, japanese: [...new Set(japanese)], contrast: [...new Set(contrast)], unnamed, small: [...new Set(small)], wide, rawKeys: document.querySelector('[data-original-article]') ? [] : document.body.innerText.match(/\b(?:project|status|section|hero|evidence|focus|studies|latest|footer|contact|github|career|commercial|details)\.(?!io\b)[a-zA-Z0-9]+\b/g) || [] };
 }
 """
 
@@ -111,6 +112,8 @@ def main() -> int:
                 if language != "ja":
                     for text in r["japanese"]:
                         problems[f"{path} [{expected}] untranslated: {text[:90]}"] += 1
+                for item in r["empty"]:
+                    problems[f"{path} [{language}] empty text: {item}"] += 1
                 for key in r["rawKeys"]:
                     problems[f"{path} [{language}] raw key shown: {key}"] += 1
                 if r["wide"]:
@@ -175,6 +178,10 @@ def main() -> int:
             page.wait_for_timeout(200)
             if page.locator('button[type="submit"]').is_enabled() or page.locator("#message").is_enabled():
                 problems["contact form stays usable while the service is down"] += 1
+            if page.locator("[data-contact-form]").is_visible() or not page.locator("[data-form-paused]").is_visible():
+                problems["paused contact form is still shown"] += 1
+            if "linkedin.com/in/" not in (page.locator("main a.button").first.get_attribute("href") or ""):
+                problems["LinkedIn is not the first contact option"] += 1
             context.close()
         browser.close()
     server.shutdown()
