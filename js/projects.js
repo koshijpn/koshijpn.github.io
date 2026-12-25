@@ -20,20 +20,6 @@ const featuredProjects = [
     }
   },
   {
-    id: "photographer-koshi", title: "Photographer Koshi", image: ["./img/projects/photographer-koshi.png", 860, 444],
-    summary: "A legacy photography portfolio built with WordPress and Divi.",
-    purpose: "Present large-format photography and make individual series easy to explore.",
-    role: "Planning / Information architecture / Design / WordPress development",
-    result: "Built a restrained, image-led portfolio with clear navigation between photography series.",
-    currentState: "Legacy website · Archive",
-    technologies: ["WordPress", "Divi", "Responsive Web Design"], status: "legacy",
-    sourceStatus: "Private / Not publicly available", year: "2023", links: [],
-    translations: {
-      ja: { summary: "写真作品を大きく見せるために制作したWordPress・Diviベースの旧ポートフォリオ。", purpose: "写真を大きく見せ、各シリーズを探しやすくすること。", role: "企画 / 情報設計 / デザイン / WordPress実装", result: "落ち着いた配色と明確な導線を備えた写真中心のサイトを構築。", currentState: "旧サイト・アーカイブ", sourceStatus: "Private / 一般公開なし" },
-      "zh-TW": { summary: "以 WordPress 與 Divi 製作的舊版攝影作品集。", purpose: "以大型影像呈現作品，並讓訪客容易探索各系列。", role: "企劃 / 資訊架構 / 設計 / WordPress 實作", result: "完成具有沉穩配色與清楚系列導覽的攝影網站。", currentState: "舊網站・典藏", sourceStatus: "Private / 不公開" }
-    }
-  },
-  {
     id: "sleep-late-lab-legacy", title: "SLEEP LATE LAB — First Website", image: ["./img/projects/sleep-late-lab-legacy.png", 1536, 1057],
     summary: "The first SLEEP LATE LAB website, built to communicate its early business activities.",
     purpose: "Create a compact business website connected to the studio's printed identity and QR-based contact path.",
@@ -76,20 +62,6 @@ const featuredProjects = [
     }
   },
   {
-    id: "luno-premium", title: "Luno Premium Calculator", image: ["./img/projects/luno-premium.png", 1080, 396],
-    summary: "A command-line tool that compares Bitcoin prices across two exchanges.",
-    purpose: "Normalize currencies and calculate market-price differences from external exchange data.",
-    role: "Data flow / API integration / Calculation logic",
-    result: "Implemented currency normalization and exchange-premium calculations in a command-line workflow.",
-    currentState: "Public learning project",
-    technologies: ["JavaScript", "Node.js", "Exchange APIs"], status: "learning",
-    links: [["GitHub", "https://github.com/koshijpn/Project_Luno_Premium"]],
-    translations: {
-      ja: { summary: "2つの取引所のBitcoin価格を比較するコマンドラインツール。", purpose: "外部データの通貨を揃え、市場価格差を計算できるようにしました。", role: "データ設計 / API連携 / 計算ロジック", result: "通貨換算と取引所間プレミアム計算をコマンドライン処理として実装。", currentState: "公開学習プロジェクト" },
-      "zh-TW": { summary: "比較兩個交易所比特幣價格的命令列工具。", purpose: "統一外部資料的幣別並計算市場價差。", role: "資料流程 / API整合 / 計算邏輯", result: "以命令列流程完成幣別換算與交易所溢價計算。", currentState: "公開學習專案" }
-    }
-  },
-  {
     id: "developer-portfolio", title: "Developer Portfolio", image: ["./img/projects/developer-portfolio.jpg", 1265, 712],
     summary: "This multilingual, responsive portfolio for GitHub Pages.",
     purpose: "Present public development work clearly across languages without a build step.",
@@ -105,25 +77,16 @@ const featuredProjects = [
   }
 ];
 
-const featuredRepoNames = new Set(["next-jobs-frontend", "next-jobs-backend", "next-ecomm-frontend", "next-ecomm-backend", "Project_Luno_Premium", "koshijpn.github.io"]);
+// Only repositories approved for publication may appear; the GitHub feed lists nothing else.
+const approvedOtherRepositories = new Set([]);
+const featuredRepoNames = new Set(["next-jobs-frontend", "next-jobs-backend", "next-ecomm-frontend", "next-ecomm-backend", "koshijpn.github.io"]);
 const featuredProjectIds = ["corporate-wordpress", "developer-portfolio", "next-jobs"];
-const archiveProjectIds = ["photographer-koshi", "sleep-late-lab-legacy"];
-const curatedPublicProjectIds = ["next-ecomm", "luno-premium"];
-const projectImages = { "email-automator": ["./img/projects/email-automator.png", 1080, 675] };
+const archiveProjectIds = ["sleep-late-lab-legacy"];
+const curatedPublicProjectIds = ["next-ecomm"];
+const projectImages = {};
 const caseStudyPaths = { "corporate-wordpress":"./projects/corporate-website/", "developer-portfolio":"./projects/portfolio/", "next-jobs":"./projects/next-jobs/", "next-ecomm":"./projects/next-ecomm/" };
-const manualRepoDescriptions = {
-  "email-automator": {
-    en: "Node.js automation that monitors an inbox and prepares rule-based replies.",
-    ja: "受信箱を監視し、ルールに基づく返信を準備するNode.js自動化ツール。",
-    "zh-TW": "監控收件匣並依規則準備回覆的 Node.js 自動化工具。",
-    "zh-CN": "监控收件箱并按规则准备回复的 Node.js 自动化工具。",
-    ko: "받은편지함을 모니터링하고 규칙에 따라 답장을 준비하는 Node.js 자동화 도구입니다.",
-    th: "เครื่องมืออัตโนมัติด้วย Node.js ที่ตรวจสอบกล่องจดหมายและเตรียมคำตอบตามกฎ",
-    vi: "Công cụ tự động hóa Node.js theo dõi hộp thư và chuẩn bị phản hồi theo quy tắc.",
-    es: "Automatización con Node.js que supervisa una bandeja de entrada y prepara respuestas según reglas."
-  }
-};
-const fallbackPublicProjects = [{ title: "email-automator", summary: manualRepoDescriptions["email-automator"].en, technologies: ["Node.js", "Nodemailer", "IMAP"], githubUrl: "https://github.com/koshijpn/email-automator", demoUrl: null, image: projectImages["email-automator"] }];
+const manualRepoDescriptions = {};
+const fallbackPublicProjects = [];
 
 const skillGroups = [
   { title: "Front-end", items: ["HTML", "CSS", "JavaScript", "React", "Tailwind CSS", "Responsive Design"] },
@@ -147,18 +110,18 @@ const projectUiLabels = {
 };
 const tr = (key, fallback = key) => window.getTranslation?.(key) || projectUiLabels[language()]?.[key] || fallback;
 const language = () => window.getCurrentLanguage?.() || "ja";
-const projectSummaryKeys = {"corporate-wordpress":"project.corporate","photographer-koshi":"project.photographer","sleep-late-lab-legacy":"project.sleepLegacy","next-jobs":"project.jobs","next-ecomm":"project.ecommerce","luno-premium":"project.luno","developer-portfolio":"project.portfolio"};
+const projectSummaryKeys = {"corporate-wordpress":"project.corporate","sleep-late-lab-legacy":"project.sleepLegacy","next-jobs":"project.jobs","next-ecomm":"project.ecommerce","developer-portfolio":"project.portfolio"};
 const projectDetailTranslations = {
   "zh-CN":{
-    "corporate-wordpress":["企划 / 信息架构 / WordPress实施 / 移动端适配 / 基础SEO / 上线","已上线客户项目・公司名称与网址不公开"],"photographer-koshi":["企划 / 信息架构 / 设计 / WordPress实施","旧网站・存档"],"sleep-late-lab-legacy":["企划 / 信息架构 / 设计 / WordPress实施","旧网站・存档"],"next-jobs":["UI设计 / SvelteKit前端 / PocketBase API集成","公开作品集原型"],"next-ecomm":["企划 / UI设计 / 全栈实施","公开作品集原型"],"luno-premium":["数据流程 / API集成 / 计算逻辑","公开学习项目"],"developer-portfolio":["信息架构 / 设计 / 开发 / SEO / 发布","正在GitHub Pages公开运行"]},
+    "corporate-wordpress":["企划 / 信息架构 / WordPress实施 / 移动端适配 / 基础SEO / 上线","已上线客户项目・公司名称与网址不公开"],"sleep-late-lab-legacy":["企划 / 信息架构 / 设计 / WordPress实施","旧网站・存档"],"next-jobs":["UI设计 / SvelteKit前端 / PocketBase API集成","公开作品集原型"],"next-ecomm":["企划 / UI设计 / 全栈实施","公开作品集原型"],"developer-portfolio":["信息架构 / 设计 / 开发 / SEO / 发布","正在GitHub Pages公开运行"]},
   ko:{
-    "corporate-wordpress":["기획 / 정보 구조 / WordPress 구현 / 모바일 대응 / 기본 SEO / 공개","공개된 고객 프로젝트 · 회사명과 URL 비공개"],"photographer-koshi":["기획 / 정보 구조 / 디자인 / WordPress 구현","이전 사이트 · 아카이브"],"sleep-late-lab-legacy":["기획 / 정보 구조 / 디자인 / WordPress 구현","이전 사이트 · 아카이브"],"next-jobs":["UI 디자인 / SvelteKit 프런트엔드 / PocketBase API 연동","공개 포트폴리오 프로토타입"],"next-ecomm":["기획 / UI 디자인 / 풀스택 구현","공개 포트폴리오 프로토타입"],"luno-premium":["데이터 흐름 / API 연동 / 계산 로직","공개 학습 프로젝트"],"developer-portfolio":["정보 구조 / 디자인 / 개발 / SEO / 배포","GitHub Pages에서 운영 중"]},
+    "corporate-wordpress":["기획 / 정보 구조 / WordPress 구현 / 모바일 대응 / 기본 SEO / 공개","공개된 고객 프로젝트 · 회사명과 URL 비공개"],"sleep-late-lab-legacy":["기획 / 정보 구조 / 디자인 / WordPress 구현","이전 사이트 · 아카이브"],"next-jobs":["UI 디자인 / SvelteKit 프런트엔드 / PocketBase API 연동","공개 포트폴리오 프로토타입"],"next-ecomm":["기획 / UI 디자인 / 풀스택 구현","공개 포트폴리오 프로토타입"],"developer-portfolio":["정보 구조 / 디자인 / 개발 / SEO / 배포","GitHub Pages에서 운영 중"]},
   th:{
-    "corporate-wordpress":["วางแผน / สถาปัตยกรรมข้อมูล / พัฒนา WordPress / รองรับมือถือ / SEO พื้นฐาน / เผยแพร่","โปรเจกต์ลูกค้าที่เผยแพร่แล้ว・ไม่เปิดเผยชื่อบริษัทและ URL"],"photographer-koshi":["วางแผน / สถาปัตยกรรมข้อมูล / ออกแบบ / พัฒนา WordPress","เว็บไซต์เดิม・คลังเก็บ"],"sleep-late-lab-legacy":["วางแผน / สถาปัตยกรรมข้อมูล / ออกแบบ / พัฒนา WordPress","เว็บไซต์เดิม・คลังเก็บ"],"next-jobs":["ออกแบบ UI / ฟรอนต์เอนด์ SvelteKit / เชื่อมต่อ PocketBase API","ต้นแบบพอร์ตโฟลิโอสาธารณะ"],"next-ecomm":["วางแผน / ออกแบบ UI / พัฒนาแบบฟูลสแตก","ต้นแบบพอร์ตโฟลิโอสาธารณะ"],"luno-premium":["โฟลว์ข้อมูล / เชื่อมต่อ API / ตรรกะการคำนวณ","โปรเจกต์เรียนรู้สาธารณะ"],"developer-portfolio":["สถาปัตยกรรมข้อมูล / ออกแบบ / พัฒนา / SEO / เผยแพร่","เผยแพร่และดูแลบน GitHub Pages"]},
+    "corporate-wordpress":["วางแผน / สถาปัตยกรรมข้อมูล / พัฒนา WordPress / รองรับมือถือ / SEO พื้นฐาน / เผยแพร่","โปรเจกต์ลูกค้าที่เผยแพร่แล้ว・ไม่เปิดเผยชื่อบริษัทและ URL"],"sleep-late-lab-legacy":["วางแผน / สถาปัตยกรรมข้อมูล / ออกแบบ / พัฒนา WordPress","เว็บไซต์เดิม・คลังเก็บ"],"next-jobs":["ออกแบบ UI / ฟรอนต์เอนด์ SvelteKit / เชื่อมต่อ PocketBase API","ต้นแบบพอร์ตโฟลิโอสาธารณะ"],"next-ecomm":["วางแผน / ออกแบบ UI / พัฒนาแบบฟูลสแตก","ต้นแบบพอร์ตโฟลิโอสาธารณะ"],"developer-portfolio":["สถาปัตยกรรมข้อมูล / ออกแบบ / พัฒนา / SEO / เผยแพร่","เผยแพร่และดูแลบน GitHub Pages"]},
   vi:{
-    "corporate-wordpress":["Lập kế hoạch / Kiến trúc thông tin / WordPress / Giao diện di động / SEO cơ bản / Xuất bản","Dự án khách hàng đã xuất bản・không công khai tên công ty và URL"],"photographer-koshi":["Lập kế hoạch / Kiến trúc thông tin / Thiết kế / WordPress","Website cũ・Lưu trữ"],"sleep-late-lab-legacy":["Lập kế hoạch / Kiến trúc thông tin / Thiết kế / WordPress","Website cũ・Lưu trữ"],"next-jobs":["Thiết kế UI / Front-end SvelteKit / Tích hợp PocketBase API","Nguyên mẫu portfolio công khai"],"next-ecomm":["Lập kế hoạch / Thiết kế UI / Triển khai full-stack","Nguyên mẫu portfolio công khai"],"luno-premium":["Luồng dữ liệu / Tích hợp API / Logic tính toán","Dự án học tập công khai"],"developer-portfolio":["Kiến trúc thông tin / Thiết kế / Phát triển / SEO / Phát hành","Đang hoạt động trên GitHub Pages"]},
+    "corporate-wordpress":["Lập kế hoạch / Kiến trúc thông tin / WordPress / Giao diện di động / SEO cơ bản / Xuất bản","Dự án khách hàng đã xuất bản・không công khai tên công ty và URL"],"sleep-late-lab-legacy":["Lập kế hoạch / Kiến trúc thông tin / Thiết kế / WordPress","Website cũ・Lưu trữ"],"next-jobs":["Thiết kế UI / Front-end SvelteKit / Tích hợp PocketBase API","Nguyên mẫu portfolio công khai"],"next-ecomm":["Lập kế hoạch / Thiết kế UI / Triển khai full-stack","Nguyên mẫu portfolio công khai"],"developer-portfolio":["Kiến trúc thông tin / Thiết kế / Phát triển / SEO / Phát hành","Đang hoạt động trên GitHub Pages"]},
   es:{
-    "corporate-wordpress":["Planificación / Arquitectura de información / WordPress / Adaptación móvil / SEO básico / Publicación","Proyecto de cliente publicado・nombre y URL confidenciales"],"photographer-koshi":["Planificación / Arquitectura de información / Diseño / WordPress","Sitio anterior・Archivo"],"sleep-late-lab-legacy":["Planificación / Arquitectura de información / Diseño / WordPress","Sitio anterior・Archivo"],"next-jobs":["Diseño UI / Front-end SvelteKit / Integración de PocketBase API","Prototipo público de portfolio"],"next-ecomm":["Planificación / Diseño UI / Implementación full-stack","Prototipo público de portfolio"],"luno-premium":["Flujo de datos / Integración de API / Lógica de cálculo","Proyecto público de aprendizaje"],"developer-portfolio":["Arquitectura de información / Diseño / Desarrollo / SEO / Publicación","Publicado y mantenido en GitHub Pages"]}
+    "corporate-wordpress":["Planificación / Arquitectura de información / WordPress / Adaptación móvil / SEO básico / Publicación","Proyecto de cliente publicado・nombre y URL confidenciales"],"sleep-late-lab-legacy":["Planificación / Arquitectura de información / Diseño / WordPress","Sitio anterior・Archivo"],"next-jobs":["Diseño UI / Front-end SvelteKit / Integración de PocketBase API","Prototipo público de portfolio"],"next-ecomm":["Planificación / Diseño UI / Implementación full-stack","Prototipo público de portfolio"],"developer-portfolio":["Arquitectura de información / Diseño / Desarrollo / SEO / Publicación","Publicado y mantenido en GitHub Pages"]}
 };
 const localized = (project) => {
   const direct = project.translations?.[language()];
@@ -258,7 +221,7 @@ function createOtherCard(project,index){
 function renderProjects(){const featured=document.getElementById("featured-project-grid"),archive=document.getElementById("archive-project-grid"),curated=document.getElementById("curated-public-grid"),other=document.getElementById("other-project-grid"),isDetails=document.body.dataset.page==="projects";if(featured){featured.textContent="";const ids=isDetails?featuredProjectIds:["developer-portfolio","corporate-wordpress","next-jobs","next-ecomm"];ids.map(id=>featuredProjects.find(p=>p.id===id)).filter(Boolean).forEach((p,i)=>featured.append(createFeaturedCard(p,i,isDetails)));}if(archive){archive.textContent="";archiveProjectIds.map(id=>featuredProjects.find(p=>p.id===id)).filter(Boolean).forEach((p,i)=>archive.append(createFeaturedCard(p,i,true)));}if(curated){curated.textContent="";curatedPublicProjectIds.map(id=>featuredProjects.find(p=>p.id===id)).filter(Boolean).forEach((p,i)=>curated.append(createFeaturedCard(p,i,true)));}if(other){other.textContent="";if(apiFallbackUsed){const notice=document.createElement("p");notice.className="project-api-notice";notice.setAttribute("role","status");notice.textContent=tr("projects.apiFallback","GitHub could not be reached. Showing a locally stored list of public projects.");other.append(notice);}otherProjects.forEach((p,i)=>other.append(createOtherCard(p,i)));}}
 function renderSkills(){const container=document.getElementById("skills-grid");if(!container)return;container.textContent="";const titles={ja:{"Front-end":"フロントエンド","CMS / Web":"CMS・Web制作","Development":"開発基盤","AI-assisted Development":"AI支援開発","Growth":"SEO・計測"},"zh-TW":{"Front-end":"前端開發","CMS / Web":"CMS・網站製作","Development":"開發工具","AI-assisted Development":"AI 輔助開發","Growth":"SEO・分析"}};const grid=document.createElement("div");grid.className="skill-group-grid";skillGroups.forEach(group=>{const card=document.createElement("article");card.className="skill-card";const heading=document.createElement("h3");heading.textContent=titles[language()]?.[group.title]||group.title;const list=document.createElement("ul");list.className="tech-list";group.items.forEach(item=>{const li=document.createElement("li");li.textContent=item;list.append(li);});card.append(heading,list);grid.append(card);});const working=document.createElement("p");working.className="skill-line";working.innerHTML=`<strong>${tr("skills.alsoWorking","Also working with:")}</strong> Python / Node.js / SQL / Svelte / Docker`;const creative=document.createElement("p");creative.className="skill-line";creative.innerHTML=`<strong>${tr("skills.creativeBackground","Creative background:")}</strong> Photography / Video / Copywriting / Figma`;container.append(grid,working,creative);}
 
-async function loadOtherProjects(){if(!document.getElementById("other-project-grid"))return;try{const response=await fetch(GITHUB_REPOS_ENDPOINT,{headers:{Accept:"application/vnd.github+json"}});if(!response.ok)throw new Error(response.status);const repos=await response.json();apiFallbackUsed=false;otherProjects=repos.filter(r=>!r.private&&!r.fork&&!featuredRepoNames.has(r.name)).map(r=>({title:r.name,summary:manualRepoDescriptions[r.name]?.[language()]||manualRepoDescriptions[r.name]?.en||r.description||tr("project.noDescription"),technologies:[r.language,...(r.topics||[])].filter(Boolean),githubUrl:r.html_url,demoUrl:r.homepage||null,image:projectImages[r.name]||null}));renderProjects();}catch(error){console.warn("Public repositories could not be loaded",error);apiFallbackUsed=true;otherProjects=fallbackPublicProjects.map(project=>({...project,summary:manualRepoDescriptions[project.title]?.[language()]||project.summary}));renderProjects();}}
+async function loadOtherProjects(){if(!document.getElementById("other-project-grid"))return;try{const response=await fetch(GITHUB_REPOS_ENDPOINT,{headers:{Accept:"application/vnd.github+json"}});if(!response.ok)throw new Error(response.status);const repos=await response.json();apiFallbackUsed=false;otherProjects=repos.filter(r=>!r.private&&!r.fork&&!featuredRepoNames.has(r.name)&&approvedOtherRepositories.has(r.name)).map(r=>({title:r.name,summary:manualRepoDescriptions[r.name]?.[language()]||manualRepoDescriptions[r.name]?.en||r.description||tr("project.noDescription"),technologies:[r.language,...(r.topics||[])].filter(Boolean),githubUrl:r.html_url,demoUrl:r.homepage||null,image:projectImages[r.name]||null}));renderProjects();}catch(error){console.warn("Public repositories could not be loaded",error);apiFallbackUsed=true;otherProjects=fallbackPublicProjects.map(project=>({...project,summary:manualRepoDescriptions[project.title]?.[language()]||project.summary}));renderProjects();}}
 function renderAll(){renderSkills();renderProjects();document.querySelectorAll("a[href]").forEach(link=>{if(!link.getAttribute("href")?.startsWith("#"))link.href=window.KoshiLocale?.localizeUrl(link.href,language())||link.href;});}
 document.addEventListener("DOMContentLoaded",()=>{renderAll();loadOtherProjects();});
 document.addEventListener("languagechange",renderAll);
