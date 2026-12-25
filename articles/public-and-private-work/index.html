@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>公開コードと非公開案件を同じサイトで扱う設計 | Koshi</title>
-  <meta name="description" content="守秘義務のある案件を消さず、出しすぎもしないための、実績データの分け方と公開前の検査。">
+  <meta name="description" content="社名を公開していない案件を消さず、出しすぎもしないための、実績データの分け方と公開前の検査。">
   <meta name="author" content="Koshi Sugawara"><meta name="robots" content="index,follow"><meta name="theme-color" content="#111111">
   <link rel="canonical" href="https://koshijpn.github.io/articles/public-and-private-work/">
-  <meta property="og:type" content="article"><meta property="og:site_name" content="Koshi Developer Portfolio"><meta property="og:locale" content="ja_JP"><meta property="og:url" content="https://koshijpn.github.io/articles/public-and-private-work/"><meta property="og:title" content="公開コードと非公開案件を同じサイトで扱う設計 | Koshi"><meta property="og:description" content="守秘義務のある案件を消さず、出しすぎもしないための、実績データの分け方と公開前の検査。"><meta property="og:image" content="https://koshijpn.github.io/img/og/portfolio-og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="公開コードと非公開案件を同じサイトで扱う設計 | Koshi"><meta name="twitter:description" content="守秘義務のある案件を消さず、出しすぎもしないための、実績データの分け方と公開前の検査。"><meta name="twitter:image" content="https://koshijpn.github.io/img/og/portfolio-og.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "公開コードと非公開案件を同じサイトで扱う設計", "description": "守秘義務のある案件を消さず、出しすぎもしないための、実績データの分け方と公開前の検査。", "inLanguage": "ja", "author": {"@type": "Person", "@id": "https://koshijpn.com/#koshi", "name": "Koshi Sugawara"}, "publisher": {"@type": "Organization", "@id": "https://sleeplatelab.com/#organization", "name": "SLEEP LATE LAB"}, "dateCreated": "2026-08-12", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "image": "https://koshijpn.github.io/img/og/portfolio-og.png", "mainEntityOfPage": "https://koshijpn.github.io/articles/public-and-private-work/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://koshijpn.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://koshijpn.github.io/articles/"}, {"@type": "ListItem", "position": 3, "name": "公開コードと非公開案件を同じサイトで扱う設計", "item": "https://koshijpn.github.io/articles/public-and-private-work/"}]}]}</script>
+  <meta property="og:type" content="article"><meta property="og:site_name" content="Koshi Developer Portfolio"><meta property="og:locale" content="ja_JP"><meta property="og:url" content="https://koshijpn.github.io/articles/public-and-private-work/"><meta property="og:title" content="公開コードと非公開案件を同じサイトで扱う設計 | Koshi"><meta property="og:description" content="社名を公開していない案件を消さず、出しすぎもしないための、実績データの分け方と公開前の検査。"><meta property="og:image" content="https://koshijpn.github.io/img/og/portfolio-og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="公開コードと非公開案件を同じサイトで扱う設計 | Koshi"><meta name="twitter:description" content="社名を公開していない案件を消さず、出しすぎもしないための、実績データの分け方と公開前の検査。"><meta name="twitter:image" content="https://koshijpn.github.io/img/og/portfolio-og.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "公開コードと非公開案件を同じサイトで扱う設計", "description": "社名を公開していない案件を消さず、出しすぎもしないための、実績データの分け方と公開前の検査。", "inLanguage": "ja", "author": {"@type": "Person", "@id": "https://koshijpn.com/#koshi", "name": "Koshi Sugawara"}, "publisher": {"@type": "Organization", "@id": "https://sleeplatelab.com/#organization", "name": "SLEEP LATE LAB"}, "dateCreated": "2026-08-12", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "image": "https://koshijpn.github.io/img/og/portfolio-og.png", "mainEntityOfPage": "https://koshijpn.github.io/articles/public-and-private-work/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://koshijpn.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://koshijpn.github.io/articles/"}, {"@type": "ListItem", "position": 3, "name": "公開コードと非公開案件を同じサイトで扱う設計", "item": "https://koshijpn.github.io/articles/public-and-private-work/"}]}]}</script>
   <link rel="icon" href="/favicon.svg?v=ksemicolon-20260809" type="image/svg+xml"><link rel="icon" href="/favicon.ico?v=ksemicolon-20260809" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ksemicolon-20260809"><link rel="manifest" href="/site.webmanifest?v=ksemicolon-20260809">
-  <link rel="stylesheet" href="../../css/style.css?v=20261225-4">
+  <link rel="stylesheet" href="../../css/style.css?v=20261225-5">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1495714980907540" crossorigin="anonymous"></script>
 </head>
 <body data-page="technical-article">
@@ -22,19 +22,19 @@
       <p class="eyebrow">PORTFOLIO / PRIVACY</p>
       <h1>公開コードと非公開案件を同じサイトで扱う設計</h1>
       <p class="article-meta">Koshi Sugawara ・ 初稿 <time datetime="2026-08-12">2026年8月12日</time> ・ 最終更新 <time datetime="2026-12-25">2026年12月25日</time></p>
-      <aside class="article-summary" lang="en" data-summary="en" hidden><h2>Summary in English</h2><p>How one portfolio shows public code, confidential client work, retired sites and prototypes without blurring them. It covers what to omit, why combinations of details can identify a client, and automated checks before publishing.</p><p>The full article below is in Japanese.</p></aside>
-      <aside class="article-summary" lang="zh-TW" data-summary="zh-TW" hidden><h2>繁體中文摘要</h2><p>說明如何在同一作品集中清楚區分公開程式碼、保密客戶專案、舊網站與原型，並說明應省略的資訊、資訊組合可能識別客戶的風險，以及發布前的自動檢查。</p><p>以下全文為日文。</p></aside>
-      <p class="lead">守秘義務のある案件を消さず、出しすぎもしないための、実績データの分け方と公開前の検査。</p>
+      <aside class="article-summary" lang="en" data-summary="en" hidden><h2>Summary in English</h2><p>How one portfolio shows public code, unnamed client work, retired sites and prototypes without blurring them. It covers what to omit, why combinations of details can identify a client, and automated checks before publishing.</p><p>The full article below is in Japanese.</p></aside>
+      <aside class="article-summary" lang="zh-TW" data-summary="zh-TW" hidden><h2>繁體中文摘要</h2><p>說明如何在同一作品集中清楚區分公開程式碼、未公開名稱的客戶專案、舊網站與原型，並說明應省略的資訊、資訊組合可能識別客戶的風險，以及發布前的自動檢查。</p><p>以下全文為日文。</p></aside>
+      <p class="lead">社名を公開していない案件を消さず、出しすぎもしないための、実績データの分け方と公開前の検査。</p>
       <p>公開コード、名前を出せないクライアント案件、終了した旧サイト、学習用の試作を、一つのサイトの中でどう見せ分けているかをまとめる。</p>
       <h2>結論</h2>
       <p>公開GitHub APIだけをPortfolioの正本にすると、実績の一部しか見せられない。そこで現在のPortfolioでは、<strong>自動取得するPublic repo一覧</strong>と、<strong>人が選んで管理するfeaturedProjects</strong>を分離している。</p>
       <p>これによって、Public repoは更新履歴や技術スタックを自動で見せつつ、社名やURLを出せないクライアント案件、すでにオフラインになった旧サイト、学習プロジェクトも「公開できる範囲だけ」ケーススタディとして残せる。</p>
       <h2>実際の構成</h2>
-      <p><code>js/projects.js</code> の先頭には、Curated workにはPublic repoだけでなく、confidential client workやlegacy sitesも含められると明記されている。一方で、自動GitHub feedだけはPublic repoに限定する設計になっている。</p>
+      <p><code>js/projects.js</code> の先頭には、Curated workにはPublic repoだけでなく、unnamed client workやlegacy sitesも含められると明記されている。一方で、自動GitHub feedだけはPublic repoに限定する設計になっている。</p>
       <p>featuredProjects側では案件ごとに、summary / purpose / role / result / currentState / technologies / status / sourceStatus / year / links を持つ。単純な「作品カード」ではなく、何を担当し、何が公開可能で、今どういう状態かを分けて持てるようにしている。</p>
       <h2>非公開案件をどう書くか</h2>
       <p>たとえば有償の企業サイト案件では、クライアント名やURLを出さずに、担当範囲をPlanning / Information architecture / WordPress development / Responsive implementation / Basic SEO / Launchとして記録し、sourceStatusは <code>Private / Not publicly available</code> としている。</p>
-      <p>この方法なら、実績自体を消さず、守秘義務の対象になる社名やURL、内部情報は出さない。『作った』という事実と、『何を公開できるか』を分ける。</p>
+      <p>この方法なら、実績自体を消さず、相手先の社名やURL、内部情報は出さない。『作った』という事実と、『何を公開できるか』を分ける。</p>
       <h2>Legacyサイトも捨てない</h2>
       <p>過去のWordPress / Diviサイトについても、現在の技術構成としては扱わない一方、過去の制作実績としては残している。旧サイトは <code>Past work from 2021 · Not the current business site</code> と明示している。</p>
       <p>これが重要なのは、古い技術を現在使っているように見せず、それでも過去にやった仕事は実績として失わないため。</p>
@@ -60,6 +60,6 @@
     </article>
   </main>
   <footer><nav aria-label="Footer"><a href="../../">Home</a><a href="../../articles/">Articles</a><a href="../../case-study/">Case Studies</a><a href="../../contact/">Contact</a></nav><p id="footer"></p></footer>
-  <script src="../../js/locale-resolver.js?v=20261225-4"></script><script src="../../js/main.js?v=20261225-4"></script>
+  <script src="../../js/locale-resolver.js?v=20261225-5"></script><script src="../../js/main.js?v=20261225-5"></script>
 </body>
 </html>

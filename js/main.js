@@ -228,7 +228,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (!window.KoshiLocale) {
     await new Promise((resolve) => {
       const script = document.createElement("script");
-      script.src = new URL("/js/locale-resolver.js?v=20261225-4", location.origin).href;
+      script.src = new URL("/js/locale-resolver.js?v=20261225-5", location.origin).href;
       script.onload = resolve;
       script.onerror = resolve;
       document.head.append(script);
@@ -247,7 +247,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (contentLocale !== "ja") {
     await new Promise((resolve) => {
       const script = document.createElement("script");
-      script.src = new URL("/js/static-i18n.js?v=20261225-4", location.origin).href;
+      script.src = new URL("/js/static-i18n.js?v=20261225-5", location.origin).href;
       script.onload = resolve;
       script.onerror = resolve;
       document.head.append(script);

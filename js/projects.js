@@ -1,4 +1,4 @@
-// Curated work may include public repositories, confidential client work, and
+// Curated work may include public repositories, unnamed client work, and
 // legacy sites. Only the automatic GitHub feed is restricted to public repos.
 const GITHUB_USER = "koshijpn";
 const GITHUB_REPOS_ENDPOINT = `https://api.github.com/users/${GITHUB_USER}/repos?type=public&sort=pushed&per_page=100`;
@@ -10,9 +10,9 @@ const featuredProjects = [
     purpose: "Organize existing business information and deliver a responsive corporate website.",
     role: "Planning / Information architecture / WordPress development / Responsive implementation / Basic SEO / Launch",
     result: "Delivered the agreed corporate website scope from planning through production release.",
-    currentState: "Published client project · Client and URL confidential",
+    currentState: "Published client project · Client and URL not published",
     technologies: ["WordPress", "Responsive Web Design", "SEO"], status: "client",
-    sourceStatus: "Private / Not publicly available", year: "Confidential",
+    sourceStatus: "Private / Not publicly available", year: "Not published",
     links: [],
     translations: {
       ja: { summary: "企画から公開まで担当した、有償の企業Webサイト制作。", purpose: "既存情報を整理し、スマートフォンに対応した企業サイトを構築すること。", role: "企画 / 情報設計 / WordPress実装 / モバイル対応 / 基本SEO / 公開", result: "合意した制作範囲に沿って、企画から本番公開まで一貫して担当。", currentState: "公開済みクライアント案件・社名とURLは非公開", sourceStatus: "Private / 一般公開なし", year: "非公開" },
@@ -124,7 +124,7 @@ const projectDetailTranslations = {
   vi:{
     "corporate-wordpress":["Lập kế hoạch / Kiến trúc thông tin / WordPress / Giao diện di động / SEO cơ bản / Xuất bản","Dự án khách hàng đã xuất bản・không công khai tên công ty và URL"],"sleep-late-lab-legacy":["Lập kế hoạch / Kiến trúc thông tin / Thiết kế / WordPress","Sản phẩm năm 2021・không phải website kinh doanh hiện tại"],"next-jobs":["Thiết kế UI / Front-end SvelteKit / Tích hợp PocketBase API","Dự án học tập tại bootcamp・Nguyên mẫu"],"next-ecomm":["Lập kế hoạch / Thiết kế UI / Triển khai full-stack","Nguyên mẫu portfolio công khai"],"developer-portfolio":["Kiến trúc thông tin / Thiết kế / Phát triển / SEO / Phát hành","Đang hoạt động trên GitHub Pages"]},
   es:{
-    "corporate-wordpress":["Planificación / Arquitectura de información / WordPress / Adaptación móvil / SEO básico / Publicación","Proyecto de cliente publicado・nombre y URL confidenciales"],"sleep-late-lab-legacy":["Planificación / Arquitectura de información / Diseño / WordPress","Trabajo de 2021・no es el sitio actual del negocio"],"next-jobs":["Diseño UI / Front-end SvelteKit / Integración de PocketBase API","Proyecto de aprendizaje en un bootcamp・Prototipo"],"next-ecomm":["Planificación / Diseño UI / Implementación full-stack","Prototipo público de portfolio"],"developer-portfolio":["Arquitectura de información / Diseño / Desarrollo / SEO / Publicación","Publicado y mantenido en GitHub Pages"]}
+    "corporate-wordpress":["Planificación / Arquitectura de información / WordPress / Adaptación móvil / SEO básico / Publicación","Proyecto de cliente publicado・nombre y URL no publicados"],"sleep-late-lab-legacy":["Planificación / Arquitectura de información / Diseño / WordPress","Trabajo de 2021・no es el sitio actual del negocio"],"next-jobs":["Diseño UI / Front-end SvelteKit / Integración de PocketBase API","Proyecto de aprendizaje en un bootcamp・Prototipo"],"next-ecomm":["Planificación / Diseño UI / Implementación full-stack","Prototipo público de portfolio"],"developer-portfolio":["Arquitectura de información / Diseño / Desarrollo / SEO / Publicación","Publicado y mantenido en GitHub Pages"]}
 };
 const localized = (project) => {
   if (language() === "en") return project; // The base fields are the English copy.

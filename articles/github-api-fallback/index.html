@@ -10,7 +10,7 @@
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="GitHub APIが落ちても壊れない表示の設計 | Koshi"><meta name="twitter:description" content="外部APIを補足情報に限定し、取得に失敗しても代表実績と次の行き先を残すための設計。"><meta name="twitter:image" content="https://koshijpn.github.io/img/og/portfolio-og.png">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "GitHub APIが落ちても壊れない表示の設計", "description": "外部APIを補足情報に限定し、取得に失敗しても代表実績と次の行き先を残すための設計。", "inLanguage": "ja", "author": {"@type": "Person", "@id": "https://koshijpn.com/#koshi", "name": "Koshi Sugawara"}, "publisher": {"@type": "Organization", "@id": "https://sleeplatelab.com/#organization", "name": "SLEEP LATE LAB"}, "dateCreated": "2026-08-12", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "image": "https://koshijpn.github.io/img/og/portfolio-og.png", "mainEntityOfPage": "https://koshijpn.github.io/articles/github-api-fallback/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://koshijpn.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://koshijpn.github.io/articles/"}, {"@type": "ListItem", "position": 3, "name": "GitHub APIが落ちても壊れない表示の設計", "item": "https://koshijpn.github.io/articles/github-api-fallback/"}]}]}</script>
   <link rel="icon" href="/favicon.svg?v=ksemicolon-20260809" type="image/svg+xml"><link rel="icon" href="/favicon.ico?v=ksemicolon-20260809" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ksemicolon-20260809"><link rel="manifest" href="/site.webmanifest?v=ksemicolon-20260809">
-  <link rel="stylesheet" href="../../css/style.css?v=20261225-4">
+  <link rel="stylesheet" href="../../css/style.css?v=20261225-5">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1495714980907540" crossorigin="anonymous"></script>
 </head>
 <body data-page="technical-article">
@@ -33,7 +33,7 @@
       <p>取得途中で失敗した場合は <code>catch</code> に入り、空白や壊れたUIを残さず、<code>GitHub data is temporarily unavailable...</code> という状態メッセージとGitHubプロフィールへのリンクへ切り替えます。</p>
       <p>ここで重要なのは、APIが失敗してもPortfolioの他セクションはそのまま表示されることです。GitHub連携は「追加情報」であり、サイト全体の単一障害点にしていません。</p>
       <h2>curated project と自動GitHub feedを分けた</h2>
-      <p><code>js/projects.js</code> では、代表的な制作実績を <code>featuredProjects</code> としてローカルに保持しています。ここにはPublic repoだけでなく、守秘義務のあるクライアント案件、旧サイトや公開学習プロジェクトなども含まれています。</p>
+      <p><code>js/projects.js</code> では、代表的な制作実績を <code>featuredProjects</code> としてローカルに保持しています。ここにはPublic repoだけでなく、社名を公開していないクライアント案件、旧サイトや公開学習プロジェクトなども含まれています。</p>
       <p>コメントにも <code>Only the automatic GitHub feed is restricted to public repos.</code> とあり、「Portfolioとして見せたい実績」と「GitHubから自動取得するPublic repo」を別レイヤーにしています。</p>
       <p>この分離のおかげで、GitHub APIが取得できなくても、代表的な実績はサイト内のデータから表示できます。</p>
       <h2>今回分かった設計上のポイント</h2>
@@ -57,6 +57,6 @@
     </article>
   </main>
   <footer><nav aria-label="Footer"><a href="../../">Home</a><a href="../../articles/">Articles</a><a href="../../case-study/">Case Studies</a><a href="../../contact/">Contact</a></nav><p id="footer"></p></footer>
-  <script src="../../js/locale-resolver.js?v=20261225-4"></script><script src="../../js/main.js?v=20261225-4"></script>
+  <script src="../../js/locale-resolver.js?v=20261225-5"></script><script src="../../js/main.js?v=20261225-5"></script>
 </body>
 </html>

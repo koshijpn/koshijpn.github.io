@@ -10,7 +10,7 @@
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="複数のMacでGitHub環境を安全に同期する方法 | Koshi"><meta name="twitter:description" content="複数のMacとリポジトリを行き来しても作業を失わず、秘密情報も載せないために固定したGitの手順。"><meta name="twitter:image" content="https://koshijpn.github.io/img/og/portfolio-og.png">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "複数のMacでGitHub環境を安全に同期する方法", "description": "複数のMacとリポジトリを行き来しても作業を失わず、秘密情報も載せないために固定したGitの手順。", "inLanguage": "ja", "author": {"@type": "Person", "@id": "https://koshijpn.com/#koshi", "name": "Koshi Sugawara"}, "publisher": {"@type": "Organization", "@id": "https://sleeplatelab.com/#organization", "name": "SLEEP LATE LAB"}, "dateCreated": "2026-08-12", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "image": "https://koshijpn.github.io/img/og/portfolio-og.png", "mainEntityOfPage": "https://koshijpn.github.io/articles/multi-mac-git-sync/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://koshijpn.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://koshijpn.github.io/articles/"}, {"@type": "ListItem", "position": 3, "name": "複数のMacでGitHub環境を安全に同期する方法", "item": "https://koshijpn.github.io/articles/multi-mac-git-sync/"}]}]}</script>
   <link rel="icon" href="/favicon.svg?v=ksemicolon-20260809" type="image/svg+xml"><link rel="icon" href="/favicon.ico?v=ksemicolon-20260809" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ksemicolon-20260809"><link rel="manifest" href="/site.webmanifest?v=ksemicolon-20260809">
-  <link rel="stylesheet" href="../../css/style.css?v=20261225-4">
+  <link rel="stylesheet" href="../../css/style.css?v=20261225-5">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1495714980907540" crossorigin="anonymous"></script>
 </head>
 <body data-page="technical-article">
@@ -68,7 +68,7 @@ done</code></pre>
       <p>一括処理では、すでに管理しているファイルだけを対象にする <code>git add -u</code> を使います。新しいファイルまで自動で追加すると、秘密情報を見落とすおそれがあるためです。新規ファイルはrepoごとに確認して追加します。公開repoのmainが自動で本番に反映される場合は、対象から外すか作業用ブランチに切り替えてから実行します。</p>
       <p>環境によって親フォルダは異なるので、自分の構成に合わせて変更します。</p>
       <h2>別Macに移るときの基本ルール</h2>
-      <p>僕は次のルールにすると事故が減りました。</p>
+      <p>上書きや取り違えを防ぐために、次のルールで進めます。</p>
       <ol><li>作業終了前にpushする</li><li>別Macでは作業前にpullする</li><li>未commit変更を残したままMacを切り替えない</li><li>大きな変更はブランチを分ける</li><li>push前に<code>git status</code>と<code>git diff --check</code>を見る</li><li>GitHub上で最新commitが見えることを確認する</li></ol>
       <h2>AIコーディングツールを使う場合はさらに注意</h2>
       <p>CodexやAntigravityのようなAIコーディングツールを使う場合、短時間で多くのファイルが変更されることがあります。</p>
@@ -92,7 +92,7 @@ git log --oneline --graph --decorate --all -20</code></pre>
       <p>よく分からないまま<code>git reset --hard</code>やforce pushをすると、未保存の作業を失う可能性があります。</p>
       <p>特に複数Mac運用では、「どちらが最新か」を確認してから解決することが重要です。</p>
       <h2>僕の最小ワークフロー</h2>
-      <p>最終的には、次の2つだけ習慣にすればかなり安定しました。</p>
+      <p>全部を守るのが難しければ、まず次の2つを習慣にします。</p>
       <p><strong>作業開始</strong></p>
       <pre tabindex="0"><code>git status -sb
 git pull --rebase</code></pre>
@@ -113,6 +113,6 @@ git push</code></pre>
     </article>
   </main>
   <footer><nav aria-label="Footer"><a href="../../">Home</a><a href="../../articles/">Articles</a><a href="../../case-study/">Case Studies</a><a href="../../contact/">Contact</a></nav><p id="footer"></p></footer>
-  <script src="../../js/locale-resolver.js?v=20261225-4"></script><script src="../../js/main.js?v=20261225-4"></script>
+  <script src="../../js/locale-resolver.js?v=20261225-5"></script><script src="../../js/main.js?v=20261225-5"></script>
 </body>
 </html>
